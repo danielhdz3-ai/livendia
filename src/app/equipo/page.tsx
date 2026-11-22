@@ -19,6 +19,8 @@ import {
 const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "34600367742";
 const waHref = `https://wa.me/${WA.replace(/\D/g, "")}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Equipo",
   description:

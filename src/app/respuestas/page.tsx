@@ -9,6 +9,8 @@ import { RespuestasIndexStructuredData } from "@/components/respuestas-index-str
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Respuestas a preguntas frecuentes (PAA)",
   description:

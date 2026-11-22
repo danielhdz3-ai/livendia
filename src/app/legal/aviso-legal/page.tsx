@@ -6,6 +6,8 @@ import Link from "next/link";
 
 const canonical = `${getSiteUrl()}/legal/aviso-legal`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Aviso legal",
   description:

@@ -19,6 +19,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${SERVICIO_COMPLETO_COMPRA_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: { absolute: "Servicio completo de compra por ciudad | Gestor experto Livendia" },
   description:

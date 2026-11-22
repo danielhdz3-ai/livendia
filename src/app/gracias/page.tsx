@@ -6,6 +6,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Gracias por tu contratación",
   description: "Pago recibido. Accede a tu área de cliente para los siguientes pasos.",

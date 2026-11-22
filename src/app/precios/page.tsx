@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { PreciosPackOffers } from "@/components/precios-pack-offers";
 import { SeoCityPrimaryLandingsSection } from "@/components/seo-city-primary-landings-section";
 import { getMarketingPublicServices, groupByCategory } from "@/lib/catalog";
-import { ServiceCardsClient } from "@/app/servicios/service-cards-client";
+import { ServiceCardsClient } from "@/components/service-cards-client";
 import {
   ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL,
   CONTRATO_ALQUILER_HABITACION_PRICE_LABEL,

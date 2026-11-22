@@ -15,6 +15,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${ADMINISTRACION_ALQUILER_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Administración de alquiler por ciudad",
   description:

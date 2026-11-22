@@ -22,7 +22,7 @@ function scan(file) {
   const rel = path.relative(appDir, file).replace(/\\/g, "/");
   const top = rel.split("/")[0];
   if (SKIP_PREFIXES.has(top)) return;
-  if (!rel.endsWith("page.tsx")) return;
+  if (!rel.endsWith("page.tsx") && !rel.endsWith("layout.tsx")) return;
 
   const text = fs.readFileSync(file, "utf8");
   const m = text.match(/export const revalidate\s*=\s*(false|\d+)/);

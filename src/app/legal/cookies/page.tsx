@@ -9,6 +9,8 @@ import Link from "next/link";
 
 const canonical = `${getSiteUrl()}/legal/cookies`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Política de cookies",
   description:

@@ -6,6 +6,8 @@ import Link from "next/link";
 
 const canonical = `${getSiteUrl()}/legal/condiciones`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Condiciones generales de contratación",
   description:

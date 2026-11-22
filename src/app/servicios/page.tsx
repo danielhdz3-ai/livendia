@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { getMarketingPublicServices, groupByCategory } from "@/lib/catalog";
 import { SITE_DEFAULT_DESCRIPTION } from "@/lib/site-default-description";
 import { getSiteUrl } from "@/lib/site-url";
-import { ServiceCardsClient } from "./service-cards-client";
+import { ServiceCardsClient } from "@/components/service-cards-client";
 import type { Metadata } from "next";
 import Link from "next/link";
 

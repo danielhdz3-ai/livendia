@@ -14,6 +14,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${SERVICIO_COMPLETO_VENTA_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: { absolute: "Vender piso sin agencia por ciudad | Acompañamiento de venta Livendia" },
   description:

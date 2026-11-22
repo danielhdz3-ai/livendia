@@ -15,6 +15,8 @@ import Link from "next/link";
 
 const canonical = `${getSiteUrl()}${ACOMPANAMIENTO_COMPRA_PARKING_TRASTERO_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: { absolute: "Compra parking o trastero por ciudad | Gestor Livendia 298 €" },
   description:

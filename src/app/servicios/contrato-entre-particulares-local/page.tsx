@@ -15,6 +15,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${CONTRATO_ENTRE_PARTICULARES_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: `Contratos entre particulares por ciudad — desde ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
   description:

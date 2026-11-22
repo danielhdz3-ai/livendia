@@ -15,6 +15,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${CONTRATO_ALQUILER_TEMPORADA_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Contrato de alquiler por temporada por ciudad",
   description:

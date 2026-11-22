@@ -12,6 +12,8 @@ import {
 } from "@/lib/blog";
 import type { Metadata } from "next";
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Blog — Gestoría inmobiliaria y derecho aplicado",
   description:

@@ -16,6 +16,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${CONTRATO_ALQUILER_OPCION_COMPRA_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Contrato de alquiler con opción a compra por ciudad",
   description: `Redactamos tu contrato de alquiler con opción a compra entre particulares, ciudad a ciudad. Precio de ejercicio, plazo y rentas. Desde ${CONTRATO_ALQUILER_OPCION_COMPRA_PRICE_LABEL} IVA incl.`,

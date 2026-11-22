@@ -7,6 +7,8 @@ import Link from "next/link";
 
 const canonical = `${getSiteUrl()}/legal/privacidad`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description:

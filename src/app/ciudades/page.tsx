@@ -15,6 +15,8 @@ import type { Metadata } from "next";
 const canonical = `${getSiteUrl()}${CIUDADES_HUB_BASE}`;
 const description = getCiudadesIndexDescription();
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Ciudades — servicios de gestoría inmobiliaria por ciudad",
   description,

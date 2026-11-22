@@ -15,6 +15,8 @@ import { ArrowRight, MapPin } from "lucide-react";
 
 const canonical = `${getSiteUrl()}${VENDER_PISO_SIN_INMOBILIARIA_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: VENDER_PISO_SIN_INMOBILIARIA_HUB.metaTitle,
   description: VENDER_PISO_SIN_INMOBILIARIA_HUB.metaDescription,

@@ -45,4 +45,6 @@ Tras crear equipo Pro o si el usuario pide “no pagar más de 20 USD”:
 4. **No** añadir asientos de pago extra (solo 1 deploying seat si basta).
 5. Recordar al usuario: revisar Usage la 1.ª semana; marketing debe ir **estático** (`revalidate = false`, `getMarketingPublicServices`, sin ISR SEO).
 
-Código: no reactivar `revalidate` numérico en landings públicas ni `getPublicServices()` sin `{ live: true }` en marketing.
+Código: no reactivar `revalidate` numérico en landings públicas ni `getPublicServices()` sin `{ live: true }` en marketing. Middleware solo en `/dashboard`, `/admin`, `/login`, `/register`, `/auth`, `/inquilino`, `/mis-pedidos`. **No** usar `servicios/layout.tsx` (rompe el build de Next).
+
+**Deployment Storage:** retener pocos deployments en el proyecto. **Observability Plus** desactivado si no es imprescindible.

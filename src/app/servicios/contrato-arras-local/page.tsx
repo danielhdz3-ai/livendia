@@ -14,6 +14,8 @@ import type { Metadata } from "next";
 
 const canonical = `${getSiteUrl()}${CONTRATO_ARRAS_LOCAL_BASE}`;
 
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "Contrato de arras por ciudad en España",
   description:
