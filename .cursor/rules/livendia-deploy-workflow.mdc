@@ -47,4 +47,6 @@ Tras crear equipo Pro o si el usuario pide “no pagar más de 20 USD”:
 
 Código: no reactivar `revalidate` numérico en landings públicas ni `getPublicServices()` sin `{ live: true }` en marketing. Middleware solo en `/dashboard`, `/admin`, `/login`, `/register`, `/auth`, `/inquilino`, `/mis-pedidos`. **No** usar `servicios/layout.tsx` (rompe el build de Next).
 
-**Deployment Storage:** retener pocos deployments en el proyecto. **Observability Plus** desactivado si no es imprescindible.
+**Deployment Storage:** retener pocos deployments en el proyecto (Settings del proyecto). **Observability Plus** y **Priority projects**: desactivar en Billing si no son imprescindibles (el agente no puede togglearlos — readonly en UI).
+
+**CDN:** `vercel.json` fija `CDN-Cache-Control` largo en rutas públicas (excluye `/api`, panel y auth).
