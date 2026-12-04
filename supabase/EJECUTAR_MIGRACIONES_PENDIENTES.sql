@@ -20,13 +20,16 @@ BEGIN
   RAISE NOTICE '📋 Paso 1/3: Verificando bucket de Storage...';
   
   -- Crear bucket 'documents' si no existe
+  -- allowed_mime_types = NULL: el control de formatos se hace en la app
+  -- (src/lib/order-document-upload.ts). Una lista blanca aquí bloquea .docx/.docx/.heic/.xls
+  -- y otros formatos que la interfaz sí acepta.
   INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
   VALUES (
     'documents', 
     'documents', 
     false,
     52428800, -- 50MB limit
-    ARRAY['application/pdf', 'image/png', 'image/jpeg', 'image/jpg', 'image/webp']
+    NULL
   )
   ON CONFLICT (id) DO UPDATE 
   SET public = EXCLUDED.public,

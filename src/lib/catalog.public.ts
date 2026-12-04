@@ -458,6 +458,158 @@ export const CATALOG_SERVICE_SEEDS: CatalogServiceSeed[] = [
     ],
     badge: "Propietarios · Puesta en marcha",
   },
+  {
+    slug: CONTRATO_ALQUILER_LAU_SLUG,
+    name: "Contrato de Alquiler LAU",
+    description:
+      "Redacción o revisión del contrato de alquiler de vivienda habitual entre particulares (LAU). Gestoría profesional, no plantilla genérica. Entrega en 24-48 h laborables.",
+    category: "alquiler",
+    price_cents: CONTRATO_ALQUILER_LAU_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Contrato adaptado a la LAU vigente",
+      "Cláusulas personalizadas a la vivienda y al acuerdo",
+      "Fianza, renta, actualizaciones y gastos claros",
+      "Revisión de borrador incluida sin coste extra",
+      "Entrega en 24-48 h laborables",
+      "Área de cliente Livendia",
+    ],
+    badge: "Entre particulares · Alquiler",
+  },
+  {
+    slug: CONTRATO_ALQUILER_TEMPORADA_SLUG,
+    name: "Contrato de Alquiler por Temporada",
+    description:
+      "Contrato de arrendamiento temporal (estudios, trabajo, estancias concretas) fuera del régimen LAU estándar. Redacción profesional con cláusulas de duración y finalización.",
+    category: "alquiler",
+    price_cents: CONTRATO_ALQUILER_TEMPORADA_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Regulación específica de temporada",
+      "Cláusulas de duración, prórroga y finalización",
+      "Condiciones de entrega y devolución del inmueble",
+      "Entrega en 24-48 h laborables",
+      "Área de cliente Livendia",
+    ],
+    badge: "Temporada",
+  },
+  {
+    slug: CONTRATO_ALQUILER_HABITACION_SLUG,
+    name: "Contrato de Alquiler de Habitación",
+    description:
+      "Contrato de alquiler de habitación entre particulares: uso de zonas comunes, reglas de convivencia, fianza y renta. Redacción profesional lista para firmar.",
+    category: "alquiler",
+    price_cents: CONTRATO_ALQUILER_HABITACION_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Contrato específico de habitación",
+      "Uso de zonas comunes y normas de convivencia",
+      "Fianza, renta y gastos claros",
+      "Entrega en 24-48 h laborables",
+      "Área de cliente Livendia",
+    ],
+    badge: "Habitación",
+  },
+  {
+    slug: CONTRATO_ALQUILER_OPCION_COMPRA_SLUG,
+    name: "Contrato de alquiler con opción a compra",
+    description:
+      "Contrato de alquiler con opción de compra entre particulares: renta, prima de opción, plazos y condiciones de ejercicio. Redacción profesional.",
+    category: "alquiler",
+    price_cents: CONTRATO_ALQUILER_OPCION_COMPRA_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Alquiler + opción de compra en un solo documento",
+      "Prima de opción, plazos y condiciones de ejercicio",
+      "Coherencia con renta y precio de compra pactados",
+      "Entrega en 24-48 h laborables",
+      "Área de cliente Livendia",
+    ],
+    badge: "Opción a compra",
+  },
+  {
+    slug: "contrato-arras-penitenciales",
+    name: "Contrato de Arras Penitenciales",
+    description:
+      "Redacción de contrato de arras penitenciales entre comprador y vendedor particular. Derecho de desistimiento con pérdida o retención de las arras. 145 € IVA incl.",
+    category: "compraventa",
+    price_cents: CONTRATO_ARRAS_LOCAL_PRICE_EUR * 100,
+    is_recurring: false,
+    features: [
+      "Arras penitenciales a medida",
+      "Cláusulas de desistimiento claras",
+      "Coherencia con precio y plazos pactados",
+      "Entrega en 24-48 h laborables",
+      "Área de cliente Livendia",
+    ],
+    badge: "Arras",
+  },
+  {
+    slug: "contrato-arras-confirmatorias",
+    name: "Contrato de Arras Confirmatorias",
+    description:
+      "Redacción de contrato de arras confirmatorias entre particulares. Señal vinculante de la compraventa. Gestoría profesional, no plantilla genérica.",
+    category: "compraventa",
+    price_cents: CONTRATO_ARRAS_LOCAL_PRICE_EUR * 100,
+    is_recurring: false,
+    features: [
+      "Arras confirmatorias a medida",
+      "Cláusulas vinculantes de la operación",
+      "Coherencia con precio y plazos pactados",
+      "Entrega en 24-48 h laborables",
+      "Área de cliente Livendia",
+    ],
+    badge: "Arras",
+  },
+  {
+    slug: RESERVA_DE_COMPRA_SLUG,
+    name: "Reserva de Compra",
+    description:
+      "Contrato de reserva de compra entre particulares: retención del inmueble, plazos y condiciones hasta las arras. Precio cerrado IVA incl.",
+    category: "compraventa",
+    price_cents: RESERVA_DE_COMPRA_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Documento de reserva a medida",
+      "Plazos y condiciones hasta las arras",
+      "Entrega rápida",
+      "Área de cliente Livendia",
+    ],
+    badge: "Compraventa",
+  },
+  {
+    slug: "servicio-completo-compra",
+    name: "Servicio Completo de Compra: Reserva a Escritura",
+    description:
+      "Acompañamiento para compradores particulares: reserva, arras, documentación y asesoramiento hasta escriturar con éxito. Gestor personalizado.",
+    category: "acompanamiento",
+    price_cents: SERVICIO_COMPLETO_CV_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Estudio de la operación con gestor personalizado",
+      "Redacción de reserva y arras",
+      "Revisión documental pre-escritura",
+      "Asesoramiento hasta la firma en notaría",
+      "Área de cliente Livendia",
+    ],
+    badge: "Para compradores",
+  },
+  {
+    slug: ACOMPANAMIENTO_RESERVA_ARRAS_SLUG,
+    name: "Acompañamiento Reserva hasta Arras",
+    description:
+      "Acompañamiento para compradores desde la reserva hasta las arras: documentación, plazos y redacción. Gestor dedicado.",
+    category: "acompanamiento",
+    price_cents: ACOMPANAMIENTO_RESERVA_ARRAS_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Gestor dedicado desde la reserva",
+      "Coordinación de plazos hasta arras",
+      "Revisión documental del inmueble",
+      "Área de cliente Livendia",
+    ],
+    badge: "Compradores",
+  },
 ];
 
 export const CATEGORY_LABEL: Record<string, string> = {
