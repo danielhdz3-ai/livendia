@@ -1,0 +1,28 @@
+name: Cron Livendia
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  remind-pending-docs:
+    if: github.event.schedule == '0 8 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: GET remind-pending-docs
+        run: |
+          curl -fsS -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "https://livendia.com/api/cron/remind-pending-docs"
+
+  rental-payments:
+    if: github.event.schedule == '0 6 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: GET rental-payments
+        run: |
+          curl -fsS -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "https://livendia.com/api/cron/rental-payments"

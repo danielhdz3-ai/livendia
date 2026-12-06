@@ -1,0 +1,2 @@
+# Copiar a .dev.vars para `npm run preview:cf` (no commitear)
+NEXTJS_ENV=development
