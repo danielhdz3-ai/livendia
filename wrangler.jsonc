@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
+  "account_id": "95bf5241240a2f87a84e86d7185b3cbd",
   "name": "livendia",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-12-01",
@@ -13,6 +14,12 @@
     "enabled": true
   },
   "vars": {
-    "NEXT_TELEMETRY_DISABLED": "1"
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_APP_URL": "https://livendia.admin-livendia.workers.dev",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-J2SZJ5V6H6",
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": "pk_live_51TVA95GfWAVhSWJ280e1YF7E2oO1qWZW4oA3ukJg5xFL1bXByGRUm0AzNbJiOwwUs9HAAYMOmHqiysEvpNsgjrS300CSVl79OH",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsanB3YnNsb29iZ2h1eG9qZWZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzMjA1MDUsImV4cCI6MjA5Mzg5NjUwNX0.9pCetx4_2FzMiofayhrDVJ3WIDN6k4oJrgB8AcQuGyA",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://gljpwbsloobghuxojefx.supabase.co",
+    "RESEND_FROM": "Livendia <info@livendia.com>"
   }
 }

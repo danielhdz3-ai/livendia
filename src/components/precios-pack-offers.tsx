@@ -1,10 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ContratarSlugButton,
-  MultiServicePurchaseProvider,
-} from "@/components/service-purchase-provider";
+import { ContratarSlugButton } from "@/components/service-purchase-provider";
 import type { PublicService } from "@/lib/catalog.public";
 import {
   ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL,
@@ -38,7 +35,6 @@ export function PreciosPackOffers({ servicesBySlug }: Props) {
   const packArrasGestionAvailable = Boolean(servicesBySlug[PACK_ARRAS_GESTION_VENDEDOR_SLUG]);
 
   return (
-    <MultiServicePurchaseProvider servicesBySlug={servicesBySlug}>
       <section aria-labelledby="precios-packs-heading" className="mb-12">
         <h2 id="precios-packs-heading" className="text-2xl font-bold text-[#1E293B]">
           Packs recomendados
@@ -138,6 +134,5 @@ export function PreciosPackOffers({ servicesBySlug }: Props) {
           </li>
         </ul>
       </section>
-    </MultiServicePurchaseProvider>
   );
 }

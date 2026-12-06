@@ -41,6 +41,7 @@ yarn-error.log*
 .open-next
 .wrangler
 .dev.vars
+.tmp-cloudflare-secrets.json
 
 # typescript
 *.tsbuildinfo

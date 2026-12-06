@@ -1,9 +1,9 @@
 import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PreciosPackOffers } from "@/components/precios-pack-offers";
-import { SeoCityPrimaryLandingsSection } from "@/components/seo-city-primary-landings-section";
 import { getMarketingPublicServices, groupByCategory } from "@/lib/catalog";
 import { ServiceCardsClient } from "@/components/service-cards-client";
+import { MultiServicePurchaseProvider } from "@/components/service-purchase-provider";
 import {
   ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL,
   CONTRATO_ALQUILER_HABITACION_PRICE_LABEL,
@@ -36,6 +36,7 @@ export default async function PreciosPage() {
   const servicesBySlug = Object.fromEntries(
     services.filter((s) => packSlugs.includes(s.slug as (typeof packSlugs)[number])).map((s) => [s.slug, s]),
   );
+  const checkoutBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F1F5F9]">
@@ -51,29 +52,45 @@ export default async function PreciosPage() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <PreciosPackOffers servicesBySlug={servicesBySlug} />
+        <MultiServicePurchaseProvider servicesBySlug={checkoutBySlug}>
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <PreciosPackOffers servicesBySlug={servicesBySlug} />
 
-          <div className="mt-12">
-            <SeoCityPrimaryLandingsSection variant="compact" id="precios-compraventa-ciudad" />
-          </div>
+            <section
+              className="mt-12 rounded-2xl bg-white p-6 shadow ring-1 ring-slate-200 sm:p-8"
+              aria-labelledby="precios-compraventa-ciudad-title"
+            >
+              <h2 id="precios-compraventa-ciudad-title" className="text-xl font-bold text-[#1E293B]">
+                Compraventa y packs por ciudad
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#64748b]">
+                Landings con el mismo gestor y precios en Madrid, Barcelona, Valencia, Málaga y Sevilla — sin canibalizar
+                esta página de contratación.
+              </p>
+              <Link
+                href="/ciudades"
+                className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#1A4FBF] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2563EB]"
+              >
+                Ver hub de ciudades
+              </Link>
+            </section>
 
-          {groups.length === 0 ? (
-            <p className="rounded-xl bg-white p-8 text-center text-[#64748b] shadow ring-1 ring-slate-200">
-              No hay precios publicados todavía.
-            </p>
-          ) : (
-            <div className="space-y-12">
-              {groups.map((group) => (
-                <section key={group.key}>
-                  <h2 className="text-2xl font-bold text-[#1E293B]">{group.label}</h2>
-                  <ServiceCardsClient services={group.items} />
-                </section>
-              ))}
-            </div>
-          )}
+            {groups.length === 0 ? (
+              <p className="rounded-xl bg-white p-8 text-center text-[#64748b] shadow ring-1 ring-slate-200">
+                No hay precios publicados todavía.
+              </p>
+            ) : (
+              <div className="space-y-12">
+                {groups.map((group) => (
+                  <section key={group.key}>
+                    <h2 className="text-2xl font-bold text-[#1E293B]">{group.label}</h2>
+                    <ServiceCardsClient services={group.items} />
+                  </section>
+                ))}
+              </div>
+            )}
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/servicios"
               className="inline-flex min-h-11 items-center rounded-full border border-[#1A4FBF] px-6 py-3 text-sm font-semibold text-[#1A4FBF] hover:bg-[#1A4FBF]/5"
@@ -98,8 +115,9 @@ export default async function PreciosPage() {
             >
               Ya soy cliente — acceder al panel
             </Link>
+            </div>
           </div>
-        </div>
+        </MultiServicePurchaseProvider>
       </main>
       <SiteFooter />
     </div>
