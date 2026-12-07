@@ -381,8 +381,8 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LANDING: PackCommercialLandingConfig 
   heroH1: "Pack arras + revisión documental comprador",
   heroLead:
     "¿Compras entre particulares y ya tienes piso y vendedor? Este pack une el tramo crítico: arras redactadas con criterio comprador (145 € IVA incl.) y revisión documental integral antes de notaría (350 € IVA incl.) — comunidad, derramas, ITE, nota registral e informe veredicto, sin pagar comisión sobre el precio del inmueble.",
-  heroImage: "/images/familia2.jpg",
-  heroImageAlt: "Comprador particular revisando documentación de vivienda con gestor Livendia",
+  heroImage: "/images/pexels-mikhail-nilov-8730998.jpg",
+  heroImageAlt: "Firma de contrato de arras sobre mesa — gestoría inmobiliaria para compradores",
   totalPriceLabel: LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
   priceBreakdown: [
     { label: "Contrato de arras (penitenciales)", price: CONTRATO_ARRAS_LOCAL_PRICE_LABEL },

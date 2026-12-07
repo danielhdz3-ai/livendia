@@ -769,7 +769,7 @@ export const SERVICE_IMAGES: Record<string, string> = {
   "gestion-documental-vendedor": "/images/gestoria20.jpg",
   [CONSULTA_FISCAL_VENDEDOR_SLUG]: "/images/gestoria3.jpg",
   "pack-arras-gestion-documental-vendedor": "/images/servicio-completo-venta-hero.jpg",
-  [PACK_ARRAS_REVISION_COMPRADOR_SLUG]: "/images/familia2.jpg",
+  [PACK_ARRAS_REVISION_COMPRADOR_SLUG]: "/images/pexels-mikhail-nilov-8730998.jpg",
   [PACK_COMPRADOR_BARCELONA_SLUG]: "/images/fundadores-oficina.png",
   "acompanamiento-compra-parking-trastero": "/images/contratos6.jpg",
   /** Landing informativa (no catálogo DB) — imagen principal de la página dedicada */
