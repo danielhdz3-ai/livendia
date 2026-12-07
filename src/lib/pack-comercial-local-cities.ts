@@ -83,6 +83,11 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_PUBLISHED_SLUGS = [
   "valencia",
   "malaga",
   "sevilla",
+  "bilbao",
+  "zaragoza",
+  "alicante",
+  "granada",
+  "murcia",
 ] as const;
 
 export type PackCommercialLocalSlug = (typeof PACK_LAU_ADMIN_LOCAL_PUBLISHED_SLUGS)[number];
@@ -99,6 +104,11 @@ const PACK_LOCAL_CITY_BASES: Record<string, PackLocalCityBase> = {
   valencia: { slug: "valencia", city: "Valencia", schemaAdministrativeArea: "Comunitat Valenciana" },
   malaga: { slug: "malaga", city: "Málaga", schemaAdministrativeArea: "Andalucía" },
   sevilla: { slug: "sevilla", city: "Sevilla", schemaAdministrativeArea: "Andalucía" },
+  bilbao: { slug: "bilbao", city: "Bilbao", schemaAdministrativeArea: "País Vasco" },
+  zaragoza: { slug: "zaragoza", city: "Zaragoza", schemaAdministrativeArea: "Aragón" },
+  alicante: { slug: "alicante", city: "Alicante", schemaAdministrativeArea: "Comunitat Valenciana" },
+  granada: { slug: "granada", city: "Granada", schemaAdministrativeArea: "Andalucía" },
+  murcia: { slug: "murcia", city: "Murcia", schemaAdministrativeArea: "Región de Murcia" },
 };
 
 export type PackCommercialLocalLandingConfig = PackCommercialLandingConfig &

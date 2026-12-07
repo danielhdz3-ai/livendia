@@ -409,6 +409,299 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       },
     ],
   },
+  bilbao: {
+    precioMedioVenta: 350_000,
+    heroSubtitle:
+      "Compras en Bilbao o Gran Bilbao entre particulares con vendedor ya elegido. Pack 495 € IVA incl.: arras equilibradas, revisión de actas, ITE, nota registral (régimen foral cuando aplica) y veredicto antes de notaría — sin comisión sobre el precio.",
+    marketIntro:
+      "Bizkaia mueve compradores locales y traslados laborales con tickets elevados (~350.000 € en Abando e Indautxu). Muchas operaciones cierran sin agencia compradora, pero el comprador de fuera no siempre entiende cargas forales o derramas RENOVE.",
+    localProblemIntro:
+      "En Casco Viejo o Indautxu el borrador de arras suele venir del vendedor con plazos de hipoteca irreales. Las comunidades con rehabilitación energética pueden tener derramas aprobadas que no se mencionan en la visita.",
+    stepLocalNotes: [
+      "Llamada: distrito (Abando, Deusto, Getxo vía notaría en Bizkaia), hipoteca y borrador de arras.",
+      `Contratación del pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. online.`,
+      "Arras con condición suspensiva de financiación y penalizaciones proporcionales al precio vizcaíno.",
+      "Due diligence: actas RENOVE, ITE en Casco Viejo, nota registral y coherencia garaje/trastero.",
+      "Veredicto pre-notaría con gestor — especial atención si compras desde otra CCAA.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Derrama RENOVE en bloque de los 50–70 (Indautxu)",
+        body: "Acuerdo de rehabilitación energética aprobado en junta: el comprador debe conocer cuota pendiente antes de aumentar pagos.",
+      },
+      {
+        title: "Comprador de Madrid con dudas en nota registral foral",
+        body: "El gestor explica cargas y titularidad sin asumir que dominas el régimen vasco.",
+      },
+      {
+        title: "ITE con deficiencias en Casco Viejo",
+        body: "Subsanas obligatorias compartidas: impacto económico antes de escritura.",
+      },
+      {
+        title: "Plaza de parking en operación de 400.000 € sin inscripción clara",
+        body: "Cruce registro-arras para evitar frenazo del banco días antes de firma.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Cuánto cuesta el pack comprador en Bilbao?",
+        answer: `Tarifa plana ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. — mismo precio en capital y Gran Bilbao (Getxo, Portugalete, Barakaldo).`,
+      },
+      {
+        question: "¿Revisáis particularidades del régimen foral en la compra?",
+        answer:
+          "Analizamos titularidad y cargas en nota registral con criterio comprador. Si hay indicios que afecten la transmisión, lo reflejamos en informe y llamada de veredicto.",
+      },
+      {
+        question: "¿Livendia busca pisos en Bilbao?",
+        answer:
+          "No. Actuamos cuando ya tienes vendedor particular y necesitas blindaje contractual y documental.",
+      },
+    ],
+    barrios: ["Abando", "Indautxu", "Deusto", "Casco Viejo", "Basurto", "Getxo", "Portugalete", "Barakaldo"],
+    barriosIntro: "Compradores particulares en Bilbao y Gran Bilbao con gestor Livendia online.",
+    platformParagraph:
+      "Centraliza PDFs del vendedor y seguimiento de comunidad si compras desde otra provincia sin poder desplazarte cada semana.",
+    localBanners: [
+      {
+        title: "Bizkaia: precios altos, arras a medida del vendedor",
+        body: "495 € por revisión integral vs miles en comisión de agencia compradora sobre 350.000 €.",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "Compré en Deusto entre particulares. Detectaron derrama RENOVE en actas que el vendedor no había comentado.",
+        author: "Ane L.",
+        role: "Compradora · Bilbao",
+      },
+    ],
+  },
+  zaragoza: {
+    precioMedioVenta: 220_000,
+    heroSubtitle:
+      "Compras en Zaragoza entre particulares. Pack 495 € IVA incl.: arras, revisión de PAUs, herencias, ITE en Casco Histórico y coordinación hasta escritura — tarifa plana sin comisión.",
+    marketIntro:
+      "Zaragoza combina operaciones rápidas entre conocidos, herencias familiares y compradores que se trasladan por la DGA. Precio medio ~220.000 €.",
+    localProblemIntro:
+      "En Valdespartera o Parque Goya las cargas de urbanización pueden no estar canceladas cuando firmas arras. En herencias, la titularidad registral incompleta bloquea la hipoteca si no se audita a tiempo.",
+    stepLocalNotes: [
+      "Repaso de operación: PAU, centro histórico o herencia multi-titular.",
+      `Pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. contratado desde esta landing.`,
+      "Arras con plazos realistas de financiación bancaria en Aragón.",
+      "Revisión urbanística en expansiones recientes + actas y nota registral.",
+      "Veredicto y calendario hasta notaría zaragozana o municipio acordado.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Cargas de urbanización en Rosales del Canal",
+        body: "Verificación registral y urbanística antes de completar el precio pactado.",
+      },
+      {
+        title: "Venta entre herederos con aceptación pendiente",
+        body: "Coherencia titularidad-arras para no llegar a escritura sin poder firmar.",
+      },
+      {
+        title: "ITE y derramas en Casco Histórico",
+        body: "Edificios antiguos con acuerdos de rehabilitación costosos no reflejados en contrato.",
+      },
+      {
+        title: "Arras firmadas con 20 días de hipoteca",
+        body: "Reequilibrio con condición suspensiva a favor del comprador.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Revisáis compras en PAUs como Valdespartera?",
+        answer:
+          "Sí. Cruzamos información disponible de urbanización y registro con lo pactado en arras.",
+      },
+      {
+        question: "¿Precio del pack en Zaragoza?",
+        answer: `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. tarifa plana en capital y área metropolitana.`,
+      },
+    ],
+    barrios: ["Casco Histórico", "Valdespartera", "Parque Goya", "Rosales del Canal", "Actur", "Delicias"],
+    barriosIntro: "Compra entre particulares en Zaragoza capital y expansión urbana reciente.",
+    platformParagraph:
+      "Útil si te trasladas desde Madrid u otra provincia: gestor centraliza solicitudes al administrador de fincas.",
+    localBanners: [
+      {
+        title: "Zaragoza: herencias y PAUs exigen due diligence",
+        body: "Pack 495 € arras + revisión con el mismo gestor hasta escritura.",
+      },
+    ],
+  },
+  alicante: {
+    precioMedioVenta: 280_000,
+    heroSubtitle:
+      "Compras en Alicante o Costa Blanca entre particulares. Pack 495 € IVA incl.: arras, deudas de comunidad en urbanizaciones, licencias de uso, registro y veredicto — ideal si compras como segunda residencia o desde el extranjero.",
+    marketIntro:
+      "Alicante, Benidorm, Torrevieja y Altea mezclan compradores nacionales y europeos. Precio medio capital ~280.000 €; muchas operaciones con vendedor no residente.",
+    localProblemIntro:
+      "En urbanizaciones costeras el vendedor puede deber meses de comunidad. Licencias turísticas o limitaciones de uso no siempre aparecen en las arras que te pasan por WhatsApp.",
+    stepLocalNotes: [
+      "Llamada: municipio (capital, costa), NIE/hipoteca y documentación del vendedor.",
+      `Un solo pago ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+      "Arras adaptadas a comprador nacional o residente en el extranjero.",
+      "Certificado de deuda comunitaria y revisión de actas en urbanizaciones con piscina y jardines.",
+      "Informe semáforo antes de escritura en notaría alicantina.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Deudas de comunidad del vendedor británico en Torrevieja",
+        body: "Certificado de deuda y actas antes de asumir el resto del precio.",
+      },
+      {
+        title: "VFT o limitación de uso turístico",
+        body: "Coherencia entre tu plan (vivienda habitual) y situación urbanística del piso.",
+      },
+      {
+        title: "Garaje o trastero en segunda residencia mal inscritos",
+        body: "Revisión registral para alinear con lo ofertado en Idealista.",
+      },
+      {
+        title: "Arras en inglés/castellano sin condición de hipoteca clara",
+        body: "Enmiendas con criterio comprador antes de transferir señal.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Atendéis compras en Benidorm, Torrevieja o Altea?",
+        answer:
+          "Sí. Misma tarifa online para Alicante capital y municipios de la Costa Blanca.",
+      },
+      {
+        question: "¿Qué cuesta el pack comprador en Alicante?",
+        answer: `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. sin comisión sobre el precio del inmueble.`,
+      },
+    ],
+    barrios: ["Centro", "Playa de San Juan", "San Blas", "Torrevieja", "Benidorm", "Altea", "Elche"],
+    barriosIntro: "Compradores particulares en Alicante y Costa Blanca con gestor Livendia.",
+    platformParagraph:
+      "Panel en castellano con resumen en llamada: cómodo si no resides en España durante todo el proceso.",
+    localBanners: [
+      {
+        title: "Costa Blanca: urbanizaciones con comunidades exigentes",
+        body: "Due diligence antes de escritura — pack 495 € tarifa plana.",
+      },
+    ],
+  },
+  granada: {
+    precioMedioVenta: 170_000,
+    heroSubtitle:
+      "Compras en Granada entre particulares. Pack 495 € IVA incl.: arras, revisión de patrimonio en Albaicín, servidumbres en la Vega, inquilino LAU si aplica y coordinación hasta escritura.",
+    marketIntro:
+      "Granada mezcla compradores jóvenes (UGR), inversión en alquiler universitario y familias en el alfoz. Precio medio ~170.000 € — el riesgo suele ser documental, no de precio.",
+    localProblemIntro:
+      "En Albaicín o Centro Histórico la protección patrimonial y el registro complejo sorprenden al comprador que firma arras copiadas. Pisos con inquilino pueden no figurar en el contrato del vendedor.",
+    stepLocalNotes: [
+      "Contacto: barrio (Zaidín, Ronda, Albaicín), financiación y borrador recibido.",
+      `Pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+      "Arras que mencionen ocupación libre o LAU vigente si procede.",
+      "Revisión registral, servidumbres, actas y ITE en edificios antiguos.",
+      "Veredicto con semáforo antes de notaría.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Piso con inquilino universitario no declarado en arras",
+        body: "Cruce contrato de arrendamiento y arras antes de completar compra.",
+      },
+      {
+        title: "Protección patrimonial en Albaicín",
+        body: "Limitaciones urbanísticas y registro que afectan reformas futuras.",
+      },
+      {
+        title: "Servidumbre de regantes en la Vega",
+        body: "Cargas que no aparecen en el anuncio pero sí en nota simple.",
+      },
+      {
+        title: "Derrama de accesibilidad en edificio de Zaidín",
+        body: "Actas recientes con obra aprobada: impacto en coste total.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Revisáis si hay inquilino con contrato vigente?",
+        answer:
+          "Sí. Cruzamos arras con documentación de arrendamiento que aportes o solicites al vendedor.",
+      },
+      {
+        question: "¿Precio del pack en Granada?",
+        answer: `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. para capital y área metropolitana.`,
+      },
+    ],
+    barrios: ["Albaicín", "Centro", "Zaidín", "Ronda", "Chana", "Armilla", "Maracena"],
+    barriosIntro: "Compra entre particulares en Granada capital y alfoz con gestor Livendia.",
+    platformParagraph:
+      "Ideal para primera compra universitaria o inversión en alquiler: el gestor te guía en documentación sin lenguaje de agencia.",
+    localBanners: [
+      {
+        title: "Granada: patrimonio, LAU y registro complejo",
+        body: "495 € por arras revisadas y due diligence integral.",
+      },
+    ],
+  },
+  murcia: {
+    precioMedioVenta: 195_000,
+    heroSubtitle:
+      "Compras en Murcia entre particulares. Pack 495 € IVA incl.: arras, revisión de urbanizaciones, herencias familiares, cédula y comunidad — gestor hasta escritura sin comisión sobre el precio.",
+    marketIntro:
+      "Murcia capital y huerta metropolitana concentran compras entre vecinos, herederos y anuncios en portal. Precio medio ~195.000 €; el cuello de botella suele ser certificados, no la negociación.",
+    localProblemIntro:
+      "En urbanizaciones y herencias múltiples la titularidad registral y el certificado de comunidad retrasan la hipoteca. Arras genéricas no dejan margen para corregir antes de ingresar señal adicional.",
+    stepLocalNotes: [
+      "Llamada: capital, El Palmar, Molina de Segura u otra zona acordada.",
+      `Contratas pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+      "Arras equilibradas para operaciones entre familiares o particulares.",
+      "Checklist: cédula, energético, nota simple, comunidad en urbanización.",
+      "Veredicto pre-notaría en Murcia o municipio de firma.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Herencia con varios herederos vendedores",
+        body: "Verificación de poderes y titularidad antes de aumentar pagos.",
+      },
+      {
+        title: "Urbanización con deudas de jardines y piscina",
+        body: "Certificado de deuda y actas en comunidades de chalets y bloques nuevos.",
+      },
+      {
+        title: "Cédula o energético caducado",
+        body: "Detectado en primera semana para que el vendedor regularice.",
+      },
+      {
+        title: "Reserva firmada el fin de semana en El Palmar",
+        body: "Revisión urgente de penalizaciones antes de la señal de arras.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Atendéis compras en Molina de Segura, Alcantarilla o Cartagena?",
+        answer:
+          "Sí. Gestoría online para Murcia capital y municipios del área; la notaría se acuerda entre las partes.",
+      },
+      {
+        question: "¿Cuánto cuesta el pack comprador en Murcia?",
+        answer: `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. tarifa plana — sin 3 % de agencia compradora.`,
+      },
+    ],
+    barrios: ["Centro", "El Carmen", "Vistabella", "El Palmar", "Churra", "Molina de Segura", "Alcantarilla"],
+    barriosIntro: "Compradores particulares en Murcia y huerta metropolitana.",
+    platformParagraph:
+      "Sube documentación del vendedor al panel; el gestor marca incidencias antes del banco.",
+    localBanners: [
+      {
+        title: "Murcia: herencias y urbanizaciones",
+        body: "Pack 495 € con mismo gestor desde arras hasta escritura.",
+      },
+    ],
+  },
 };
 
 export function getPackArrasRevisionCompradorLocalSeo(slug: string): PackCommercialLocalSeoContent | undefined {
