@@ -95,7 +95,7 @@ function getPackPriceEur(
   if (config.path === PACK_COMPRADOR_BARCELONA_LANDING_PATH) {
     return PACK_COMPRADOR_BARCELONA_EUR;
   }
-  if (config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH) {
+  if (config.path.startsWith(PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH)) {
     return LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR;
   }
   if (config.contactNeedType === "venta") {
@@ -160,12 +160,12 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
       ? "lau-admin"
       : config.path === PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH
         ? "arras-gestion"
-        : config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH
+        : config.path.startsWith(PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH)
           ? "arras-revision-compra"
           : null);
   const heroBullets = "heroBullets" in config ? config.heroBullets : undefined;
   const isVentaPack = config.contactNeedType === "venta";
-  const isCompraArrasPack = config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH;
+  const isCompraArrasPack = config.path.startsWith(PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH);
   const isSinglePaymentArrasPack = isVentaPack || isCompraArrasPack;
   const packArrasCity = local?.city ?? "España";
   const packArrasSlug = local?.slug ?? "nacional";
@@ -192,13 +192,17 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
     ? localSeo?.testimonials?.length
       ? localSeo.testimonials
       : defaultPackArrasGestionTestimonials(packArrasCity)
-    : null;
+    : isCompraArrasPack && localSeo?.testimonials?.length
+      ? localSeo.testimonials
+      : null;
   const localCityLinksVariant = !local
     ? config.path === PACK_LAU_ADMIN_LANDING_PATH
       ? ("lau-admin" as const)
       : config.path === PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH
         ? ("arras-gestion" as const)
-        : null
+        : config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH
+          ? ("arras-revision-compra" as const)
+          : null
     : null;
 
   return (

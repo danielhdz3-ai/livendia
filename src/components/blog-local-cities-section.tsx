@@ -132,6 +132,9 @@ export function BlogLocalCitiesSection() {
           <div className="rounded-2xl bg-[#F8FAFC] p-6 ring-1 ring-slate-200">
             <PackComercialLocalBlogLinks variant="arras-gestion" />
           </div>
+          <div className="rounded-2xl bg-[#F8FAFC] p-6 ring-1 ring-slate-200">
+            <PackComercialLocalBlogLinks variant="arras-revision-compra" />
+          </div>
           {revisionContrato.length > 0 ? (
             <div className="rounded-2xl bg-[#F8FAFC] p-6 ring-1 ring-slate-200">
               <BlogLocalCityLinksCard

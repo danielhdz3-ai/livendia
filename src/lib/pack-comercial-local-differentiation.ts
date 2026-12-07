@@ -4,6 +4,7 @@ import {
   ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL,
   CONTRATO_ALQUILER_LAU_PRICE_EUR,
   LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
+  LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
   LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_EUR,
   LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_LABEL,
 } from "@/lib/catalog.public";
@@ -285,5 +286,143 @@ export const PACK_ARRAS_GESTION_LOCAL_DIFFERENTIATION: Record<string, LocalCityL
       "Triana, Nervión, Macarena, Los Remedios, Sevilla Este, Casco Antiguo, Dos Hermanas, Alcalá de Guadaíra y Tomares. Venta entre particulares con gestoría Livendia.",
     heroImage: "/images/sevilla.jpg",
     finalCtaTitle: "Vende en Sevilla con arras y documentación hasta notaría",
+  },
+};
+
+export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_DIFFERENTIATION: Record<string, LocalCityLandingFields> = {
+  madrid: {
+    metaTitle: `Pack arras + revisión documental comprador Madrid — ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    metaDescription:
+      "Comprar piso Madrid entre particulares: pack 495 € IVA incl. arras, revisión documental y coordinación hasta escritura. Salamanca, Chamberí, comunidad, ITE. Sin comisión agencia compradora.",
+    keywords: [
+      "pack arras revisión comprador madrid",
+      "comprar piso madrid sin agencia compradora",
+      "compra entre particulares madrid arras",
+      "gestoría comprador madrid post arras",
+      "due diligence compraventa madrid 495 euros",
+    ],
+    heroBadge: "Compra · Madrid · Compradores",
+    heroH1: "Pack arras + revisión documental comprador en Madrid",
+    heroBullets: [
+      "Salamanca, Chamberí, Retiro, Vallecas, cinturón",
+      `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. · tarifa plana`,
+      "Arras + revisión hasta escritura",
+    ],
+    whyTitle: "Compra en Madrid entre particulares con garantías jurídicas hasta notaría",
+    whySubtitle:
+      "Plazos cortos y borradores copiados: no ingreses señal sin revisar comunidad, ITE y cláusulas de hipoteca. Pack 495 € vs miles en comisión de agencia compradora.",
+    localZonesHeading: "Zonas del pack comprador en Madrid",
+    localZones:
+      "Madrid capital y área metropolitana (Móstoles, Getafe, Las Rozas, Leganés). Mismo pack online con gestor dedicado.",
+    heroImage: "/images/madrid.jpg",
+    finalCtaTitle: "Compra en Madrid con arras revisadas y gestor Livendia",
+  },
+  barcelona: {
+    metaTitle: `Pack arras + revisión comprador Barcelona — ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    metaDescription:
+      "Comprar en Barcelona entre particulares: pack 495 € IVA incl. Arras CCCat, cèdula, ITE, comunidad y veredicto pre-notaría. Sin comisión sobre el precio.",
+    keywords: [
+      "pack arras revisión comprador barcelona",
+      "comprar piso barcelona sin agencia",
+      "compra entre particulares barcelona arras",
+      "gestoría comprador barcelona due diligence",
+      "cláusula 621-49 comprador particular",
+    ],
+    heroBadge: "Compra · Barcelona · Compradores",
+    heroH1: "Pack arras + revisión documental comprador en Barcelona",
+    heroBullets: [
+      "Eixample, Gràcia, L'Hospitalet, área metropolitana",
+      "Cèdula · ITE · art. 621-49 CCCat",
+      `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} · Sin comisión`,
+    ],
+    whyTitle: "Compra en Barcelona con arras equilibradas y due diligence catalana",
+    whySubtitle:
+      "Comunidades lentas, cèdula obligatoria e ITE en edificios antiguos: el gestor audita documentación del vendedor mientras tú cierras financiación.",
+    localZonesHeading: "Barrios y municipios del pack compra en Barcelona",
+    localZones:
+      "Barcelona ciudad y AMB: Eixample, Gràcia, Les Corts, Sant Martí, L'Hospitalet, Badalona, Cornellà, Sant Cugat, Sabadell, Terrassa y landings por barrio (véase índice inferior).",
+    heroImage: "/images/barcelona.jpg",
+    finalCtaTitle: "Compra en Barcelona con pack 495 € hasta escritura",
+  },
+  valencia: {
+    metaTitle: `Pack arras + revisión comprador Valencia — ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    metaDescription:
+      "Comprar piso Valencia entre particulares: pack 495 € IVA incl. Ruzafa, Benimaclet. Cédula valenciana, comunidad, registro. Sin comisión agencia compradora.",
+    keywords: [
+      "pack arras revisión comprador valencia",
+      "comprar piso valencia sin agencia",
+      "compra entre particulares valencia arras",
+      "revisión documental comprador valencia",
+      "comprar sin inmobiliaria valencia 495",
+    ],
+    heroBadge: "Compra · Valencia · Compradores",
+    heroH1: "Pack arras + revisión documental comprador en Valencia",
+    heroBullets: [
+      "Ruzafa, Benimaclet, Ciutat Vella, área metropolitana",
+      "Llei 8/2004 cèdula · comunidades sin administrador",
+      `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    ],
+    whyTitle: "Compra en Valencia entre particulares con pack 495 €",
+    whySubtitle:
+      "Reservas en 48 h y vendedores primerizos: entre arras y notaría la documentación sorprende al comprador. Gestor Livendia desde 24 h laborables.",
+    localZonesHeading: "Zonas del pack comprador en Valencia",
+    localZones:
+      "Valencia capital, Ruzafa, Benimaclet, Mislata, Torrent, Paterna y l'Horta. Compra entre particulares con gestoría online.",
+    heroImage: "/images/valencia.jpg",
+    finalCtaTitle: "Compra en Valencia con arras y revisión Livendia",
+  },
+  malaga: {
+    metaTitle: `Pack arras + revisión comprador Málaga — ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    metaDescription:
+      "Comprar piso Málaga entre particulares: arras y revisión documental integral por 495 € IVA incl. Nota simple, comunidad, ITE. Sin comisión agencia compradora.",
+    keywords: [
+      "pack arras revisión comprador malaga",
+      "comprar piso malaga sin agencia",
+      "compra entre particulares malaga arras",
+      "due diligence comprador malaga",
+      "comprar piso malaga 495 euros",
+    ],
+    heroBadge: "Compra · Málaga · Compradores",
+    heroH1: "Pack arras + revisión documental comprador en Málaga",
+    heroBullets: [
+      "Centro, Teatinos, Este, Costa del Sol",
+      "Registro de Málaga · energético · cargas",
+      "495 € IVA incl. · tarifa plana",
+    ],
+    whyTitle: "Compra en Málaga entre particulares con revisión registral y de comunidad",
+    whySubtitle:
+      "Compradores locales e internacionales: audita cargas y comunidad antes de completar el precio pactado. Pack 495 € frente a comisión del 3 %.",
+    localZonesHeading: "Zonas del pack comprador en Málaga",
+    localZones:
+      "Málaga capital, Teatinos, El Palo, Rincón de la Victoria, Torremolinos y Benalmádena.",
+    heroImage: "/images/malaga.jpg",
+    finalCtaTitle: "Compra en Málaga con gestor Livendia hasta escritura",
+  },
+  sevilla: {
+    metaTitle: `Pack arras + revisión comprador Sevilla — ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    metaDescription:
+      "Comprar en Sevilla entre particulares: pack 495 € IVA incl. Arras, comunidad, cargas registrales y coordinación hasta notaría. Sin comisión agencia compradora.",
+    keywords: [
+      "pack arras revisión comprador sevilla",
+      "comprar piso sevilla sin agencia",
+      "compra entre particulares sevilla arras",
+      "gestoría comprador sevilla",
+      "due diligence compraventa sevilla 495",
+    ],
+    heroBadge: "Compra · Sevilla · Compradores",
+    heroH1: "Pack arras + revisión documental comprador en Sevilla",
+    heroBullets: [
+      "Triana, Nervión, Los Remedios, Macarena, área metro",
+      "Comunidad · cancelación hipoteca vendedor",
+      "495 € precio cerrado vs comisión compradora",
+    ],
+    whyTitle: "Compra en Sevilla con pack 495 € hasta escritura",
+    whySubtitle:
+      "Herencias, derramas en el Casco y arras del vendedor a medida del vendedor: el gestor defiende tus intereses hasta notaría.",
+    localZonesHeading: "Sevilla capital y área metropolitana (compradores)",
+    localZones:
+      "Triana, Nervión, Macarena, Dos Hermanas, Alcalá de Guadaíra y Tomares. Gestoría Livendia online.",
+    heroImage: "/images/sevilla.jpg",
+    finalCtaTitle: "Compra en Sevilla con arras y revisión Livendia",
   },
 };

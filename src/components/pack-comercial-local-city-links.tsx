@@ -2,25 +2,36 @@ import Link from "next/link";
 import {
   getPackLocalCityLabel,
   getPublishedPackArrasGestionLocalSlugs,
+  getPublishedPackArrasRevisionCompradorLocalSlugs,
   getPublishedPackLauAdminLocalSlugs,
   localPackArrasGestionHref,
+  localPackArrasRevisionCompradorHref,
   localPackLauAdminHref,
 } from "@/lib/pack-comercial-local-cities";
 
 type Props = {
-  variant: "lau-admin" | "arras-gestion";
+  variant: "lau-admin" | "arras-gestion" | "arras-revision-compra";
 };
 
 export function PackComercialLocalCityLinks({ variant }: Props) {
   const slugs =
     variant === "lau-admin"
       ? getPublishedPackLauAdminLocalSlugs()
-      : getPublishedPackArrasGestionLocalSlugs();
-  const hrefFn = variant === "lau-admin" ? localPackLauAdminHref : localPackArrasGestionHref;
+      : variant === "arras-revision-compra"
+        ? getPublishedPackArrasRevisionCompradorLocalSlugs()
+        : getPublishedPackArrasGestionLocalSlugs();
+  const hrefFn =
+    variant === "lau-admin"
+      ? localPackLauAdminHref
+      : variant === "arras-revision-compra"
+        ? localPackArrasRevisionCompradorHref
+        : localPackArrasGestionHref;
   const title =
     variant === "lau-admin"
       ? "Pack LAU + administración por ciudad"
-      : "Pack arras + gestión vendedor por ciudad";
+      : variant === "arras-revision-compra"
+        ? "Pack arras + revisión comprador por ciudad y barrio"
+        : "Pack arras + gestión vendedor por ciudad";
 
   return (
     <section className="border-t border-slate-200 bg-white px-4 py-12 sm:px-6">

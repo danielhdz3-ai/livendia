@@ -108,12 +108,15 @@ import { getPublishedAdministracionAlquilerMetroLandings } from "@/lib/administr
 import {
   getPackLocalCityLabel,
   getPublishedPackArrasGestionLocalSlugs,
+  getPublishedPackArrasRevisionCompradorLocalSlugs,
   getPublishedPackLauAdminLocalSlugs,
   localPackArrasGestionHref,
+  localPackArrasRevisionCompradorHref,
   localPackLauAdminHref,
 } from "@/lib/pack-comercial-local-cities";
 import {
   PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
   PACK_LAU_ADMIN_LANDING_PATH,
 } from "@/lib/catalog.public";
 import {
@@ -247,6 +250,7 @@ const SERVICE_HUB_LABELS: Record<string, string> = {
   "venta-piso-particular-sin-agencia": "Venta piso particular sin agencia (hub AMB)",
   "pack-contrato-lau-administracion-alquiler": "Pack LAU + administración",
   "pack-arras-gestion-documental-vendedor": "Pack arras + gestión documental",
+  "pack-arras-revision-documental-comprador": "Pack arras + revisión comprador",
 };
 
 const SERVICE_HUB_SLUGS = Object.keys(SERVICE_HUB_LABELS);
@@ -617,6 +621,26 @@ export function buildAdminSeoLandingIndex(): AdminSeoLandingIndex {
     });
   }
 
+  for (const slug of getPublishedPackArrasRevisionCompradorLocalSlugs()) {
+    const cityLabel = getPackLocalCityLabel(slug);
+    const barrioAmb = detectBarcelonaBarrio(slug, cityLabel);
+    const parentCity = parentCityForEntry(slug, cityLabel);
+    const isNationalHub = slug in PACK_CITY_NAMES;
+    entries.push({
+      id: `pack-arras-revision-compra:${slug}`,
+      serviceId: "pack-arras-revision-compra",
+      serviceLabel: "Pack arras + revisión comprador",
+      serviceOrder: 72,
+      city: isNationalHub ? (PACK_CITY_NAMES[slug] ?? parentCity) : parentCity,
+      citySortKey: normalizeCitySort(isNationalHub ? (PACK_CITY_NAMES[slug] ?? parentCity) : parentCity),
+      barrioAmb,
+      kind: barrioAmb ? "barrio-amb" : "pack",
+      name: `Pack arras + revisión comprador — ${cityLabel}`,
+      slug,
+      path: localPackArrasRevisionCompradorHref(slug),
+    });
+  }
+
   entries.push(
     {
       id: "pack-lau-admin:nacional",
@@ -643,6 +667,19 @@ export function buildAdminSeoLandingIndex(): AdminSeoLandingIndex {
       name: "Pack arras + gestión documental (nacional)",
       slug: "nacional",
       path: PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+    },
+    {
+      id: "pack-arras-revision-compra:nacional",
+      serviceId: "pack-arras-revision-compra",
+      serviceLabel: "Pack arras + revisión comprador",
+      serviceOrder: 72,
+      city: "Nacional",
+      citySortKey: "aaa-nacional",
+      barrioAmb: null,
+      kind: "pack",
+      name: "Pack arras + revisión comprador (nacional)",
+      slug: "nacional",
+      path: PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
     },
   );
 

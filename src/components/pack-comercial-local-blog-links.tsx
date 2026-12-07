@@ -1,17 +1,20 @@
 import Link from "next/link";
 import {
   PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
   PACK_LAU_ADMIN_LANDING_PATH,
 } from "@/lib/catalog.public";
 import {
   getPackLocalCityLabel,
   getPublishedPackArrasGestionLocalSlugs,
+  getPublishedPackArrasRevisionCompradorLocalSlugs,
   getPublishedPackLauAdminLocalSlugs,
   localPackArrasGestionHref,
+  localPackArrasRevisionCompradorHref,
   localPackLauAdminHref,
 } from "@/lib/pack-comercial-local-cities";
 
-type PackVariant = "lau-admin" | "arras-gestion";
+type PackVariant = "lau-admin" | "arras-gestion" | "arras-revision-compra";
 
 type Props = {
   variant: PackVariant;
@@ -25,12 +28,27 @@ export function PackComercialLocalBlogLinks({
   variantLayout = "default",
 }: Props) {
   const isLau = variant === "lau-admin";
-  const slugs = isLau ? getPublishedPackLauAdminLocalSlugs() : getPublishedPackArrasGestionLocalSlugs();
-  const hrefFn = isLau ? localPackLauAdminHref : localPackArrasGestionHref;
-  const hub = isLau ? PACK_LAU_ADMIN_LANDING_PATH : PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH;
+  const isCompra = variant === "arras-revision-compra";
+  const slugs = isLau
+    ? getPublishedPackLauAdminLocalSlugs()
+    : isCompra
+      ? getPublishedPackArrasRevisionCompradorLocalSlugs()
+      : getPublishedPackArrasGestionLocalSlugs();
+  const hrefFn = isLau
+    ? localPackLauAdminHref
+    : isCompra
+      ? localPackArrasRevisionCompradorHref
+      : localPackArrasGestionHref;
+  const hub = isLau
+    ? PACK_LAU_ADMIN_LANDING_PATH
+    : isCompra
+      ? PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH
+      : PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH;
   const title = isLau
     ? "Pack LAU + administración de alquiler por ciudad"
-    : "Pack arras + gestión vendedor por ciudad";
+    : isCompra
+      ? "Pack arras + revisión comprador por ciudad y barrio"
+      : "Pack arras + gestión vendedor por ciudad";
 
   if (slugs.length === 0) return null;
 

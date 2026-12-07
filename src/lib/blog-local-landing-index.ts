@@ -20,6 +20,7 @@ export const BLOG_LOCAL_LANDING_HUB_PATHS = [
   { id: "contrato-temporada", title: "Contrato alquiler temporada por ciudad", hub: "/servicios/contrato-alquiler-temporada-local" },
   { id: "pack-lau-admin", title: "Pack LAU + administración por ciudad", hub: "/servicios/pack-contrato-lau-administracion-alquiler" },
   { id: "pack-arras-gestion", title: "Pack arras + gestión vendedor por ciudad", hub: "/servicios/pack-arras-gestion-documental-vendedor" },
+  { id: "pack-arras-revision-compra", title: "Pack arras + revisión comprador por ciudad", hub: "/servicios/pack-arras-revision-documental-comprador" },
   { id: "revision-contrato-alquiler", title: "Revisión contrato alquiler por ciudad", hub: "/servicios/revision-contrato-alquiler-local" },
   { id: "acompanamiento-alquiler", title: "Acompañamiento de alquiler por ciudad", hub: "/servicios/acompanamiento-alquiler-local" },
   { id: "compra-completa", title: "Servicio completo de compra por ciudad", hub: "/servicios/servicio-completo-compra-local" },

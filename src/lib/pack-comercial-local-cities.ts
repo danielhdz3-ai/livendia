@@ -2,15 +2,19 @@ import type { LocalCityLandingFields } from "@/lib/local-city-landing-fields";
 import { getLocalCityCardImage } from "@/lib/local-city-card-images";
 import {
   PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
   PACK_LAU_ADMIN_LANDING_PATH,
+  PACK_COMPRADOR_BARCELONA_LANDING_PATH,
 } from "@/lib/catalog.public";
 import {
   PACK_ARRAS_GESTION_LANDING,
+  PACK_ARRAS_REVISION_COMPRADOR_LANDING,
   PACK_LAU_ADMIN_LANDING,
   type PackCommercialLandingConfig,
 } from "@/lib/pack-comercial-landings";
 import {
   PACK_ARRAS_GESTION_LOCAL_DIFFERENTIATION,
+  PACK_ARRAS_REVISION_COMPRADOR_LOCAL_DIFFERENTIATION,
   PACK_LAU_ADMIN_LOCAL_DIFFERENTIATION,
 } from "@/lib/pack-comercial-local-differentiation";
 import {
@@ -20,8 +24,28 @@ import {
   getPackArrasGestionBcnMetroSeo,
   isPackArrasGestionBcnMetroSlug,
 } from "@/lib/pack-comercial-arras-gestion-barcelona-metro";
-import { normalizePackArrasStepLocalNotes } from "@/lib/pack-arras-gestion-process-modules";
+import {
+  normalizePackArrasCompradorStepLocalNotes,
+  normalizePackArrasStepLocalNotes,
+} from "@/lib/pack-arras-gestion-process-modules";
 import { withPackArrasGestionTestimonials } from "@/lib/pack-arras-gestion-local-testimonials";
+import {
+  PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_CITY_BASES,
+  PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_DIFFERENTIATION,
+  PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_PUBLISHED_SLUGS,
+  getPackArrasRevisionCompradorBcnMetroSeo,
+  isPackArrasRevisionCompradorBcnMetroSlug,
+} from "@/lib/pack-comercial-revision-comprador-bcn-metro";
+import { getPackArrasRevisionCompradorLocalSeo } from "@/lib/pack-comercial-revision-comprador-local-seo-content";
+import {
+  isComprarPisoSinAgenciaSlugPublished,
+  localComprarPisoSinAgenciaHref,
+} from "@/lib/comprar-piso-sin-agencia-local-cities";
+import { localServicioCompletoCompraHref } from "@/lib/servicio-completo-compra-local-cities";
+import {
+  isRevisionDocumentalPostArrasLocalSlugPublished,
+  localRevisionDocumentalPostArrasHref,
+} from "@/lib/revision-documental-post-arras-local-cities";
 import {
   isVentaPisoParticularSlugPublished,
   localVentaPisoParticularSinAgenciaHref,
@@ -47,6 +71,15 @@ export const PACK_ARRAS_GESTION_LOCAL_PUBLISHED_SLUGS = [
   "madrid",
   "barcelona",
   ...PACK_ARRAS_GESTION_BCN_METRO_PUBLISHED_SLUGS,
+  "valencia",
+  "malaga",
+  "sevilla",
+] as const;
+
+export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_PUBLISHED_SLUGS = [
+  "madrid",
+  "barcelona",
+  ...PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_PUBLISHED_SLUGS,
   "valencia",
   "malaga",
   "sevilla",
@@ -84,12 +117,20 @@ export function localPackArrasGestionHref(slug: string): string {
   return `${PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH}/${slug}`;
 }
 
+export function localPackArrasRevisionCompradorHref(slug: string): string {
+  return `${PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH}/${slug}`;
+}
+
 export function isPackLauAdminLocalSlugPublished(slug: string): boolean {
   return (PACK_LAU_ADMIN_LOCAL_PUBLISHED_SLUGS as readonly string[]).includes(slug);
 }
 
 export function isPackArrasGestionLocalSlugPublished(slug: string): boolean {
   return (PACK_ARRAS_GESTION_LOCAL_PUBLISHED_SLUGS as readonly string[]).includes(slug);
+}
+
+export function isPackArrasRevisionCompradorLocalSlugPublished(slug: string): boolean {
+  return (PACK_ARRAS_REVISION_COMPRADOR_LOCAL_PUBLISHED_SLUGS as readonly string[]).includes(slug);
 }
 
 export function getPublishedPackLauAdminLocalSlugs(): readonly string[] {
@@ -101,6 +142,9 @@ export function getPackLocalCityLabel(slug: string): string {
     PACK_LOCAL_CITY_BASES[slug]?.city ??
     PACK_ARRAS_GESTION_BCN_METRO_CITY_BASES[slug as keyof typeof PACK_ARRAS_GESTION_BCN_METRO_CITY_BASES]
       ?.city ??
+    PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_CITY_BASES[
+      slug as keyof typeof PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_CITY_BASES
+    ]?.city ??
     slug
   );
 }
@@ -119,6 +163,10 @@ function resolvePackArrasGestionDifferentiation(slug: string): LocalCityLandingF
 
 export function getPublishedPackArrasGestionLocalSlugs(): readonly string[] {
   return PACK_ARRAS_GESTION_LOCAL_PUBLISHED_SLUGS;
+}
+
+export function getPublishedPackArrasRevisionCompradorLocalSlugs(): readonly string[] {
+  return PACK_ARRAS_REVISION_COMPRADOR_LOCAL_PUBLISHED_SLUGS;
 }
 
 function mergeFaq(
@@ -282,6 +330,89 @@ export function toPackArrasGestionLocalConfig(slug: string): PackCommercialLocal
   );
 }
 
+function resolvePackArrasRevisionCompradorCityBase(slug: string): PackLocalCityBase | null {
+  return (
+    PACK_LOCAL_CITY_BASES[slug] ??
+    PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_CITY_BASES[
+      slug as keyof typeof PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_CITY_BASES
+    ] ??
+    null
+  );
+}
+
+function resolvePackArrasRevisionCompradorDifferentiation(slug: string): LocalCityLandingFields | null {
+  return (
+    PACK_ARRAS_REVISION_COMPRADOR_LOCAL_DIFFERENTIATION[slug] ??
+    PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_DIFFERENTIATION[
+      slug as keyof typeof PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_DIFFERENTIATION
+    ] ??
+    null
+  );
+}
+
+export function toPackArrasRevisionCompradorLocalConfig(slug: string): PackCommercialLocalLandingConfig | null {
+  const cityBase = resolvePackArrasRevisionCompradorCityBase(slug);
+  const diff = resolvePackArrasRevisionCompradorDifferentiation(slug);
+  const localSeoRaw = getPackArrasRevisionCompradorBcnMetroSeo(slug) ?? getPackArrasRevisionCompradorLocalSeo(slug);
+  if (!cityBase || !diff || !localSeoRaw) return null;
+
+  const compraLocalSlug = isPackArrasRevisionCompradorBcnMetroSlug(slug) ? "barcelona" : slug;
+
+  const metroSiblingLinks =
+    slug === "barcelona"
+      ? PACK_ARRAS_REVISION_COMPRADOR_BCN_METRO_PUBLISHED_SLUGS.map((metroSlug) => ({
+          href: localPackArrasRevisionCompradorHref(metroSlug),
+          label: `Pack comprador · ${getPackLocalCityLabel(metroSlug)}`,
+        }))
+      : isPackArrasRevisionCompradorBcnMetroSlug(slug)
+        ? [{ href: localPackArrasRevisionCompradorHref("barcelona"), label: "Pack comprador Barcelona ciudad" }]
+        : [];
+
+  const relatedLinksExtra: { href: string; label: string }[] = [
+    ...metroSiblingLinks,
+    { href: `/servicios/contrato-arras-local/${slug}`, label: `Contrato arras · ${cityBase.city}` },
+    ...(isRevisionDocumentalPostArrasLocalSlugPublished(slug)
+      ? [
+          {
+            href: localRevisionDocumentalPostArrasHref(slug),
+            label: `Revisión post-arras · ${cityBase.city}`,
+          },
+        ]
+      : []),
+    {
+      href: localServicioCompletoCompraHref(compraLocalSlug),
+      label: `Servicio completo compra 890 € · ${getPackLocalCityLabel(compraLocalSlug)}`,
+    },
+    { href: PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH, label: "Pack nacional arras + revisión comprador" },
+  ];
+  if (slug === "barcelona" || isPackArrasRevisionCompradorBcnMetroSlug(slug)) {
+    relatedLinksExtra.push({
+      href: PACK_COMPRADOR_BARCELONA_LANDING_PATH,
+      label: "Pack comprador Barcelona despacho (395 € post-arras)",
+    });
+  }
+  if (isComprarPisoSinAgenciaSlugPublished(slug)) {
+    relatedLinksExtra.push({
+      href: localComprarPisoSinAgenciaHref(slug),
+      label: `Comprar sin agencia · ${cityBase.city}`,
+    });
+  }
+
+  const seoWithSteps = {
+    ...localSeoRaw,
+    stepLocalNotes: normalizePackArrasCompradorStepLocalNotes(localSeoRaw.stepLocalNotes, cityBase.city),
+  };
+
+  return applyLocalFields(
+    PACK_ARRAS_REVISION_COMPRADOR_LANDING,
+    localPackArrasRevisionCompradorHref(slug),
+    cityBase,
+    diff,
+    seoWithSteps,
+    relatedLinksExtra,
+  );
+}
+
 export function getAllPublishedPackLocalConfigs(): PackCommercialLocalLandingConfig[] {
   const configs: PackCommercialLocalLandingConfig[] = [];
   for (const slug of PACK_LAU_ADMIN_LOCAL_PUBLISHED_SLUGS) {
@@ -290,6 +421,10 @@ export function getAllPublishedPackLocalConfigs(): PackCommercialLocalLandingCon
   }
   for (const slug of PACK_ARRAS_GESTION_LOCAL_PUBLISHED_SLUGS) {
     const c = toPackArrasGestionLocalConfig(slug);
+    if (c) configs.push(c);
+  }
+  for (const slug of PACK_ARRAS_REVISION_COMPRADOR_LOCAL_PUBLISHED_SLUGS) {
+    const c = toPackArrasRevisionCompradorLocalConfig(slug);
     if (c) configs.push(c);
   }
   return configs;

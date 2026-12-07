@@ -118,8 +118,10 @@ import {
 } from "@/lib/administracion-alquiler-metro-landings";
 import {
   getPublishedPackArrasGestionLocalSlugs,
+  getPublishedPackArrasRevisionCompradorLocalSlugs,
   getPublishedPackLauAdminLocalSlugs,
   localPackArrasGestionHref,
+  localPackArrasRevisionCompradorHref,
   localPackLauAdminHref,
 } from "@/lib/pack-comercial-local-cities";
 
@@ -500,6 +502,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
+  const packArrasRevisionCompradorLocal: MetadataRoute.Sitemap =
+    getPublishedPackArrasRevisionCompradorLocalSlugs().map((slug) => ({
+      url: `${base}${localPackArrasRevisionCompradorHref(slug)}`,
+      lastModified: localDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    }));
+
   return [
     ...core,
     ...servicios,
@@ -528,6 +538,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...administracionAlquilerMetro,
     ...packLauAdminLocal,
     ...packArrasGestionLocal,
+    ...packArrasRevisionCompradorLocal,
     ...gestoriaHub,
     ...gestoriaInmobiliariaLocalCiudades,
     ...gestoriaCityVerticalHubs,

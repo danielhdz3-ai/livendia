@@ -1,7 +1,10 @@
 import { pickUniqueLandingImages } from "@/lib/pick-unique-landing-images";
 import { SIN_AGENCIA_STEP_IMAGE_POOL } from "@/lib/sin-agencia-paso-a-paso-image-pools";
 import type { VenderSinAgenciaProcessStep } from "@/lib/vender-piso-sin-agencia-barcelona-modules";
-import { LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL } from "@/lib/catalog.public";
+import {
+  LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
+  LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
+} from "@/lib/catalog.public";
 
 /** Notas locales por paso (5) — landings pack arras metro/zona. */
 export function packArrasMetroStepLocalNotes(zoneDetail: string): readonly string[] {
@@ -11,6 +14,17 @@ export function packArrasMetroStepLocalNotes(zoneDetail: string): readonly strin
     "Recogida documental: cèdula, ITE, certificado de comunidad y nota simple.",
     `Arras 145 € CCCat (621-4 a 621-9), cláusula 621-49 si hay hipoteca — ${zoneDetail}.`,
     "Informe semáforo pre-notaría y coordinación de escritura sin rebajas tardías.",
+  ] as const;
+}
+
+/** Notas locales pack comprador 495 € (sin desglose arras/revisión) — zonas metro Barcelona. */
+export function packArrasCompradorMetroStepLocalNotes(zoneDetail: string): readonly string[] {
+  return [
+    `Llamada con gestor: vendedor, precio pactado, hipoteca y documentación inicial — ${zoneDetail}.`,
+    `Contratas el pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. y activas panel Livendia.`,
+    "Arras redactadas o enmendadas con criterio comprador (621-49 CCCat si hay hipoteca).",
+    `Revisión documental: cèdula, ITE, comunidad y nota simple — ${zoneDetail}.`,
+    "Informe veredicto y llamada pre-notaría con semáforo de riesgos.",
   ] as const;
 }
 
@@ -37,6 +51,26 @@ export function getPackArrasGestionStepImages(slug: string): readonly [string, s
 }
 
 /** Asegura 5 notas locales (compatibilidad landings antiguas con 4 pasos). */
+export function normalizePackArrasCompradorStepLocalNotes(
+  notes: readonly string[],
+  city: string,
+): readonly [string, string, string, string, string] {
+  const fifthDefault = `Informe veredicto y coordinación de hitos hasta escritura en ${city}.`;
+  if (notes.length >= 5) {
+    return [notes[0]!, notes[1]!, notes[2]!, notes[3]!, notes[4]!];
+  }
+  if (notes.length === 4) {
+    return [notes[0]!, notes[1]!, notes[2]!, notes[3]!, fifthDefault];
+  }
+  return [
+    `Llamada con gestor: operación entre particulares en ${city}.`,
+    `Contratas el pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
+    "Arras equilibradas y coherencia con lo pactado con el vendedor.",
+    `Due diligence documental (comunidad, registro, ITE/cèdula) en ${city}.`,
+    fifthDefault,
+  ];
+}
+
 export function normalizePackArrasStepLocalNotes(
   notes: readonly string[],
   city: string,
@@ -75,7 +109,7 @@ export function buildPackArrasRevisionCompradorSteps(
   priceLabel: string,
   localNotes: readonly string[],
 ): readonly VenderSinAgenciaProcessStep[] {
-  const notes = normalizePackArrasStepLocalNotes(localNotes, city);
+  const notes = normalizePackArrasCompradorStepLocalNotes(localNotes, city);
   const imgs = getPackArrasGestionStepImages(slug);
 
   return [
