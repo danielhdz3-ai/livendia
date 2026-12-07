@@ -18,7 +18,9 @@ import {
 } from "@/lib/catalog.public";
 import {
   buildPackArrasGestionSteps,
+  buildPackArrasRevisionCompradorSteps,
   PACK_ARRAS_GESTION_PROCESS,
+  PACK_ARRAS_REVISION_COMPRADOR_PROCESS,
 } from "@/lib/pack-arras-gestion-process-modules";
 import {
   buildServicioAlquilerIntegralSteps,
@@ -137,6 +139,18 @@ function nationalizePackArrasMeta(priceLabel: string): NationalPasoAPasoMeta {
   };
 }
 
+function nationalizePackArrasCompraMeta(priceLabel: string): NationalPasoAPasoMeta {
+  return {
+    eyebrow: PACK_ARRAS_REVISION_COMPRADOR_PROCESS.eyebrow,
+    title: PACK_ARRAS_REVISION_COMPRADOR_PROCESS.titleTemplate(priceLabel),
+    intro: PACK_ARRAS_REVISION_COMPRADOR_PROCESS.introTemplate(),
+    alwaysWithYouTitle: PACK_ARRAS_REVISION_COMPRADOR_PROCESS.alwaysWithYouTitle,
+    alwaysWithYouBody: PACK_ARRAS_REVISION_COMPRADOR_PROCESS.alwaysWithYouBody,
+    serviceLine: PACK_ARRAS_REVISION_COMPRADOR_PROCESS.serviceLine,
+    feeNote: `${priceLabel} IVA incl. · sin comisión sobre el precio de compra · gestor online en ${CITY}.`,
+  };
+}
+
 function genericContratoMeta(priceLabel: string, serviceLabel: string): NationalPasoAPasoMeta {
   return {
     eyebrow: `Qué incluye ${serviceLabel}`,
@@ -194,6 +208,7 @@ function buildGenericContratoSteps(
 function expertVariantForSlug(slug: string, kind: ServiceLandingModuleKind): NationalExpertGestorsVariant {
   if (slug.includes("servicio-completo-venta") || slug.includes("vender-piso")) return "servicio-completo-venta";
   if (slug.includes("servicio-completo-compra") || slug.includes("comprar-piso")) return "servicio-completo-compra";
+  if (slug === "pack-arras-revision-documental-comprador") return "servicio-completo-compra";
   if (slug.includes("pack-arras") || slug.includes("gestion-documental-vendedor")) return "pack-arras";
   if (kind === "admin") return "admin";
   if (kind === "alquiler") return "alquiler";
@@ -250,6 +265,23 @@ export function resolveNationalServicePasoAPaso(
       steps: buildComprarSinAgenciaBarcelonaSteps(priceLabel, "barcelona-capital", CITY),
       expertVariant,
       onlineModule,
+      gestoriaFocus: "compraventa",
+    };
+  }
+
+  if (primarySlug === "pack-arras-revision-documental-comprador") {
+    const notes = [
+      "Llamada inicial: vendedor, señal, hipoteca y documentación que ya tienes.",
+      `Contratas el pack ${priceLabel} IVA incl. y abres expediente en panel Livendia.`,
+      "Redacción de arras equilibradas y coordinación de firma con el vendedor.",
+      "Revisión de comunidad, nota registral, ITE y coherencia con arras.",
+      "Informe veredicto y llamada antes de notaría — decisión con datos.",
+    ] as const;
+    return {
+      meta: nationalizePackArrasCompraMeta(priceLabel),
+      steps: buildPackArrasRevisionCompradorSteps(CITY, "espana", priceLabel, notes),
+      expertVariant,
+      onlineModule: "gestoria-digital",
       gestoriaFocus: "compraventa",
     };
   }

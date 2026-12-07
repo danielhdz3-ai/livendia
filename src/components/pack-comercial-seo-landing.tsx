@@ -34,6 +34,7 @@ import {
   GESTION_DOCUMENTAL_VENDEDOR_SLUG,
   PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
   PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
+  PACK_ARRAS_REVISION_COMPRADOR_SLUG,
   LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR,
   PACK_COMPRADOR_BARCELONA_EUR,
   PACK_COMPRADOR_BARCELONA_LANDING_PATH,
@@ -46,10 +47,15 @@ import {
 } from "@/lib/pack-comercial-whatsapp";
 import {
   buildPackArrasGestionSteps,
+  buildPackArrasRevisionCompradorSteps,
   defaultPackArrasGestionTestimonials,
   PACK_ARRAS_GESTION_PROCESS,
+  PACK_ARRAS_REVISION_COMPRADOR_PROCESS,
 } from "@/lib/pack-arras-gestion-process-modules";
-import { LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL } from "@/lib/catalog.public";
+import {
+  LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
+  PACK_ARRAS_GESTION_VENDEDOR_SLUG,
+} from "@/lib/catalog.public";
 import { VentaClusterProductPicker } from "@/components/venta-cluster-product-picker";
 
 const STEP_ICONS = [ClipboardList, FileText, Users, Shield] as const;
@@ -163,14 +169,25 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
   const isSinglePaymentArrasPack = isVentaPack || isCompraArrasPack;
   const packArrasCity = local?.city ?? "España";
   const packArrasSlug = local?.slug ?? "nacional";
+  const packArrasLocalNotes = localSeo?.stepLocalNotes ?? [];
   const packArrasProcessSteps = isVentaPack
-    ? buildPackArrasGestionSteps(
-        packArrasCity,
-        packArrasSlug,
-        config.totalPriceLabel,
-        localSeo?.stepLocalNotes ?? [],
-      )
-    : null;
+    ? buildPackArrasGestionSteps(packArrasCity, packArrasSlug, config.totalPriceLabel, packArrasLocalNotes)
+    : isCompraArrasPack
+      ? buildPackArrasRevisionCompradorSteps(
+          packArrasCity,
+          packArrasSlug,
+          config.totalPriceLabel,
+          packArrasLocalNotes.length > 0
+            ? packArrasLocalNotes
+            : [
+                "Llamada inicial: vendedor, señal, hipoteca y documentación que ya tienes.",
+                `Contratas el pack ${config.totalPriceLabel} IVA incl. y abres expediente en panel Livendia.`,
+                "Redacción de arras equilibradas y coordinación de firma con el vendedor.",
+                "Revisión de comunidad, nota registral, ITE y coherencia con arras.",
+                "Informe veredicto y llamada antes de notaría — decisión con datos.",
+              ],
+        )
+      : null;
   const packTestimonials = isVentaPack
     ? localSeo?.testimonials?.length
       ? localSeo.testimonials
@@ -336,14 +353,42 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
             <VentaSinAgenciaPasoAPasoSection
               city={packArrasCity}
               priceLabel={config.totalPriceLabel}
-              eyebrow={PACK_ARRAS_GESTION_PROCESS.eyebrow}
-              title={PACK_ARRAS_GESTION_PROCESS.titleTemplate(packArrasCity)}
-              intro={PACK_ARRAS_GESTION_PROCESS.introTemplate(packArrasCity)}
+              eyebrow={
+                isCompraArrasPack
+                  ? PACK_ARRAS_REVISION_COMPRADOR_PROCESS.eyebrow
+                  : PACK_ARRAS_GESTION_PROCESS.eyebrow
+              }
+              title={
+                isCompraArrasPack
+                  ? PACK_ARRAS_REVISION_COMPRADOR_PROCESS.titleTemplate(config.totalPriceLabel)
+                  : PACK_ARRAS_GESTION_PROCESS.titleTemplate(packArrasCity)
+              }
+              intro={
+                isCompraArrasPack
+                  ? PACK_ARRAS_REVISION_COMPRADOR_PROCESS.introTemplate()
+                  : PACK_ARRAS_GESTION_PROCESS.introTemplate(packArrasCity)
+              }
               steps={packArrasProcessSteps}
-              alwaysWithYouTitle={PACK_ARRAS_GESTION_PROCESS.alwaysWithYouTitle}
-              alwaysWithYouBody={PACK_ARRAS_GESTION_PROCESS.alwaysWithYouBody}
-              serviceLine={PACK_ARRAS_GESTION_PROCESS.serviceLine}
-              feeNote={`Sin comisión sobre el precio de venta. Trámite online con gestor real — pack ${LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL} IVA incl.`}
+              alwaysWithYouTitle={
+                isCompraArrasPack
+                  ? PACK_ARRAS_REVISION_COMPRADOR_PROCESS.alwaysWithYouTitle
+                  : PACK_ARRAS_GESTION_PROCESS.alwaysWithYouTitle
+              }
+              alwaysWithYouBody={
+                isCompraArrasPack
+                  ? PACK_ARRAS_REVISION_COMPRADOR_PROCESS.alwaysWithYouBody
+                  : PACK_ARRAS_GESTION_PROCESS.alwaysWithYouBody
+              }
+              serviceLine={
+                isCompraArrasPack
+                  ? PACK_ARRAS_REVISION_COMPRADOR_PROCESS.serviceLine
+                  : PACK_ARRAS_GESTION_PROCESS.serviceLine
+              }
+              feeNote={
+                isCompraArrasPack
+                  ? `${config.totalPriceLabel} IVA incl. · sin comisión sobre el precio de compra · gestor online en ${packArrasCity}.`
+                  : `Sin comisión sobre el precio de venta. Trámite online con gestor real — pack ${LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL} IVA incl.`
+              }
             />
           ) : (
             <section className="border-t border-slate-200 bg-white px-4 py-16 sm:px-6">
@@ -644,11 +689,20 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
         <ServiceLandingSharedSections
           serviceLabel={config.heroH1}
           city={local?.city}
-          primarySlug={isVentaPack ? "servicio-completo-venta" : "servicio-completo-compra"}
+          primarySlug={
+            isVentaPack
+              ? PACK_ARRAS_GESTION_VENDEDOR_SLUG
+              : isCompraArrasPack
+                ? PACK_ARRAS_REVISION_COMPRADOR_SLUG
+                : "servicio-completo-compra"
+          }
+          priceLabel={isSinglePaymentArrasPack ? config.totalPriceLabel : undefined}
           localLandingSlug={local?.slug}
+          skipNationalStandardModules={isSinglePaymentArrasPack}
           skipGestorPlatform={false}
-          skipFoundersBanner={isVentaPack}
-          skipCommissionCompare={isVentaPack}
+          skipFoundersBanner={isVentaPack || isCompraArrasPack}
+          skipCommissionCompare={isVentaPack || isCompraArrasPack}
+          skipExpertGestors={isSinglePaymentArrasPack}
           testimonialsCtaHref={config.path}
           testimonialsCtaLabel="Contratar este pack"
         />

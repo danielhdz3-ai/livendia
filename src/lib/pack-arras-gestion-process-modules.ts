@@ -1,7 +1,11 @@
 import { pickUniqueLandingImages } from "@/lib/pick-unique-landing-images";
 import { SIN_AGENCIA_STEP_IMAGE_POOL } from "@/lib/sin-agencia-paso-a-paso-image-pools";
 import type { VenderSinAgenciaProcessStep } from "@/lib/vender-piso-sin-agencia-barcelona-modules";
-import { LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL } from "@/lib/catalog.public";
+import {
+  CONTRATO_ARRAS_LOCAL_PRICE_LABEL,
+  LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
+  REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL,
+} from "@/lib/catalog.public";
 
 /** Notas locales por paso (5) — landings pack arras metro/zona. */
 export function packArrasMetroStepLocalNotes(zoneDetail: string): readonly string[] {
@@ -55,6 +59,126 @@ export function normalizePackArrasStepLocalNotes(
     `Redacción y firma de arras CCCat equilibradas con el comprador.`,
     fifthDefault,
   ];
+}
+
+export const PACK_ARRAS_REVISION_COMPRADOR_PROCESS = {
+  eyebrow: "Qué incluye tu pack arras + revisión documental",
+  titleTemplate: (priceLabel: string) =>
+    `Cómo comprar entre particulares con pack ${priceLabel}, paso a paso`,
+  introTemplate: () =>
+    "Cinco fases con el mismo gestor Livendia. Tú cierras con el vendedor; nosotros redactamos arras con criterio comprador y auditamos la documentación antes de notaría — sin comisión sobre el precio del piso.",
+  alwaysWithYouTitle: "Tu expediente en el panel",
+  alwaysWithYouBody:
+    "Contratos, informes de revisión e historial con tu gestor en el área de cliente Livendia. Consulta el estado de tu compra sin depender de correos sueltos.",
+  serviceLine: "Pack arras + revisión comprador · Livendia",
+} as const;
+
+export function buildPackArrasRevisionCompradorSteps(
+  city: string,
+  slug: string,
+  priceLabel: string,
+  localNotes: readonly string[],
+): readonly VenderSinAgenciaProcessStep[] {
+  const notes = normalizePackArrasStepLocalNotes(localNotes, city);
+  const imgs = getPackArrasGestionStepImages(slug);
+
+  return [
+    {
+      step: 1,
+      title: "Llamada con tu gestor: le cuentas la operación",
+      description: `Precio pactado, plazos, hipoteca y documentación que te ha pasado el vendedor. ${notes[0]}`,
+      howWeDoIt: [
+        "Contacto por teléfono o WhatsApp — sin compromiso.",
+        "Repaso de riesgos antes de firmar arras o ingresar señal.",
+        "Calendario realista hasta notaría.",
+        "Plan: arras equilibradas + revisión documental post-arras.",
+      ],
+      checklist: [
+        "Gestor humano desde el minuto uno",
+        "Orientación compra entre particulares",
+        "Sin comisión sobre el precio del piso",
+        "Misma persona hasta la escritura",
+      ],
+      imageSrc: imgs[0],
+      imageAlt: `Gestor Livendia con comprador — pack arras ${city}`,
+    },
+    {
+      step: 2,
+      title: `Contratas el pack (${priceLabel} IVA incl.)`,
+      description: `Un solo pago: arras (${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}) + revisión documental post-arras (${REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL}). ${notes[1]}`,
+      howWeDoIt: [
+        "Contratación online desde esta landing.",
+        "Confirmación de pago y acceso al panel Livendia.",
+        "Gestor dedicado a tu compra.",
+        "Factura y condiciones en tu expediente.",
+      ],
+      checklist: [
+        `${priceLabel} IVA incl. — precio cerrado`,
+        "Sin porcentaje sobre el precio de compra",
+        "Panel activo desde el primer día",
+        "Pack si ya tienes piso y vendedor",
+      ],
+      imageSrc: imgs[1],
+      imageAlt: `Contratar pack arras y revisión Livendia — ${city}`,
+    },
+    {
+      step: 3,
+      title: "Redacción y firma de arras",
+      description: `Borrador equilibrado (penitenciales o confirmatorias), plazos, señal e hipoteca. ${notes[2]}`,
+      howWeDoIt: [
+        "Cláusulas con criterio comprador cuando procede.",
+        "Coherencia entre precio verbal y contrato escrito.",
+        "Condición suspensiva de hipoteca si aplica.",
+        "Revisión conjunta antes de entregar la señal.",
+      ],
+      checklist: [
+        "Arras adaptadas a tu operación",
+        "Sin plantillas copiadas de internet",
+        "Anejos reflejados si procede",
+        "Coordinación con el vendedor",
+      ],
+      imageSrc: imgs[2],
+      imageAlt: `Contrato de arras comprador — ${city}`,
+    },
+    {
+      step: 4,
+      title: "Revisión documental post-arras",
+      description: `Comunidad, nota simple, ITE, cargas y coherencia con lo pactado en arras. ${notes[3]}`,
+      howWeDoIt: [
+        "Solicitud o recepción de certificados del vendedor.",
+        "Análisis de actas, derramas y deuda de comunidad.",
+        "Consulta registral y urbanística orientativa.",
+        "Informe en 48 h · entrega PDF en 3–5 días laborables.",
+      ],
+      checklist: [
+        "Due diligence pre-escritura",
+        "Gestor persigue documentación faltante",
+        "Subida segura de PDFs en panel",
+        "Asesoramiento telefónico durante el proceso",
+      ],
+      imageSrc: imgs[3],
+      imageAlt: `Revisión documental comprador — ${city}`,
+    },
+    {
+      step: 5,
+      title: "Veredicto e informe antes de notaría",
+      description: `Llamada de veredicto, semáforo de riesgos y orientación hasta escritura. ${notes[4]}`,
+      howWeDoIt: [
+        "Informe ejecutivo con hallazgos y recomendaciones.",
+        "Llamada con gestor para decidir con datos.",
+        "Dudas de última hora antes de notaría.",
+        "Orientación sobre ITP y hitos finales (sin liquidar por ti salvo encargo).",
+      ],
+      checklist: [
+        "Menos sorpresas días antes de firmar",
+        "Gestor disponible por WhatsApp",
+        "Decisión informada antes del pago total",
+        "Expediente archivado en panel",
+      ],
+      imageSrc: imgs[4],
+      imageAlt: `Veredicto pre-escritura comprador — ${city}`,
+    },
+  ] as const;
 }
 
 export function buildPackArrasGestionSteps(
