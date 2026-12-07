@@ -75,6 +75,17 @@ export const LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_PRICE_CENTS =
 /** Servicio único de checkout del pack arras + gestión documental vendedor. */
 export const PACK_ARRAS_GESTION_VENDEDOR_SLUG = "pack-arras-gestion-documental-vendedor" as const;
 
+/** Pack comprador nacional: arras + revisión documental post-arras — mismo importe que pack vendedor. */
+export const LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR =
+  CONTRATO_ARRAS_LOCAL_PRICE_EUR + REVISION_DOCUMENTAL_POST_ARRAS_PRICE_EUR;
+export const LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_PRICE_CENTS =
+  LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR * 100;
+export const LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL = `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR} €`;
+export const PACK_ARRAS_REVISION_COMPRADOR_SLUG = "pack-arras-revision-documental-comprador" as const;
+export const PACK_ARRAS_REVISION_COMPRADOR_SLUGS = [PACK_ARRAS_REVISION_COMPRADOR_SLUG] as const;
+export const PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH =
+  "/servicios/pack-arras-revision-documental-comprador" as const;
+
 /** Administración de alquiler — cuota mensual IVA incl. */
 export const ADMINISTRACION_ALQUILER_MONTHLY_PRICE_EUR = 59;
 export const ADMINISTRACION_ALQUILER_MONTHLY_PRICE_CENTS =
@@ -187,6 +198,7 @@ export const FIXED_CATALOG_PRICE_CENTS: Record<string, number> = {
   [SERVICIO_ALQUILER_INTEGRAL_SLUG]: SERVICIO_ALQUILER_INTEGRAL_PRICE_CENTS,
   [GESTION_DOCUMENTAL_VENDEDOR_SLUG]: GESTION_DOCUMENTAL_VENDEDOR_PRICE_CENTS,
   [PACK_ARRAS_GESTION_VENDEDOR_SLUG]: LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_PRICE_CENTS,
+  [PACK_ARRAS_REVISION_COMPRADOR_SLUG]: LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_PRICE_CENTS,
   [PACK_COMPRADOR_BARCELONA_SLUG]: PACK_COMPRADOR_BARCELONA_PRICE_CENTS,
   [ACOMPANAMIENTO_COMPRA_PARKING_TRASTERO_SLUG]: ACOMPANAMIENTO_COMPRA_PARKING_TRASTERO_PRICE_CENTS,
   "servicio-completo-compra": SERVICIO_COMPLETO_CV_PRICE_CENTS,
@@ -295,6 +307,26 @@ export const CATALOG_SERVICE_SEEDS: CatalogServiceSeed[] = [
       "Área de cliente Livendia",
     ],
     badge: "Pack venta · 495 €",
+  },
+  {
+    slug: PACK_ARRAS_REVISION_COMPRADOR_SLUG,
+    name: "Pack arras + revisión documental comprador",
+    description:
+      "Pack para comprar entre particulares con vendedor ya elegido: contrato de arras redactado a medida (protección comprador) y revisión documental integral post-arras hasta notaría (comunidad, derramas, ITE, nota registral, informe veredicto). Un solo pago, un gestor dedicado.",
+    category: "compraventa",
+    price_cents: LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_PRICE_CENTS,
+    is_recurring: false,
+    features: [
+      "Contrato de arras penitenciales o confirmatorias redactado a medida — plazos, señal, hipoteca y condición suspensiva",
+      "Revisión de coherencia entre precio pactado, reserva previa y borrador de arras",
+      "Revisión de actas de comunidad, derramas pendientes y certificados",
+      "Análisis ITE, cédula de habitabilidad y certificado energético si procede",
+      "Nota registral actualizada y consulta urbanística orientativa",
+      "Informe ejecutivo PDF + llamada de veredicto con gestor",
+      "Asesoramiento telefónico hasta escritura — sin comisión sobre el precio del piso",
+      "Área de cliente Livendia",
+    ],
+    badge: "Pack compra · 495 €",
   },
   {
     slug: PACK_COMPRADOR_BARCELONA_SLUG,
@@ -664,6 +696,7 @@ function sortServicesWithinCategory(category: string, items: PublicService[]): P
     if (category === "compraventa") {
       const order = [
         PACK_ARRAS_GESTION_VENDEDOR_SLUG,
+        PACK_ARRAS_REVISION_COMPRADOR_SLUG,
         PACK_COMPRADOR_BARCELONA_SLUG,
         "contrato-arras-penitenciales",
         "contrato-arras-confirmatorias",
@@ -736,6 +769,7 @@ export const SERVICE_IMAGES: Record<string, string> = {
   "gestion-documental-vendedor": "/images/gestoria20.jpg",
   [CONSULTA_FISCAL_VENDEDOR_SLUG]: "/images/gestoria3.jpg",
   "pack-arras-gestion-documental-vendedor": "/images/servicio-completo-venta-hero.jpg",
+  [PACK_ARRAS_REVISION_COMPRADOR_SLUG]: "/images/familia2.jpg",
   [PACK_COMPRADOR_BARCELONA_SLUG]: "/images/fundadores-oficina.png",
   "acompanamiento-compra-parking-trastero": "/images/contratos6.jpg",
   /** Landing informativa (no catálogo DB) — imagen principal de la página dedicada */
@@ -751,6 +785,7 @@ export const SERVICE_IMAGES: Record<string, string> = {
 const SERVICE_LANDING_PATH_OVERRIDES: Record<string, string> = {
   "contrato-arras-confirmatorias": "/servicios/contrato-de-arras",
   [PACK_ARRAS_GESTION_VENDEDOR_SLUG]: PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  [PACK_ARRAS_REVISION_COMPRADOR_SLUG]: PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
   [PACK_COMPRADOR_BARCELONA_SLUG]: PACK_COMPRADOR_BARCELONA_LANDING_PATH,
 };
 
@@ -769,6 +804,7 @@ export const SERVICE_CARD_TITLE: Record<string, string> = {
   "revision-documental-post-arras": "Revisión documental post-arras",
   "gestion-documental-vendedor": "Gestión documental vendedor",
   "pack-arras-gestion-documental-vendedor": "Pack arras + gestión vendedor",
+  [PACK_ARRAS_REVISION_COMPRADOR_SLUG]: "Pack arras + revisión comprador",
   [PACK_COMPRADOR_BARCELONA_SLUG]: "Pack comprador Barcelona",
   "acompanamiento-compra-parking-trastero": "Compra parking o trastero",
   "contrato-arras-penitenciales": "Arras penitenciales",

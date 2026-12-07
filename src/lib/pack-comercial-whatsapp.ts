@@ -1,13 +1,15 @@
 import {
   LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
+  LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
   LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_LABEL,
   PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
   PACK_LAU_ADMIN_LANDING_PATH,
 } from "@/lib/catalog.public";
 import { getWhatsAppHref } from "@/lib/business-nap";
 import { buildCampaignUrl } from "@/lib/utm";
 
-export type PackCommercialWhatsAppVariant = "lau-admin" | "arras-gestion";
+export type PackCommercialWhatsAppVariant = "lau-admin" | "arras-gestion" | "arras-revision-compra";
 
 export type PackCommercialWhatsAppContext = {
   variant: PackCommercialWhatsAppVariant;
@@ -27,6 +29,13 @@ export function getPackCommercialWhatsAppPrefill({
     return city
       ? `Hola, estoy viendo el Pack Contrato + Administración (${price}) en ${city} y me gustaría gestionar mi alquiler.`
       : `Hola, estoy viendo el Pack Contrato + Administración (${price}) y me gustaría gestionar mi alquiler.`;
+  }
+
+  if (variant === "arras-revision-compra") {
+    const price = LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL;
+    return city
+      ? `Hola, me interesa el Pack arras + revisión comprador (${price}) en ${city} para blindar mi compra entre particulares.`
+      : `Hola, me interesa el Pack arras + revisión comprador (${price}) para blindar mi compra entre particulares.`;
   }
 
   const price = LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL;
@@ -53,7 +62,12 @@ export function getPackCommercialWhatsAppPlacement({
   variant,
   slug,
 }: Pick<PackCommercialWhatsAppContext, "variant" | "slug">): string {
-  const pack = variant === "lau-admin" ? "lau_admin" : "arras_gestion";
+  const pack =
+    variant === "lau-admin"
+      ? "lau_admin"
+      : variant === "arras-revision-compra"
+        ? "arras_revision_compra"
+        : "arras_gestion";
   return slug ? `pack_${pack}_${slug}_whatsapp` : `pack_${pack}_whatsapp`;
 }
 
@@ -64,6 +78,7 @@ export function getPackCommercialWhatsAppHref(ctx: PackCommercialWhatsAppContext
 export function resolvePackVariantFromPath(path: string): PackCommercialWhatsAppVariant | null {
   if (path.startsWith(PACK_LAU_ADMIN_LANDING_PATH)) return "lau-admin";
   if (path.startsWith(PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH)) return "arras-gestion";
+  if (path.startsWith(PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH)) return "arras-revision-compra";
   return null;
 }
 

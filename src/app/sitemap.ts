@@ -165,6 +165,7 @@ const SERVICIO_SLUGS = [
   "venta-piso-particular-sin-agencia",
   "pack-contrato-lau-administracion-alquiler",
   "pack-arras-gestion-documental-vendedor",
+  "pack-arras-revision-documental-comprador",
   "pack-comprador-barcelona",
 ] as const;
 

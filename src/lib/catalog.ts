@@ -20,6 +20,7 @@ function normalizeServiceCategory(service: PublicService): PublicService {
     service.slug === "revision-documental-post-arras" ||
     service.slug === "gestion-documental-vendedor" ||
     service.slug === "pack-arras-gestion-documental-vendedor" ||
+    service.slug === "pack-arras-revision-documental-comprador" ||
     service.slug === "pack-comprador-barcelona"
   ) {
     return { ...service, category: "compraventa" };

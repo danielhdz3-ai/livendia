@@ -12,6 +12,8 @@ import {
   LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
   LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_LABEL,
   PACK_ARRAS_GESTION_VENDEDOR_SLUGS,
+  PACK_ARRAS_REVISION_COMPRADOR_SLUGS,
+  LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
   PACK_LAU_ADMIN_SLUGS,
   REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL,
 } from "@/lib/catalog.public";
@@ -32,7 +34,11 @@ export const metadata: Metadata = {
 export default async function PreciosPage() {
   const services = getMarketingPublicServices();
   const groups = groupByCategory(services);
-  const packSlugs = [...PACK_LAU_ADMIN_SLUGS, ...PACK_ARRAS_GESTION_VENDEDOR_SLUGS];
+  const packSlugs = [
+    ...PACK_LAU_ADMIN_SLUGS,
+    ...PACK_ARRAS_GESTION_VENDEDOR_SLUGS,
+    ...PACK_ARRAS_REVISION_COMPRADOR_SLUGS,
+  ];
   const servicesBySlug = Object.fromEntries(
     services.filter((s) => packSlugs.includes(s.slug as (typeof packSlugs)[number])).map((s) => [s.slug, s]),
   );

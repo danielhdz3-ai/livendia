@@ -33,6 +33,8 @@ import {
   LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_EUR,
   GESTION_DOCUMENTAL_VENDEDOR_SLUG,
   PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
+  LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR,
   PACK_COMPRADOR_BARCELONA_EUR,
   PACK_COMPRADOR_BARCELONA_LANDING_PATH,
   PACK_LAU_ADMIN_LANDING_PATH,
@@ -86,6 +88,9 @@ function getPackPriceEur(
 ): number {
   if (config.path === PACK_COMPRADOR_BARCELONA_LANDING_PATH) {
     return PACK_COMPRADOR_BARCELONA_EUR;
+  }
+  if (config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH) {
+    return LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_EUR;
   }
   if (config.contactNeedType === "venta") {
     return LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_EUR;
@@ -149,9 +154,13 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
       ? "lau-admin"
       : config.path === PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH
         ? "arras-gestion"
-        : null);
+        : config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH
+          ? "arras-revision-compra"
+          : null);
   const heroBullets = "heroBullets" in config ? config.heroBullets : undefined;
   const isVentaPack = config.contactNeedType === "venta";
+  const isCompraArrasPack = config.path === PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH;
+  const isSinglePaymentArrasPack = isVentaPack || isCompraArrasPack;
   const packArrasCity = local?.city ?? "España";
   const packArrasSlug = local?.slug ?? "nacional";
   const packArrasProcessSteps = isVentaPack
@@ -206,7 +215,7 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
                     </li>
                   </ul>
                   <p className="mt-2 text-sm text-blue-200">
-                    {isVentaPack
+                    {isSinglePaymentArrasPack
                       ? "IVA incluido · Un solo pago por tarjeta (495 €)"
                       : "IVA incluido · Contrata cada partida por separado"}
                   </p>
@@ -500,6 +509,13 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
           {isVentaPack ? (
             <LivendiaExpertGestorsSection city={local?.city} className="bg-[#F8FAFC]" />
           ) : null}
+          {isCompraArrasPack ? (
+            <LivendiaExpertGestorsSection
+              city={local?.city}
+              className="bg-[#F8FAFC]"
+              variant="servicio-completo-compra"
+            />
+          ) : null}
 
           <section className="border-t border-slate-200 px-4 py-16 sm:px-6">
             <div className="mx-auto max-w-6xl space-y-6">
@@ -611,7 +627,7 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
                   slug={config.primaryCtaSlug}
                   className="rounded-full bg-white px-8 py-4 text-base font-bold text-[#1A4FBF] shadow-lg hover:bg-slate-50"
                 >
-                  {isVentaPack
+                  {isSinglePaymentArrasPack
                     ? config.primaryCtaLabel
                     : `${config.primaryCtaLabel} · ${config.priceBreakdown[0]?.price}`}
                 </ContratarSlugButton>
