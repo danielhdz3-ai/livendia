@@ -1,11 +1,7 @@
 import { pickUniqueLandingImages } from "@/lib/pick-unique-landing-images";
 import { SIN_AGENCIA_STEP_IMAGE_POOL } from "@/lib/sin-agencia-paso-a-paso-image-pools";
 import type { VenderSinAgenciaProcessStep } from "@/lib/vender-piso-sin-agencia-barcelona-modules";
-import {
-  CONTRATO_ARRAS_LOCAL_PRICE_LABEL,
-  LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
-  REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL,
-} from "@/lib/catalog.public";
+import { LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL } from "@/lib/catalog.public";
 
 /** Notas locales por paso (5) — landings pack arras metro/zona. */
 export function packArrasMetroStepLocalNotes(zoneDetail: string): readonly string[] {
@@ -66,7 +62,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_PROCESS = {
   titleTemplate: (priceLabel: string) =>
     `Cómo comprar entre particulares con pack ${priceLabel}, paso a paso`,
   introTemplate: () =>
-    "Cinco fases con el mismo gestor Livendia. Tú cierras con el vendedor; nosotros redactamos arras con criterio comprador y auditamos la documentación antes de notaría — sin comisión sobre el precio del piso.",
+    "Cinco fases con el mismo gestor Livendia. Tú cierras con el vendedor; nosotros llevamos la operación con garantías jurídicas desde el primer momento hasta la escritura pública — tarifa plana, sin comisión sobre el precio del piso.",
   alwaysWithYouTitle: "Tu expediente en el panel",
   alwaysWithYouBody:
     "Contratos, informes de revisión e historial con tu gestor en el área de cliente Livendia. Consulta el estado de tu compra sin depender de correos sueltos.",
@@ -105,7 +101,7 @@ export function buildPackArrasRevisionCompradorSteps(
     {
       step: 2,
       title: `Contratas el pack (${priceLabel} IVA incl.)`,
-      description: `Un solo pago: arras (${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}) + revisión documental post-arras (${REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL}). ${notes[1]}`,
+      description: `Un solo pago con tarjeta por el pack completo (${priceLabel} IVA incl.). ${notes[1]}`,
       howWeDoIt: [
         "Contratación online desde esta landing.",
         "Confirmación de pago y acceso al panel Livendia.",

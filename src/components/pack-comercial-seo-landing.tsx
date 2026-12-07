@@ -219,18 +219,28 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
                     {config.heroH1}
                   </h1>
                   <p className="mt-5 text-lg leading-relaxed text-blue-100 sm:text-xl">{config.heroLead}</p>
-                  <ul className="mt-6 space-y-2 rounded-xl bg-white/10 p-4 ring-1 ring-white/20">
-                    {config.priceBreakdown.map((line) => (
-                      <li key={line.label} className="flex justify-between gap-4 text-sm sm:text-base">
-                        <span className="text-blue-100">{line.label}</span>
-                        <span className="font-bold text-white">{line.price}</span>
+                  {config.priceBreakdown.length === 1 ? (
+                    <div className="mt-6 rounded-xl bg-white/10 p-4 ring-1 ring-white/20">
+                      <p className="text-sm text-blue-100 sm:text-base">{config.priceBreakdown[0].label}</p>
+                      <p className="mt-1 text-3xl font-extrabold text-white sm:text-4xl">
+                        {config.totalPriceLabel}{" "}
+                        <span className="text-base font-semibold text-blue-100 sm:text-lg">IVA incl.</span>
+                      </p>
+                    </div>
+                  ) : (
+                    <ul className="mt-6 space-y-2 rounded-xl bg-white/10 p-4 ring-1 ring-white/20">
+                      {config.priceBreakdown.map((line) => (
+                        <li key={line.label} className="flex justify-between gap-4 text-sm sm:text-base">
+                          <span className="text-blue-100">{line.label}</span>
+                          <span className="font-bold text-white">{line.price}</span>
+                        </li>
+                      ))}
+                      <li className="flex justify-between gap-4 border-t border-white/20 pt-2 text-base sm:text-lg">
+                        <span className="font-semibold">Total estimado</span>
+                        <span className="text-2xl font-extrabold">{config.totalPriceLabel}</span>
                       </li>
-                    ))}
-                    <li className="flex justify-between gap-4 border-t border-white/20 pt-2 text-base sm:text-lg">
-                      <span className="font-semibold">Total estimado</span>
-                      <span className="text-2xl font-extrabold">{config.totalPriceLabel}</span>
-                    </li>
-                  </ul>
+                    </ul>
+                  )}
                   <p className="mt-2 text-sm text-blue-200">
                     {isSinglePaymentArrasPack
                       ? "IVA incluido · Un solo pago por tarjeta (495 €)"

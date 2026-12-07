@@ -15,7 +15,6 @@ import {
   PACK_ARRAS_REVISION_COMPRADOR_LANDING_PATH,
   PACK_ARRAS_REVISION_COMPRADOR_SLUG,
   LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
-  REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL,
   PACK_LAU_ADMIN_LANDING_PATH,
   PACK_LAU_ADMIN_SLUGS,
 } from "@/lib/catalog.public";
@@ -142,16 +141,12 @@ export function PreciosPackOffers({ servicesBySlug }: Props) {
             <p className="text-xs font-semibold uppercase tracking-wide text-[#1A4FBF]">Compra · Compradores</p>
             <h3 className="mt-2 text-xl font-bold text-[#1E293B]">Arras + revisión documental comprador</h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748b]">
-              Para comprar entre particulares con vendedor ya elegido: arras redactadas con criterio comprador y
-              due diligence de comunidad, ITE y registro antes de escriturar.
+              Compras entre particulares y ya tienes piso y vendedor: un solo pack con gestor dedicado, garantías
+              jurídicas y coordinación hasta la escritura pública.
             </p>
-            <ul className="mt-4 space-y-0">
-              <PackLine label="Contrato de arras (penitenciales)" price={CONTRATO_ARRAS_LOCAL_PRICE_LABEL} />
-              <PackLine label="Revisión documental post-arras" price={REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL} />
-            </ul>
             <p className="mt-4 text-2xl font-extrabold text-[#1A4FBF]">
               {LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL}{" "}
-              <span className="text-sm font-normal text-[#64748b]">total estimado</span>
+              <span className="text-sm font-normal text-[#64748b]">IVA incl. · tarifa plana</span>
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {packArrasRevisionCompraAvailable ? (
@@ -176,7 +171,7 @@ export function PreciosPackOffers({ servicesBySlug }: Props) {
               </Link>
             </div>
             <p className="mt-3 text-xs text-[#94a3b8]">
-              Un solo pago: arras y revisión documental con el mismo gestor hasta el veredicto pre-notaría.
+              Un solo pago: arras, revisión, coordinación y veredicto pre-notaría con el mismo gestor.
             </p>
           </li>
         </ul>

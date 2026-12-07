@@ -368,7 +368,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LANDING: PackCommercialLandingConfig 
   serviceSlugs: PACK_ARRAS_REVISION_COMPRADOR_SLUGS,
   metaTitle: `Pack arras + revisión documental comprador — ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.`,
   metaDescription:
-    "Pack compra entre particulares: contrato de arras (145 €) + revisión documental post-arras (350 €). Due diligence de comunidad, ITE y registro antes de escriturar. 495 € IVA incl.",
+    "Pack compra entre particulares a 495 € IVA incl.: arras, revisión documental, coordinación y garantías jurídicas desde el primer contacto hasta la escritura pública. Sin comisión sobre el precio del piso.",
   keywords: [
     "pack arras revisión documental comprador",
     "comprar piso entre particulares arras",
@@ -380,13 +380,15 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LANDING: PackCommercialLandingConfig 
   heroBadge: "Compra · Compradores particulares",
   heroH1: "Pack arras + revisión documental comprador",
   heroLead:
-    "¿Compras entre particulares y ya tienes piso y vendedor? Este pack une el tramo crítico: arras redactadas con criterio comprador (145 € IVA incl.) y revisión documental integral antes de notaría (350 € IVA incl.) — comunidad, derramas, ITE, nota registral e informe veredicto, sin pagar comisión sobre el precio del inmueble.",
+    "Compras entre particulares y ya tienes piso y vendedor. Llevamos toda tu operación desde el primer momento hasta el día de escritura pública: coordinación, arras con garantías jurídicas, revisión de comunidad, derramas, ITE y registro, e informe veredicto antes de notaría — un solo pack a 495 € IVA incl., sin comisión sobre el precio del inmueble.",
   heroImage: "/images/pexels-mikhail-nilov-8730998.jpg",
   heroImageAlt: "Firma de contrato de arras sobre mesa — gestoría inmobiliaria para compradores",
   totalPriceLabel: LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
   priceBreakdown: [
-    { label: "Contrato de arras (penitenciales)", price: CONTRATO_ARRAS_LOCAL_PRICE_LABEL },
-    { label: "Revisión documental post-arras", price: REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL },
+    {
+      label: "Pack comprador — arras, revisión y coordinación hasta escritura",
+      price: LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL,
+    },
   ],
   primaryCtaSlug: PACK_ARRAS_REVISION_COMPRADOR_SLUG,
   primaryCtaLabel: "Contratar pack · 495 € IVA incl.",
@@ -394,7 +396,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LANDING: PackCommercialLandingConfig 
   secondaryCtaLabel: "",
   includedTitle: "Qué incluye el pack para compradores particulares",
   includedIntro:
-    "Pensado para quienes compran sin agencia compradora: tú eliges el piso; Livendia blinda el contrato de arras y audita la documentación del vendedor antes de escriturar.",
+    "Pensado para quienes compran sin agencia compradora: tú eliges el piso y el vendedor; Livendia te acompaña con garantías jurídicas desde la primera llamada hasta la escritura pública, con un solo gestor y un solo pago de 495 € IVA incl.",
   includedItems: [
     "Contrato de arras penitenciales o confirmatorias redactado a medida — plazos, señal, hipoteca y condición suspensiva a tu favor cuando procede",
     "Revisión de coherencia entre precio pactado, reserva previa y borrador de arras",
@@ -457,25 +459,25 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LANDING: PackCommercialLandingConfig 
       alternative: "Hasta 3 % del precio (miles de €)",
     },
     {
-      label: "Contrato de arras",
-      pack: `${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} — gestor legal`,
-      alternative: "Borrador del vendedor o plantilla",
+      label: "Arras y revisión documental",
+      pack: `${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. — todo incluido`,
+      alternative: "Contratar arras y revisión por separado sin coordinación",
     },
     {
-      label: "Due diligence pre-escritura",
-      pack: `${REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL} — informe + veredicto`,
-      alternative: "Revisar tú mismo sin criterio técnico",
+      label: "Coordinación hasta escritura",
+      pack: "Gestor dedicado en panel Livendia",
+      alternative: "Persiguir tú mismo plazos y certificados",
     },
     {
-      label: "Alcance integral reserva→escritura",
-      pack: "Pack parcial (arras + revisión)",
-      alternative: `Servicio completo ${SERVICIO_COMPLETO_CV_PRICE_LABEL} si quieres todo`,
+      label: "Alcance reserva → escritura",
+      pack: "Pack 495 € (operación ya cerrada con vendedor)",
+      alternative: `Servicio completo ${SERVICIO_COMPLETO_CV_PRICE_LABEL} si partes de reserva`,
     },
   ],
   faq: [
     {
       question: "¿Cuánto cuesta el pack arras + revisión documental comprador?",
-      answer: `El pack cuesta ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. en un único pago (arras redactadas + revisión documental post-arras). Desglose orientativo: ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} arras + ${REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL} revisión.`,
+      answer: `El pack cuesta ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. en un único pago con tarjeta. Incluye arras redactadas, revisión documental integral, coordinación de hitos y asesoramiento del gestor hasta la escritura pública — sin sumar importes aparte ni comisión sobre el precio del piso.`,
     },
     {
       question: "¿Puedo contratarlo si el vendedor ya redactó las arras?",

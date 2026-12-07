@@ -312,7 +312,7 @@ export const CATALOG_SERVICE_SEEDS: CatalogServiceSeed[] = [
     slug: PACK_ARRAS_REVISION_COMPRADOR_SLUG,
     name: "Pack arras + revisión documental comprador",
     description:
-      "Pack para comprar entre particulares con vendedor ya elegido: contrato de arras redactado a medida (protección comprador) y revisión documental integral post-arras hasta notaría (comunidad, derramas, ITE, nota registral, informe veredicto). Un solo pago, un gestor dedicado.",
+      "Pack a 495 € IVA incl. para comprar entre particulares con vendedor ya elegido: arras, revisión documental, coordinación de hitos y asesoramiento del gestor desde el primer contacto hasta la escritura pública. Un solo pago, sin comisión sobre el precio del piso.",
     category: "compraventa",
     price_cents: LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_PRICE_CENTS,
     is_recurring: false,
