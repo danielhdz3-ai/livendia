@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ExternalLink, Search } from "lucide-react";
+import { Download, ExternalLink, Search } from "lucide-react";
 import { ManualSaleForm } from "@/components/admin/manual-sale-form";
 import { SalePaymentStatusSelect, SaleRowActions } from "@/components/admin/sale-row-actions";
 import { AdminSalesCalendar } from "@/components/admin/admin-sales-calendar";
 import type { AdminOrderRow, SalesDayBucket } from "@/lib/admin-data";
-import { formatEuros, isManualOrder, countsAsRevenue } from "@/lib/admin-data";
-import { ADMIN_CARD_PAD, ADMIN_MONEY, ADMIN_TABLE_HEAD, PAID_STATUSES } from "@/lib/admin-ui";
+import { clientPhone, formatEuros, isManualOrder, countsAsRevenue } from "@/lib/admin-data";
+import { ADMIN_CARD_PAD, ADMIN_MONEY, ADMIN_TABLE_HEAD, ORDER_STATUS_LABEL, PAID_STATUSES } from "@/lib/admin-ui";
+import { buildCsv, downloadCsvFile } from "@/lib/csv";
 
 type VentaRow = AdminOrderRow & { clientEmail: string };
 
@@ -29,6 +30,61 @@ function clientLabel(order: VentaRow) {
 function serviceLabel(order: VentaRow) {
   const svc = order.services;
   return (Array.isArray(svc) ? svc[0]?.name : svc?.name) ?? "Servicio";
+}
+
+function formatCsvDate(iso: string | null): string {
+  if (!iso) return "";
+  return new Date(iso).toLocaleString("es-ES", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function downloadAllVentasCsv(orders: VentaRow[]) {
+  const sorted = [...orders].sort((a, b) => {
+    const da = a.paid_at ?? a.created_at;
+    const db = b.paid_at ?? b.created_at;
+    return db.localeCompare(da);
+  });
+
+  const header = [
+    "ID pedido",
+    "Cliente",
+    "Email",
+    "Teléfono",
+    "Servicio",
+    "Fecha creación",
+    "Fecha pago",
+    "Estado",
+    "Importe (EUR)",
+    "Tipo de pago",
+    "Stripe session",
+    "Notas",
+  ];
+
+  const rows = sorted.map((order) => {
+    const euros = order.total_cents != null ? (order.total_cents / 100).toFixed(2) : "";
+    return [
+      order.id,
+      clientLabel(order),
+      order.clientEmail,
+      clientPhone(order),
+      serviceLabel(order),
+      formatCsvDate(order.created_at),
+      formatCsvDate(order.paid_at),
+      ORDER_STATUS_LABEL[order.status] ?? order.status,
+      euros,
+      order.stripe_session_id ? "Stripe" : "Manual",
+      order.stripe_session_id ?? "",
+      order.notes ?? "",
+    ];
+  });
+
+  const dateStamp = new Date().toISOString().slice(0, 10);
+  downloadCsvFile(`ventas-livendia-${dateStamp}.csv`, buildCsv([header, ...rows]));
 }
 
 export function AdminVentasPanel({
@@ -94,7 +150,18 @@ export function AdminVentasPanel({
                 className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3 text-sm focus:border-[#1A4FBF] focus:outline-none focus:ring-2 focus:ring-[#1A4FBF]/15"
               />
             </div>
-            <ManualSaleForm clients={clients} services={services} />
+            <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+              <button
+                type="button"
+                onClick={() => downloadAllVentasCsv(orders)}
+                disabled={!orders.length}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-[#1E293B] transition hover:border-[#1A4FBF]/30 hover:bg-[#EFF6FF]/50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Download className="h-4 w-4" />
+                Descargar CSV
+              </button>
+              <ManualSaleForm clients={clients} services={services} />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
