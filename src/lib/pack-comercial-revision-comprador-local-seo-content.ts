@@ -19,6 +19,9 @@ const COMPRADOR_EMPATHY_SHARED: PackCommercialLocalSeoContent["empathyCards"] = 
   },
 ] as const;
 
+export const COMPRADOR_EMPATHY_HEADING =
+  "Ya tienes piso y vendedor. ¿Y el contrato de arras?";
+
 /** Contenido SEO local — pack arras + revisión comprador (495 € tarifa única). */
 export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommercialLocalSeoContent> = {
   madrid: {
@@ -37,6 +40,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Informe semáforo y llamada de veredicto antes de notaría madrileña — reduces rebajas de última hora o pérdida de señal por cargas ocultas.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Derrama aprobada no reflejada en arras (Carabanchel, Tetuán)",
@@ -127,6 +131,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto pre-notaría en Barcelona o municipio del AMB — semáforo de riesgos y llamada con gestor.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Cláusula 621-49 ausente en arras del vendedor",
@@ -215,6 +220,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto con semáforo antes de escritura en notaría valenciana o municipio metropolitano.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Comunidad sin administrador en Benimaclet",
@@ -297,6 +303,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto pre-notaría: semáforo y llamada con gestor antes del día de firma.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Vendedor no residente y documentación incompleta",
@@ -361,6 +368,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto y preparación de hitos para escritura en notaría sevillana o área metro.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Herencia con varios herederos vendedores",
@@ -425,6 +433,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto pre-notaría con gestor — especial atención si compras desde otra CCAA.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Derrama RENOVE en bloque de los 50–70 (Indautxu)",
@@ -494,6 +503,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto y calendario hasta notaría zaragozana o municipio acordado.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Cargas de urbanización en Rosales del Canal",
@@ -550,6 +560,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Informe semáforo antes de escritura en notaría alicantina.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Deudas de comunidad del vendedor británico en Torrevieja",
@@ -606,6 +617,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto con semáforo antes de notaría.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Piso con inquilino universitario no declarado en arras",
@@ -662,6 +674,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto pre-notaría en Murcia o municipio de firma.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Herencia con varios herederos vendedores",
@@ -718,6 +731,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Informe semáforo y veredicto antes de escritura en notaría balear.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Cèdula d'habitabilitat caducada en piso de vendedor extranjero",
@@ -791,6 +805,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto con semáforo antes de notaría en Gran Canaria.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Vivienda vacacional sin licencia actualizada",
@@ -860,6 +875,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto con semáforo antes de escritura en notaría cordobesa.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Patrimonio protegido en la Judería: limitaciones de reforma",
@@ -929,6 +945,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto y calendario hasta notaría vallisoletana o municipio acordado.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Derrama de cubierta o ascensor en bloque de Delicias",
@@ -998,6 +1015,7 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       "Veredicto con semáforo y calendario hasta notaría en Vigo o municipio acordado.",
     ],
     empathyCards: COMPRADOR_EMPATHY_SHARED,
+    empathySectionHeading: COMPRADOR_EMPATHY_HEADING,
     casuistica: [
       {
         title: "Reparación de galería o fachada pendiente",

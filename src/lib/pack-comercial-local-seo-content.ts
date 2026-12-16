@@ -31,6 +31,8 @@ export type PackCommercialLocalSeoContent = {
   stepLocalNotes: readonly string[];
   /** Tarjetas de empatía (3 recomendadas). */
   empathyCards: readonly PackCommercialEmpathyCard[];
+  /** Titular de la sección de empatía (si falta, se usa el default del pack). */
+  empathySectionHeading?: string;
   /** Situaciones frecuentes en la ciudad. */
   casuistica: readonly PackCommercialCasuistica[];
   /** FAQ adicional local — se fusiona con la nacional. */

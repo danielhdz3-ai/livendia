@@ -325,7 +325,12 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
             <section className="border-b border-slate-200 bg-white px-4 py-16 sm:px-6">
               <div className="mx-auto max-w-6xl">
                 <h2 className="text-center text-2xl font-bold text-[#1E293B] sm:text-3xl">
-                  {isVentaPack ? "Tienes comprador. ¿Y la documentación?" : "Tienes inquilino. ¿Y el contrato?"}
+                  {localSeo.empathySectionHeading ??
+                    (isVentaPack
+                      ? "Tienes comprador. ¿Y la documentación?"
+                      : isCompraArrasPack
+                        ? "Tienes piso y vendedor. ¿Y el contrato de arras?"
+                        : "Tienes inquilino. ¿Y el contrato?")}
                 </h2>
                 <div className="mt-10 grid gap-6 sm:grid-cols-3">
                   {localSeo.empathyCards.map((card) => (
