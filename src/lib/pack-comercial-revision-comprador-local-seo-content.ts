@@ -702,6 +702,355 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
       },
     ],
   },
+  palma: {
+    precioMedioVenta: 420_000,
+    heroSubtitle:
+      "Compras en Palma de Mallorca entre particulares. Pack 495 € IVA incl.: arras, cèdula d'habitabilitat, comunidad, ITE y registro con criterio comprador — gestor dedicado hasta escritura, sin comisión sobre el precio.",
+    marketIntro:
+      "Palma concentra compradores locales, inversores y extranjeros que buscan segunda residencia en Illes Balears. Precio medio de compraventa ~420.000 €; el cuello de botella está en certificados y plazos cuando el vendedor no reside en la isla.",
+    localProblemIntro:
+      "En Mallorca, vendedores británicos, alemanes o suecos no siempre tienen actualizados cèdula, certificado energético o comunidad. Arras redactadas en inglés o copiadas sin condición de hipoteca dejan al comprador sin margen si el banco tardan más de 15 días.",
+    stepLocalNotes: [
+      "Llamada inicial: municipio (Palma, Calvià, Andratx), NIE o hipoteca y documentación recibida del vendedor.",
+      `Contratas pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.: pago único y gestor asignado.`,
+      "Arras adaptadas a comprador residente o extranjero no residente.",
+      "Revisión documental: cèdula d'habitabilitat, energético, comunidad, nota simple y registro.",
+      "Informe semáforo y veredicto antes de escritura en notaría balear.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Cèdula d'habitabilitat caducada en piso de vendedor extranjero",
+        body: "El vendedor no residente a menudo no renueva el documento; lo detectamos en primera semana para que lo regularice antes de notaría.",
+      },
+      {
+        title: "Urbanización en Calvià con derrama de piscina",
+        body: "Actas de junta con obras aprobadas que no figuran en el borrador de arras.",
+      },
+      {
+        title: "Arras en inglés sin condición de financiación",
+        body: "Cláusulas de penalización abusivas si el banco tarda más de las 15 días habituales en conceder la hipoteca.",
+      },
+      {
+        title: "Propiedad con ocupante ilegal o inquilino vacacional",
+        body: "Revisión de contrato de arrendamiento y situación registral antes de completar precio.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Cuánto cuesta el pack comprador en Palma de Mallorca?",
+        answer: `Tarifa plana ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. en un único pago: arras, revisión documental completa y coordinación hasta escritura.`,
+      },
+      {
+        question: "¿Atendéis compras en Calvià, Andratx o Sóller?",
+        answer:
+          "Sí. Gestoría online para Palma y toda Mallorca; la notaría se acuerda entre las partes en el municipio correspondiente.",
+      },
+      {
+        question: "¿Qué es la cèdula d'habitabilitat y hace falta para vender?",
+        answer:
+          "Es el certificado de habitabilidad obligatorio en Illes Balears para transmitir una vivienda. Lo revisamos en el expediente y comprobamos vigencia antes de escritura.",
+      },
+    ],
+    barrios: ["Centro", "Santa Catalina", "El Terreno", "Portixol", "Cala Major", "Genova", "Calvià", "Andratx", "Sóller"],
+    barriosIntro: "Compradores particulares en Palma de Mallorca y municipios de la Serra de Tramuntana.",
+    platformParagraph:
+      "Si compras desde otra comunidad o desde el extranjero, el panel Livendia organiza todos los documentos del vendedor y tu gestor persigue certificados sin que vuelvas cada semana.",
+    localBanners: [
+      {
+        title: "Palma: cèdula, comunidad y vendedores extranjeros",
+        body: "Pack 495 € con revisión documental completa y gestor hasta escritura. Sin comisión de agencia compradora.",
+      },
+      {
+        title: "Segunda residencia en Mallorca: no firmes arras sin revisión",
+        body: "Urbanizaciones, derramas y arras redactadas en inglés — audita antes de ingresar señal.",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "Compré un piso en Santa Catalina entre particulares. El vendedor inglés tenía la cèdula caducada y la comunidad debía 3 meses. Lo detectaron antes de la señal.",
+        author: "Carlos P.",
+        role: "Comprador · Palma de Mallorca",
+      },
+    ],
+  },
+  "las-palmas": {
+    precioMedioVenta: 280_000,
+    heroSubtitle:
+      "Compras en Las Palmas de Gran Canaria entre particulares. Pack 495 € IVA incl.: arras, revisión de comunidad y urbanizaciones turísticas, licencia de vivienda vacacional, cédula y registro — gestor hasta escritura.",
+    marketIntro:
+      "Las Palmas de Gran Canaria combina demanda local, segunda residencia y turismo. Precio medio ~280.000 €; operaciones con no residentes y pisos en zonas turísticas (Playa del Inglés, Maspalomas, Telde) exigen revisión específica.",
+    localProblemIntro:
+      "En zonas turísticas como Maspalomas o Playa del Inglés, el comprador puede adquirir un piso con licencia de vivienda vacacional, comunidad con gastos altos y vendedor no residente que no tiene al día el certificado energético ni el certificado de deuda comunitaria.",
+    stepLocalNotes: [
+      "Llamada: municipio (Las Palmas, Telde, San Bartolomé), situación de NIE y documentación del vendedor.",
+      `Pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.: tarifa única y gestor asignado.`,
+      "Arras con condición suspensiva de financiación para comprador residente o no residente.",
+      "Revisión documental: licencia VFT si aplica, cédula, energético, comunidad, nota simple y registro.",
+      "Veredicto con semáforo antes de notaría en Gran Canaria.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Vivienda vacacional sin licencia actualizada",
+        body: "En Maspalomas o Playa del Inglés, licencias VFT con requisitos que el vendedor no acredita. Revisión previa antes de firmar.",
+      },
+      {
+        title: "Comunidad con derramas altas en urbanización costera",
+        body: "Actas de junta con obras de fachada o piscina que el vendedor no menciona en la visita.",
+      },
+      {
+        title: "Comprador extranjero sin NIE ni cuenta bancaria española",
+        body: "Adaptamos arras y plazos para que puedas abrir cuenta o obtener NIE antes de la condición de hipoteca.",
+      },
+      {
+        title: "Pisos con humedades o salitre no declarados",
+        body: "Revisión documental + informe de estado del edificio antes de pagar la señal completa.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Cuánto cuesta el pack comprador en Las Palmas de Gran Canaria?",
+        answer: `Tarifa plana ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.: arras, revisión documental integral y coordinación hasta escritura.`,
+      },
+      {
+        question: "¿Trabajáis con compradores extranjeros sin NIE?",
+        answer:
+          "Sí. Adaptamos plazos en arras para tramitar NIE, cuenta bancaria y financiación sin penalización.",
+      },
+      {
+        question: "¿Revisáis licencias de vivienda vacacional (VFT)?",
+        answer:
+          "Sí. Comprobamos la situación urbanística y las limitaciones de uso turístico antes de que firmes las arras.",
+      },
+    ],
+    barrios: ["Vegueta", "Triana", "Las Canteras", "Alcaravaneras", "Telde", "Maspalomas", "Playa del Inglés"],
+    barriosIntro: "Compradores particulares en Las Palmas de Gran Canaria y zonas turísticas de la isla.",
+    platformParagraph:
+      "El panel centraliza toda la documentación del vendedor — comunicaciones con la comunidad, certificados y borradores — para que puedas revisar y firmar online desde cualquier lugar.",
+    localBanners: [
+      {
+        title: "Gran Canaria: VFT, comunidad y no residentes",
+        body: "Pack 495 € con revisión legal completa. Sin comisión de agencia sobre el precio del piso.",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "Compré una segunda residencia en Maspalomas con el vendedor no residente. El gestor levantó los certificados que faltaban y ajustamos los plazos.",
+        author: "María T.",
+        role: "Compradora · Gran Canaria",
+      },
+    ],
+  },
+  cordoba: {
+    precioMedioVenta: 175_000,
+    heroSubtitle:
+      "Compras en Córdoba entre particulares. Pack 495 € IVA incl.: arras, revisión de patrimonio en Judería y Centro Histórico, servidumbres, cédula, ITE y comunidad — gestor hasta escritura, sin comisión sobre el precio.",
+    marketIntro:
+      "Córdoba mezcla primera vivienda, inversión en alquiler universitario y rehabilitación en casco histórico. Precio medio ~175.000 €; las operaciones más complejas tienen que ver con protección patrimonial y edificios antiguos.",
+    localProblemIntro:
+      "En la Judería y el Centro Histórico, la protección patrimonial limita reformas y puede complicar escrituras y seguros. Edificios de más de 50 años pueden carecer de ITE o tener derramas de rehabilitación que no aparecen en el anuncio.",
+    stepLocalNotes: [
+      "Llamada inicial: barrio (Judería, Centro, Ciudad Jardín), financiación y borrador recibido.",
+      `Contratas pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.: pago único y gestor asignado.`,
+      "Arras equilibradas con plazos realistas de hipoteca a 30 años.",
+      "Due diligence: cédula, energético, ITE, actas, nota simple y servidumbres.",
+      "Veredicto con semáforo antes de escritura en notaría cordobesa.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Patrimonio protegido en la Judería: limitaciones de reforma",
+        body: "El comprador descubre que no puede modificar fachada o distribución sin autorización. Revisión previa antes de pagar arras.",
+      },
+      {
+        title: "Edificio antiguo sin ITE o con ITE desfavorable",
+        body: "En el Centro Histórico, la ITE desfavorable puede bloquear la venta o implicar obras obligatorias.",
+      },
+      {
+        title: "Derrama de rehabilitación en acta no reflejada",
+        body: "Actas de junta con obras financiadas por los propietarios que no figuran en el borrador de arras.",
+      },
+      {
+        title: "Pisos con inquilino de temporada o universitario",
+        body: "Cruce del contrato de arrendamiento vigente con las arras y la condición de venta libre de inquilinos.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Cuánto cuesta el pack comprador en Córdoba?",
+        answer: `Tarifa plana ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. en un pago único: arras, revisión documental completa y coordinación hasta escritura.`,
+      },
+      {
+        question: "¿Revisáis limitaciones por patrimonio protegido en la Judería?",
+        answer:
+          "Sí. Comprobamos el grado de protección del inmueble y las limitaciones urbanísticas que puedan afectar al uso o futuras reformas.",
+      },
+      {
+        question: "¿Livendia busca pisos en Córdoba por mí?",
+        answer:
+          "No. Actuamos como gestoría del comprador cuando ya tienes un inmueble y un vendedor particular elegidos.",
+      },
+    ],
+    barrios: ["Judería", "Centro", "Ciudad Jardín", "Poniente", "El Brillante", "Tablero", "Santa Rosa"],
+    barriosIntro: "Compradores particulares en Córdoba capital y barrios históricos con gestor Livendia.",
+    platformParagraph:
+      "Si compras en Córdoba desde otra provincia o país, el panel Livendia te permite seguir el expediente completo online, con todas las actuaciones del vendedor documentadas.",
+    localBanners: [
+      {
+        title: "Córdoba: patrimonio en Judería y edificios antiguos",
+        body: "Pack 495 € con revisión documental integral y veredicto antes de notaría. Sin comisión de agencia compradora.",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "Encontré un piso precioso en la Judería. El gestor detectó que la reforma de fachada estaba pendiente y podía costar 12.000 €. Negociamos antes de la señal.",
+        author: "Rosa V.",
+        role: "Compradora · Córdoba",
+      },
+    ],
+  },
+  valladolid: {
+    precioMedioVenta: 195_000,
+    heroSubtitle:
+      "Compras en Valladolid entre particulares. Pack 495 € IVA incl.: arras, revisión de comunidad, ITE, cédula, energético, nota simple y registro — gestor dedicado hasta escritura, sin comisión sobre el precio.",
+    marketIntro:
+      "Valladolid capital y área metropolitana concentran mercado estable de primera vivienda e inversión. Precio medio ~195.000 €; el ritmo de ventas entre particulares es alto y los plazos de hipoteca suelen ser el punto de tensión.",
+    localProblemIntro:
+      "En Valladolid muchos pisos son de los años 70–80 con comunidades que arrastran derramas de ascensor o cubierta. Si las arras las redacta el vendedor, el comprador asume plazos de hipoteca de 15 días que el banco no cumple.",
+    stepLocalNotes: [
+      "Llamada inicial: barrio (Parquesol, Delicias, Centro), financiación y documentación recibida.",
+      `Contratas pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.: tarifa única y gestor asignado.`,
+      "Arras con condición suspensiva de financiación adaptada al banco.",
+      "Revisión documental: ITE en edificios antiguos, actas, cédula, energético y nota simple.",
+      "Veredicto y calendario hasta notaría vallisoletana o municipio acordado.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Derrama de cubierta o ascensor en bloque de Delicias",
+        body: "Comunidades de vecinos con obras aprobadas y cuotas extraordinarias que no figuran en las arras.",
+      },
+      {
+        title: "Plazo de hipoteca de 15 días que el banco no cumple",
+        body: "Negociamos condición suspensiva y ampliación a 30–45 días a favor del comprador.",
+      },
+      {
+        title: "Garaje o trastero con precios y datos catastrales erróneos",
+        body: "Verificación registral y catastral del anejo para evitar discrepancias en notaría.",
+      },
+      {
+        title: "Pisos de particulares con deudas de IBI o tasas pendientes",
+        body: "Revisión de recibos y deudas municipales que el vendedor debe liquidar antes de escriturar.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Cuánto cuesta el pack comprador en Valladolid?",
+        answer: `Tarifa plana ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. en un único pago: arras, revisión documental completa y coordinación hasta escritura.`,
+      },
+      {
+        question: "¿Trabajáis en Arroyo de la Encomienda o Laguna de Duero?",
+        answer:
+          "Sí. Misma tarifa online para Valladolid capital y municipios del área metropolitana.",
+      },
+      {
+        question: "¿Revisáis hipotecas con plazo ajustado en Valladolid?",
+        answer:
+          "Sí. Adaptamos la condición de financiación en las arras para evitar penalizaciones por demoras del banco.",
+      },
+    ],
+    barrios: ["Centro", "Parquesol", "Delicias", "Huerta del Rey", "Arroyo de la Encomienda", "Laguna de Duero"],
+    barriosIntro: "Compradores particulares en Valladolid capital y área metropolitana.",
+    platformParagraph:
+      "El panel centraliza toda la documentación del vendedor — recibos, actas, certificados — y el gestor te avisa de cualquier incidencia antes de la siguiente firma.",
+    localBanners: [
+      {
+        title: "Valladolid: derramas y plazos de hipoteca tensos",
+        body: "Pack 495 € con revisión documental completa. Sin comisión sobre el precio del inmueble.",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "Compré en Parquesol entre particulares. El gestor alargó el plazo de hipoteca en las arras y detectó una derrama de fachada no declarada.",
+        author: "Javier S.",
+        role: "Comprador · Valladolid",
+      },
+    ],
+  },
+  vigo: {
+    precioMedioVenta: 220_000,
+    heroSubtitle:
+      "Compras en Vigo entre particulares. Pack 495 € IVA incl.: arras, revisión de edificios con galerías, humedades, ITE, comunidad, cédula y registro — gestor hasta escritura, sin comisión sobre el precio.",
+    marketIntro:
+      "Vigo combina demanda local, traslados laborales y operaciones en Rías Baixas. Precio medio ~220.000 €; los edificios históricos con galerías y las viviendas cerca del mar presentan patologías estructurales específicas que conviene auditar.",
+    localProblemIntro:
+      "En Vigo el comprador descubre tarde que un piso con galería tiene reparaciones pendientes de fachada o carpintería, o que la comunidad tiene derramas para remodelar portales y ascensores aprobadas pero no cobradas. Arras genéricas del vendedor responden a plantillas no adaptadas a la realidad gallega.",
+    stepLocalNotes: [
+      "Llamada inicial: barrio (Bouzas, Teis, Coia, Centro), financiación y borrador de arras recibido.",
+      `Contratas pack ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl.: tarifa única y gestor asignado.`,
+      "Arras equilibradas con condición suspensiva de financiación y plazo realista de hipoteca.",
+      "Due diligence: ITE, actas, certificado energético, cédula, nota simple y registro.",
+      "Veredicto con semáforo y calendario hasta notaría en Vigo o municipio acordado.",
+    ],
+    empathyCards: COMPRADOR_EMPATHY_SHARED,
+    casuistica: [
+      {
+        title: "Reparación de galería o fachada pendiente",
+        body: "Revisión de estado del edificio y actas de junta antes de asumir la propiedad.",
+      },
+      {
+        title: "Humedades por capilaridad no declaradas en pisos bajos",
+        body: "Informe de estado y verificación de posible repercusión en el precio pactado.",
+      },
+      {
+        title: "Comunidad con derramas de ascensor o cubierta",
+        body: "Actas de junta con obras aprobadas que el vendedor no menciona en la visita.",
+      },
+      {
+        title: "Pisos con inquilino de larga duración y contrato LAU",
+        body: "Cruce del contrato de arrendamiento y la situación de ocupación con las arras.",
+      },
+    ],
+    faqLocal: [
+      {
+        question: "¿Cuánto cuesta el pack comprador en Vigo?",
+        answer: `Tarifa plana ${LIVENDIA_ARRAS_MAS_REVISION_COMPRADOR_LABEL} IVA incl. en un pago: arras redactadas o revisadas, revisión documental integral y coordinación hasta escritura.`,
+      },
+      {
+        question: "¿Atendéis compras en Nigrán, Baiona o Redondela?",
+        answer:
+          "Sí. Misma tarifa online para Vigo capital y municipios del área metropolitana y Rías Baixas.",
+      },
+      {
+        question: "¿Revisáis problemas estructurales en edificios con galería?",
+        answer:
+          "Sí. Analizamos el estado del edificio sobre la documentación disponible y te alertamos de patologías antes de ingresar señal.",
+      },
+    ],
+    barrios: ["Centro", "Bouzas", "Teis", "Coia", "Nigrán", "Baiona", "Redondela"],
+    barriosIntro: "Compradores particulares en Vigo y municipios del área de Vigo y Rías Baixas.",
+    platformParagraph:
+      "El panel Livendia organiza todo el expediente del vendedor — actas, certificados, recibos — y tu gestor persigue la documentación que falte sin que tengas que estar cada semana en la zona.",
+    localBanners: [
+      {
+        title: "Vigo: galerías, humedades y comunidad en edificios antiguos",
+        body: "Pack 495 € con revisión documental completa y veredicto antes de notaría. Sin comisión de agencia compradora.",
+      },
+    ],
+    testimonials: [
+      {
+        quote:
+          "Compré en Bouzas entre particulares. Descubrimos que la comunidad tenía una derrama de galería aprobada y no cobrada que el vendedor no mencionó. Lo resolvimos antes de la señal.",
+        author: "Carmen D.",
+        role: "Compradora · Vigo",
+      },
+    ],
+  },
 };
 
 export function getPackArrasRevisionCompradorLocalSeo(slug: string): PackCommercialLocalSeoContent | undefined {

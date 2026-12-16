@@ -427,6 +427,11 @@ const PACK_CITY_NAMES: Record<string, string> = {
   alicante: "Alicante",
   granada: "Granada",
   murcia: "Murcia",
+  palma: "Palma",
+  "las-palmas": "Las Palmas de Gran Canaria",
+  cordoba: "Córdoba",
+  valladolid: "Valladolid",
+  vigo: "Vigo",
 };
 
 function normalizeCitySort(city: string): string {
