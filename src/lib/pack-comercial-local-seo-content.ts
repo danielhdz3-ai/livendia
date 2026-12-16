@@ -48,6 +48,27 @@ export type PackCommercialLocalSeoContent = {
   localBanners: readonly { title: string; body: string }[];
   /** Testimonios locales. Si falta, la landing usa defaults por ciudad. */
   testimonials?: readonly PackCommercialLocalTestimonial[];
+  /** Bloque de gastos de compra en la ciudad (ITP, notaría, registro…). */
+  purchaseCosts?: {
+    intro: string;
+    rows: readonly { concept: string; detail: string; amount: string }[];
+    note: string;
+  };
+  /** Comparativa de barrios (SEO local). */
+  barrioTable?: {
+    headers: readonly [string, string, string];
+    rows: readonly [string, string, string][];
+  };
+  /** Bloque "cómo comprar entre particulares en la ciudad" (H2 + pasos). */
+  localHowTo?: {
+    heading: string;
+    intro: string;
+    points: readonly { title: string; body: string }[];
+  };
+  /** Lista de búsquedas reales (FAQ extra de intención). */
+  searchFaq?: readonly { question: string; answer: string }[];
+  /** Ciudades cercanas para enlazado interno. */
+  nearbyCities?: readonly string[];
 };
 
 const LAU_EMPATHY_SHARED: readonly PackCommercialEmpathyCard[] = [

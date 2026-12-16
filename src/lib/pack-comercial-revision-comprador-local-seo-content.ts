@@ -998,6 +998,111 @@ export const PACK_ARRAS_REVISION_COMPRADOR_LOCAL_SEO: Record<string, PackCommerc
         role: "Comprador · Valladolid",
       },
     ],
+    purchaseCosts: {
+      intro:
+        "Al comprar una vivienda de segunda mano en Valladolid entre particulares, el comprador asume el Impuesto sobre Transmisiones Patrimoniales (ITP) de Castilla y León, la notaría y el registro. Presupuesto orientativo sobre el precio medio de la ciudad.",
+      rows: [
+        {
+          concept: "ITP Castilla y León",
+          detail:
+            "9 % general; 10 % desde 150.000 € (tarifa vigente 2026). Se liquida en la Junta, no lo paga el vendedor.",
+          amount: "≈ 17.550 €",
+        },
+        {
+          concept: "Notaría (escritura pública)",
+          detail: "Arancel regulado según precio de escritura y copias.",
+          amount: "≈ 700–1.000 €",
+        },
+        {
+          concept: "Registro de la Propiedad",
+          detail: "Inscripción de la escritura en el registro de Valladolid o municipio del alfoz.",
+          amount: "≈ 400–600 €",
+        },
+        {
+          concept: "Gestoría / pack Livendia",
+          detail: "Pack arras + revisión documental comprador 495 € IVA incl. (tarifa plana).",
+          amount: "495 €",
+        },
+        {
+          concept: "Total orientativo",
+          detail: "Sobre el precio medio de compraventa de ~195.000 € en Valladolid, sin contar la hipoteca ni la tasación.",
+          amount: "≈ 19.100–19.600 €",
+        },
+      ],
+      note:
+        "Importes orientativos a diciembre de 2026; confirma tarifas actuales con tu gestor. La tasación hipotecaria y la formalización del préstamo corren a cargo del comprador.",
+    },
+    barrioTable: {
+      headers: ["Barrio / zona", "Perfil de compra", "Qué revisar en Valladolid"],
+      rows: [
+        ["Centro", "Primera vivienda y rehabilitación", "Edificios antiguos: ITE, protecciones y cédula de habitabilidad"],
+        ["Parquesol", "Familias, bloques de los 80–90", "Derramas de fachada y ascensor en acta de comunidad"],
+        ["Delicias", "Inversión en alquiler", "Contrato de arrendamiento vigente y comunidad con morosidad"],
+        ["Huerta del Rey", "Vivienda residencial", "ITE y certificado energético actualizado"],
+        ["Arroyo de la Encomienda", "Vivienda nueva y familia", "Cargas de urbanización y precio por m²"],
+        ["Laguna de Duero", "Precio medio inferior", "Titularidad registral y servidumbres"],
+      ],
+    },
+    localHowTo: {
+      heading: "Cómo comprar un piso entre particulares en Valladolid sin agencia",
+      intro:
+        "Si ya has encontrado piso y vendedor en Valladolid —por Idealista, recomendación o entre conocidos— el recorrido hasta la escritura tiene cinco hitos. Livendia te acompaña en todos con un gestor dedicado y una tarifa plana de 495 € IVA incl.",
+      points: [
+        {
+          title: "1. Reserva y negociación verbal",
+          body: "Antes de pagar señal acuerda precio, plazo de financiación y qué anejos quedan incluidos (garaje, trastero). No firmes nada sin revisar el borrador del vendedor.",
+        },
+        {
+          title: "2. Contrato de arras con garantías",
+          body: "Redactamos arras penitenciales o confirmatorias a medida, con condición suspensiva de hipoteca si la necesitas y penalizaciones equilibradas.",
+        },
+        {
+          title: "3. Revisión documental post-arras",
+          body: "Comunidad (certificado de deuda y actas), nota simple registral, ITE en edificios antiguos, cédula y certificado energético. Informe en 48 h.",
+        },
+        {
+          title: "4. Hipoteca y notaría",
+          body: "Coordinamos hitos con tu banco y la notaría de Valladolid o municipio acordado; te avisamos de cualquier incidencia antes de firmar.",
+        },
+        {
+          title: "5. Escritura e inscripción",
+          body: "Llegas a notaría con el expediente completo y el veredicto del gestor: menos sorpresas de última hora y cero comisión sobre el precio del piso.",
+        },
+      ],
+    },
+    searchFaq: [
+      {
+        question: "¿Cuánto cuesta revisar un contrato de arras en Valladolid?",
+        answer:
+          "En Livendia el pack arras + revisión documental comprador cuesta 495 € IVA incl. en un único pago: revisión o redacción de arras, revisión documental completa (comunidad, registro, ITE, cédula, energético) y coordinación hasta escritura. No hay comisión sobre el precio del piso.",
+      },
+      {
+        question: "¿Es obligatorio pasar por una agencia compradora?",
+        answer:
+          "No. Comprar entre particulares en Valladolid es legal y habitual: el contrato de arras y la escritura ante notario no requieren agencia. Lo que sí conviene es revisar las arras y la documentación del vendedor antes de ingresar la señal.",
+      },
+      {
+        question: "¿Qué pasa si el vendedor no tiene cédula de habitabilidad o ITE al día?",
+        answer:
+          "En Castilla y León la cédula de habitabilidad y la ITE pueden requerirse según municipio y antigüedad del edificio. El gestor detecta si falta documentación en la primera semana para que el vendedor la regularice antes de notaría.",
+      },
+      {
+        question: "¿Cuánto se paga de ITP en Valladolid?",
+        answer:
+          "El ITP de Castilla y León es del 9 % con carácter general y del 10 % para transmisiones desde 150.000 € (tarifa 2026). Lo liquida la parte compradora. Livendia te orienta sobre plazos y documentación; la liquidación no va incluida en el pack salvo encargo.",
+      },
+      {
+        question: "¿Qué plazos hay para firmar arras y escritura en Valladolid?",
+        answer:
+          "Lo habitual en Valladolid es firmar arras con 3–4 meses de plazo hasta escritura y 30–45 días para la hipoteca. Redactamos las arras para que el plazo de financiación sea realista y no pierdas la señal si el banco se retrasa.",
+      },
+      {
+        question: "¿Livendia busca pisos o negocia el precio por mí?",
+        answer:
+          "No actuamos como agencia ni portal. Cuando ya tienes piso y vendedor particular en Valladolid, blindamos el contrato de arras y toda la documentación con criterio comprador hasta la escritura pública.",
+      },
+    ],
+    nearbyCities: ["madrid", "bilbao", "zaragoza", "sevilla", "malaga"],
   },
   vigo: {
     precioMedioVenta: 220_000,

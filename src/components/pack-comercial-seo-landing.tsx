@@ -57,6 +57,7 @@ import {
   PACK_ARRAS_GESTION_VENDEDOR_SLUG,
 } from "@/lib/catalog.public";
 import { VentaClusterProductPicker } from "@/components/venta-cluster-product-picker";
+import { getPackLocalCityLabel } from "@/lib/pack-comercial-local-cities";
 
 const STEP_ICONS = [ClipboardList, FileText, Users, Shield] as const;
 
@@ -71,11 +72,17 @@ function isLocalPackConfig(
   return "localSeo" in config && config.localSeo != null;
 }
 
-function PackFaqJsonLd({ config }: { config: PackCommercialLandingConfig }) {
+function PackFaqJsonLd({
+  config,
+  extraFaq,
+}: {
+  config: PackCommercialLandingConfig;
+  extraFaq?: readonly { question: string; answer: string }[];
+}) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: config.faq.map((item) => ({
+    mainEntity: [...config.faq, ...(extraFaq ?? [])].map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -207,7 +214,7 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
 
   return (
     <MultiServicePurchaseProvider servicesBySlug={servicesBySlug}>
-      <PackFaqJsonLd config={config} />
+      <PackFaqJsonLd config={config} extraFaq={localSeo?.searchFaq} />
       <PackServiceJsonLd config={config} />
       <div className="flex min-h-screen flex-col bg-[#F1F5F9]">
         <PublicHeader />
@@ -522,6 +529,120 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
                     </span>
                   ))}
                 </div>
+                {localSeo.barrioTable ? (
+                  <div className="mt-8 overflow-x-auto rounded-2xl bg-white shadow ring-1 ring-slate-200">
+                    <table className="w-full min-w-[560px] text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-slate-200 bg-slate-50">
+                          {localSeo.barrioTable.headers.map((h) => (
+                            <th key={h} scope="col" className="px-4 py-3 font-semibold text-[#1E293B]">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {localSeo.barrioTable.rows.map((row) => (
+                          <tr key={row[0]} className="border-b border-slate-100 last:border-0">
+                            <th scope="row" className="px-4 py-3 font-medium text-[#1E293B]">
+                              {row[0]}
+                            </th>
+                            <td className="px-4 py-3 text-[#475569]">{row[1]}</td>
+                            <td className="px-4 py-3 text-[#475569]">{row[2]}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
+
+          {localSeo && localSeo.localHowTo ? (
+            <section className="border-t border-slate-200 bg-white px-4 py-16 sm:px-6">
+              <div className="mx-auto max-w-5xl">
+                <h2 className="text-center text-2xl font-bold text-[#1E293B] sm:text-3xl">
+                  {localSeo.localHowTo.heading}
+                </h2>
+                <p className="mx-auto mt-4 max-w-3xl text-center leading-relaxed text-[#475569]">
+                  {localSeo.localHowTo.intro}
+                </p>
+                <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+                  {localSeo.localHowTo.points.map((p) => (
+                    <li key={p.title} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
+                      <h3 className="font-bold text-[#1E293B]">{p.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#475569]">{p.body}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+          ) : null}
+
+          {localSeo && localSeo.purchaseCosts ? (
+            <section className="border-t border-slate-200 bg-[#EFF6FF] px-4 py-16 sm:px-6">
+              <div className="mx-auto max-w-5xl">
+                <h2 className="text-center text-2xl font-bold text-[#1E293B] sm:text-3xl">
+                  Gastos de compra en {local!.city}: ITP, notaría y registro
+                </h2>
+                <p className="mx-auto mt-4 max-w-3xl text-center leading-relaxed text-[#475569]">
+                  {localSeo.purchaseCosts.intro}
+                </p>
+                <div className="mt-8 overflow-x-auto rounded-2xl bg-white shadow ring-1 ring-slate-200">
+                  <table className="w-full min-w-[560px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50">
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#1E293B]">
+                          Concepto
+                        </th>
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#1E293B]">
+                          Detalle
+                        </th>
+                        <th scope="col" className="px-4 py-3 font-semibold text-[#1E293B]">
+                          Importe orientativo
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {localSeo.purchaseCosts.rows.map((row) => (
+                        <tr key={row.concept} className="border-b border-slate-100 last:border-0">
+                          <th scope="row" className="px-4 py-3 font-medium text-[#1E293B]">
+                            {row.concept}
+                          </th>
+                          <td className="px-4 py-3 text-[#475569]">{row.detail}</td>
+                          <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#1A4FBF]">
+                            {row.amount}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mx-auto mt-4 max-w-3xl text-center text-xs text-[#64748b]">
+                  {localSeo.purchaseCosts.note}
+                </p>
+              </div>
+            </section>
+          ) : null}
+
+          {localSeo && localSeo.nearbyCities && localSeo.nearbyCities.length > 0 ? (
+            <section className="border-t border-slate-200 bg-white px-4 py-12 sm:px-6">
+              <div className="mx-auto max-w-5xl text-center">
+                <h2 className="text-xl font-bold text-[#1E293B] sm:text-2xl">
+                  Pack comprador en otras ciudades de España
+                </h2>
+                <nav aria-label="Otras ciudades con pack comprador" className="mt-5 flex flex-wrap justify-center gap-2">
+                  {localSeo.nearbyCities.map((slug) => (
+                    <Link
+                      key={slug}
+                      href={`/servicios/pack-arras-revision-documental-comprador/${slug}`}
+                      className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1A4FBF] ring-1 ring-[#BFDBFE] hover:bg-[#EFF6FF]"
+                    >
+                      Pack comprador {getPackLocalCityLabel(slug)}
+                    </Link>
+                  ))}
+                </nav>
               </div>
             </section>
           ) : null}
@@ -645,7 +766,7 @@ export function PackComercialSeoLanding({ config, servicesBySlug }: Props) {
             <div className="mx-auto max-w-3xl">
               <h2 className="text-center text-2xl font-bold text-[#1E293B] sm:text-3xl">Preguntas frecuentes</h2>
               <dl className="mt-10 space-y-6">
-                {config.faq.map((item) => (
+                {[...config.faq, ...(localSeo?.searchFaq ?? [])].map((item) => (
                   <div key={item.question} className="rounded-xl bg-[#F8FAFC] p-5 ring-1 ring-slate-200">
                     <dt className="font-bold text-[#1E293B]">{item.question}</dt>
                     <dd className="mt-2 text-sm leading-relaxed text-[#64748b]">{item.answer}</dd>
