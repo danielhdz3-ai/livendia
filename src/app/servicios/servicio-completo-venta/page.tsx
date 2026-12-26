@@ -8,6 +8,7 @@ import {
   SERVICIO_COMPLETO_CV_PRICE_LABEL,
   SERVICIO_COMPLETO_CV_PRICE_LABEL_COMPACT,
 } from "@/lib/catalog.public";
+import { ServiceMarketingFaqSection } from "@/components/service-marketing-faq-section";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -372,6 +373,7 @@ export default async function ServicioCompletoVentaPage() {
               </div>
             </div>
           </section>
+          <ServiceMarketingFaqSection serviceSlug="servicio-completo-venta" />
         </main>
         <ServiceLandingSharedSections
           serviceLabel="Servicio completo de venta"

@@ -1,5 +1,6 @@
 import { AdministracionAlquilerTemporadaLocalCityLinks } from "@/components/administracion-alquiler-temporada-local-city-links";
 import { FaqSection } from "@/components/faq-section";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -300,6 +301,7 @@ export default async function AdministracionAlquilerTemporadaPage() {
 
           <FaqSection
             title="Preguntas frecuentes"
+            directAnswer={MARKETING_SERVICE_FAQ["administracion-alquiler-temporada"]?.directAnswer}
             items={[...ADMINISTRACION_ALQUILER_TEMPORADA_FAQ]}
           />
 

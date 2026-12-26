@@ -13,6 +13,13 @@ import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FaqSection } from "@/components/faq-section";
+import {
+  CONTRATO_ARRAS_CONFIRMATORIAS_DIRECT_ANSWER,
+  CONTRATO_ARRAS_CONFIRMATORIAS_FAQ,
+  CONTRATO_ARRAS_PENITENCIALES_FAQ,
+} from "@/lib/contrato-arras-service-faq";
+import { mergeServiceFaq } from "@/lib/faq-merge";
 import {
   Shield,
   Users,
@@ -484,6 +491,28 @@ export default async function ContratoDeArrasPage() {
             <p className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm text-blue-200">
               <MessageCircle className="h-4 w-4" aria-hidden />
               <span>¿Dudas entre penitenciales y confirmatorias? Te orientamos sin compromiso.</span>
+            </p>
+          </div>
+        </section>
+
+        <section className="border-t border-slate-200 bg-[#F8FAFC] px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <FaqSection
+              title="Preguntas sobre contrato de arras"
+              subtitle="Penitenciales, confirmatorias y revisión antes de firmar."
+              directAnswer={CONTRATO_ARRAS_CONFIRMATORIAS_DIRECT_ANSWER}
+              items={mergeServiceFaq(CONTRATO_ARRAS_PENITENCIALES_FAQ, CONTRATO_ARRAS_CONFIRMATORIAS_FAQ)}
+            />
+            <p className="mt-6 text-center text-sm text-[#64748b]">
+              ¿Buscas solo penitenciales?{" "}
+              <Link href="/servicios/revision-contrato-arras-online" className="font-semibold text-[#1A4FBF] hover:underline">
+                Revisión de arras online
+              </Link>{" "}
+              o{" "}
+              <Link href="/servicios/contrato-arras-penitenciales" className="font-semibold text-[#1A4FBF] hover:underline">
+                contrato penitencial dedicado
+              </Link>
+              .
             </p>
           </div>
         </section>

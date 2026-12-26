@@ -9,6 +9,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { ServiceMarketingFaqSection } from "@/components/service-marketing-faq-section";
 import { FileText, Shield, Clock, CheckCircle } from "lucide-react";
 
 /** Estático hasta el siguiente deploy (evita ISR Reads/Writes en Hobby). */
@@ -173,6 +174,7 @@ export default async function ContratoLAUPage() {
             </div>
           </div>
         </section>
+        <ServiceMarketingFaqSection serviceSlug="contrato-alquiler-lau" />
       </main>
         <ServiceLandingSharedSections
           primarySlug="contrato-alquiler-lau"

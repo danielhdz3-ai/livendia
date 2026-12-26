@@ -12,6 +12,7 @@ import { HomeDecretosBannerCarousel } from "@/components/home-decretos-banner-ca
 import { getBlogCategoryContractPromoId, getBlogContractPromo } from "@/lib/blog-contract-promos";
 import { BlogPostNav } from "@/components/blog-post-nav";
 import { BlogCompraventaEditorialSection } from "@/components/blog-compraventa-editorial-section";
+import { BlogPostFaqSection } from "@/components/blog-post-faq-section";
 import {
   BLOG_CATEGORY_IMAGES,
   BLOG_CATEGORY_LABEL,
@@ -149,6 +150,7 @@ export default async function BlogArticlePage({ params }: Props) {
                 city={gestorCity}
                 serviceLabel={gestorServiceLabel}
               />
+              <BlogPostFaqSection slug={post.slug} />
               <GestorContactCta
                 placement="blog_post"
                 className="mt-12 rounded-2xl"

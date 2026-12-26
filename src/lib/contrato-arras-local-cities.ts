@@ -37,6 +37,10 @@ export const CONTRATO_ARRAS_LOCAL_PUBLISHED_SLUGS: readonly string[] = [
   "malaga",
   "zaragoza",
   "palma",
+  "bilbao",
+  "granada",
+  "alicante",
+  "murcia",
 ];
 
 export type ContratoArrasLocalLandingConfig = {
@@ -803,5 +807,104 @@ export const CONTRATO_ARRAS_LOCAL_CITIES: ContratoArrasLocalCityDefinition[] = [
     ],
     finalCtaLead:
       "Firma arras en Palma con gestoría Livendia — económico, online y con asesor experto dedicado.",
+  },
+  {
+    slug: "bilbao",
+    city: "Bilbao",
+    schemaAdministrativeArea: "País Vasco",
+    heroBadge: "Arras entre particulares · Bilbao",
+    heroH1: "Contrato de arras Bilbao entre particulares — gestor asignado",
+    metaTitle: `Contrato de arras Bilbao entre particulares — gestor asignado ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} | Livendia`,
+    metaDescription: `Arras penitenciales o confirmatorias en Bilbao entre particulares por ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. Código Civil, cláusula de hipoteca. Casco Viejo, Abando, Getxo. Gestor Livendia online.`,
+    keywords: [
+      "contrato arras bilbao entre particulares",
+      "gestor contrato arras bilbao",
+      "arras penitenciales bilbao",
+      "firmar arras bilbao sin agencia",
+      "gestoria arras bilbao precio",
+    ],
+    heroLead:
+      "Livendia redacta o revisa tu contrato de arras en Bilbao y Gran Bilbao entre particulares: art. 1454 CC, cláusula de financiación y calendario hasta notaría — gestor asignado, trámite online.",
+    whyIntro:
+      "Operaciones rápidas en Indautxu o Abando con plantillas que no calibran la señal ni el ITP foral. Detectamos penalidades desequilibradas antes de transferir arras.",
+    howIntro:
+      "Cuatro fases con gestor dedicado: diagnóstico, riesgos, redacción equilibrada y firma informada en Bilbao capital o municipios del Gran Bilbao.",
+    testimonialsTitle: "Compradores y vendedores en Bilbao que pasaron sus arras por Livendia",
+    testimonials: [],
+    finalCtaLead:
+      "Contrata arras en Bilbao con gestoría Livendia — tarifa plana publicada, sin comisión sobre el precio del piso.",
+  },
+  {
+    slug: "granada",
+    city: "Granada",
+    schemaAdministrativeArea: "Andalucía",
+    heroBadge: "Arras entre particulares · Granada",
+    heroH1: "Contrato de arras Granada entre particulares — gestor asignado",
+    metaTitle: `Contrato de arras Granada entre particulares — gestor asignado ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} | Livendia`,
+    metaDescription: `Arras entre particulares en Granada por ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. Código Civil, cláusula de hipoteca. Albaicín, Centro, Zaidín. Gestor Livendia online.`,
+    keywords: [
+      "contrato arras granada entre particulares",
+      "gestor arras granada",
+      "arras penitenciales granada",
+      "firmar arras granada sin agencia",
+    ],
+    heroLead:
+      "Compra o venta entre particulares en Granada: gestor Livendia para arras con art. 1454 CC, financiación y checklist documental — Albaicín, Realejo o área metropolitana.",
+    whyIntro:
+      "Patrimonio, alquiler universitario y herencias encadenadas exigen arras que reflejen la realidad registral, no un Word copiado de otra provincia.",
+    howIntro:
+      "Gestor asignado online: llamada previa, contrato en 48-72 h y seguimiento hasta firma en Granada o alfoz.",
+    testimonialsTitle: "Particulares en Granada con arras tramitadas por Livendia",
+    testimonials: [],
+    finalCtaLead: "Arras en Granada con gestoría Livendia — 145 € IVA incl., sin comisión de agencia.",
+  },
+  {
+    slug: "alicante",
+    city: "Alicante",
+    schemaAdministrativeArea: "Comunitat Valenciana",
+    heroBadge: "Arras entre particulares · Alicante",
+    heroH1: "Contrato de arras Alicante entre particulares — gestor asignado",
+    metaTitle: `Contrato de arras Alicante entre particulares — gestor asignado ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} | Livendia`,
+    metaDescription: `Arras en Alicante entre particulares por ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. CC español, cláusula de hipoteca. El Barrio, Playa de San Juan, Campello. Gestor online Livendia.`,
+    keywords: [
+      "contrato arras alicante entre particulares",
+      "gestor arras alicante",
+      "arras penitenciales alicante",
+      "firmar arras alicante sin agencia",
+    ],
+    heroLead:
+      "Livendia tramita arras en Alicante y Costa cercana entre particulares: penitenciales o confirmatorias, ITP valenciano en cuenta y cláusula de financiación — gestor asignado.",
+    whyIntro:
+      "Capital y playa mezclan segunda residencia y compra habitual. Las arras genéricas suelen ignorar derramas en urbanización y tramos de ITP.",
+    howIntro:
+      "Trámite digital con gestor: datos en panel, revisión del borrador y entrega contractual antes de la señal.",
+    testimonialsTitle: "Compradores y vendedores en Alicante con arras Livendia",
+    testimonials: [],
+    finalCtaLead:
+      "Cierra tus arras en Alicante con gestoría profesional — tarifa fija, trámite online.",
+  },
+  {
+    slug: "murcia",
+    city: "Murcia",
+    schemaAdministrativeArea: "Región de Murcia",
+    heroBadge: "Arras entre particulares · Murcia",
+    heroH1: "Contrato de arras Murcia entre particulares — gestor asignado",
+    metaTitle: `Contrato de arras Murcia entre particulares — gestor asignado ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} | Livendia`,
+    metaDescription: `Arras entre particulares en Murcia por ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. Código Civil, cláusula de hipoteca. Centro, La Flota, Alcantarilla. Gestor Livendia online.`,
+    keywords: [
+      "contrato arras murcia entre particulares",
+      "gestor arras murcia",
+      "arras penitenciales murcia",
+      "firmar arras murcia sin agencia",
+    ],
+    heroLead:
+      "Ventas entre vecinos y herederos en Murcia: Livendia redacta arras con art. 1454 CC, plazos de documentación y protección si hay hipoteca — gestor asignado online.",
+    whyIntro:
+      "Huerta metropolitana y urbanizaciones: el retraso suele ser certificados, no negociación. Arras con calendario verificable evitan perder la señal por un PDF incompleto.",
+    howIntro:
+      "Cuatro hitos: contratación online, llamada con gestor, entrega de contrato y firma informada en Murcia o municipio de escritura.",
+    testimonialsTitle: "Particulares en Murcia que tramitaron arras con Livendia",
+    testimonials: [],
+    finalCtaLead: "Arras en Murcia con Livendia — gestoría digital, sin comisión sobre la venta.",
   },
 ];

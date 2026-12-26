@@ -538,6 +538,7 @@ export async function ContratoArrasLocalSeoLanding({
                 <FaqSection
                   title={`Preguntas sobre arras en ${config.city}`}
                   subtitle="CC español, Codi civil de Catalunya y gestor asignado — respuestas antes de firmar."
+                  directAnswer={seo?.directAnswer}
                   items={[...config.faq]}
                 />
               </div>

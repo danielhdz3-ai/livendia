@@ -15,6 +15,7 @@ import {
   CONTRATO_ALQUILER_OPCION_COMPRA_FAQ,
   CONTRATO_ALQUILER_OPCION_COMPRA_INCLUDES,
 } from "@/lib/contrato-alquiler-opcion-compra-content";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -200,7 +201,11 @@ export default async function ContratoAlquilerOpcionCompraPage() {
 
           <section className="px-4 py-16 sm:px-6">
             <div className="mx-auto max-w-4xl">
-              <FaqSection title="Preguntas frecuentes" items={[...CONTRATO_ALQUILER_OPCION_COMPRA_FAQ]} />
+              <FaqSection
+                title="Preguntas frecuentes"
+                directAnswer={MARKETING_SERVICE_FAQ["contrato-alquiler-opcion-compra"]?.directAnswer}
+                items={[...CONTRATO_ALQUILER_OPCION_COMPRA_FAQ]}
+              />
             </div>
           </section>
 

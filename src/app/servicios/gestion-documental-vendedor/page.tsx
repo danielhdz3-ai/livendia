@@ -4,6 +4,7 @@ import { ServiceMidPageContactSection } from "@/components/service-mid-page-cont
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import { WhatsAppLeadLink } from "@/components/whatsapp-lead-button";
 import Image from "next/image";
+import { ServiceMarketingFaqSection } from "@/components/service-marketing-faq-section";
 import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ServiceStructuredDataFromCatalog } from "@/components/service-structured-data";
@@ -290,6 +291,7 @@ export default async function GestionDocumentalVendedorPage() {
               </div>
             </div>
           </section>
+          <ServiceMarketingFaqSection serviceSlug="gestion-documental-vendedor" />
         </main>
         <ServiceLandingSharedSections
           primarySlug="gestion-documental-vendedor"

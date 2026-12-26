@@ -1,4 +1,5 @@
 import { FaqSection } from "@/components/faq-section";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { AcompanamientoReservaArrasLocalCityLinks } from "@/components/acompanamiento-reserva-arras-local-city-links";
 import { ServiceMidPageContactSection } from "@/components/service-mid-page-contact-section";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
@@ -278,6 +279,7 @@ export default async function AcompanamientoReservaArrasPage() {
             <div className="mx-auto max-w-3xl">
               <FaqSection
                 title="Preguntas frecuentes — acompañamiento reserva hasta arras"
+                directAnswer={MARKETING_SERVICE_FAQ["acompanamiento-reserva-arras"]?.directAnswer}
                 items={[
                   {
                     question: "¿Puedo contratar si ya firmé la reserva?",

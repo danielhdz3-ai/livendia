@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { FaqItem } from "@/lib/faq-types";
+import { faqItemsForSchema, type ServiceDirectAnswer } from "@/lib/faq-merge";
+import { buildFaqPageJsonLd } from "@/lib/faq-schema";
 import { enrichFaqItems } from "@/lib/paa-enrich-faq";
 
 type FaqSectionProps = {
@@ -7,6 +9,8 @@ type FaqSectionProps = {
   title?: string;
   subtitle?: string;
   items: FaqItem[];
+  /** Respuesta directa visible antes del acordeón; entra como primer mainEntity si no duplica pregunta. */
+  directAnswer?: ServiceDirectAnswer;
   /** Si false, no enlaza automáticamente a /respuestas o blog PAA. */
   autoLinkPaa?: boolean;
   className?: string;
@@ -17,23 +21,16 @@ export function FaqSection({
   title = "Preguntas frecuentes",
   subtitle = "Respuestas claras antes de contratar.",
   items,
+  directAnswer,
   autoLinkPaa = true,
   className = "",
 }: FaqSectionProps) {
   const resolvedItems = autoLinkPaa ? enrichFaqItems(items) : items;
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: resolvedItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+  const schemaItems = faqItemsForSchema(
+    directAnswer,
+    autoLinkPaa ? enrichFaqItems([...items]) : [...items],
+  );
+  const faqSchema = buildFaqPageJsonLd(schemaItems);
 
   return (
     <section id={id} className={className} aria-labelledby={`${id}-heading`}>
@@ -44,6 +41,13 @@ export function FaqSection({
         </h2>
         {subtitle ? <p className="mt-3 text-[#475569]">{subtitle}</p> : null}
       </div>
+      {directAnswer ? (
+        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#1A4FBF]/20 bg-[#EFF6FF] px-5 py-5 text-left shadow-sm ring-1 ring-[#BFDBFE]/60 sm:px-6">
+          <p className="text-sm font-bold uppercase tracking-wide text-[#1A4FBF]">Respuesta directa</p>
+          <h3 className="mt-2 text-lg font-semibold text-[#1E293B]">{directAnswer.question}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">{directAnswer.answer}</p>
+        </div>
+      ) : null}
       <ul className="mt-8 space-y-3">
         {resolvedItems.map((item) => (
           <li key={item.question}>

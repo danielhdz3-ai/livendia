@@ -1,3 +1,4 @@
+import { ServiceMarketingFaqSection } from "@/components/service-marketing-faq-section";
 import Link from "next/link";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import Image from "next/image";
@@ -292,6 +293,7 @@ export default async function AcompanamientoCompraParkingTrasteroPage() {
               </div>
             </div>
           </section>
+          <ServiceMarketingFaqSection serviceSlug="acompanamiento-compra-parking-trastero" />
         </main>
         <ServiceLandingSharedSections
           primarySlug="acompanamiento-compra-parking-trastero"

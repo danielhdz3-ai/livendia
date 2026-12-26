@@ -1,4 +1,5 @@
 import { FaqSection } from "@/components/faq-section";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { PublicHeader } from "@/components/public-header";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import { SiteFooter } from "@/components/site-footer";
@@ -303,7 +304,11 @@ export default async function ServicioAlquilerIntegralPage() {
             </div>
           </section>
 
-          <FaqSection title="Preguntas frecuentes" items={[...SERVICIO_ALQUILER_INTEGRAL_FAQ]} />
+          <FaqSection
+            title="Preguntas frecuentes"
+            directAnswer={MARKETING_SERVICE_FAQ["servicio-alquiler-integral"]?.directAnswer}
+            items={[...SERVICIO_ALQUILER_INTEGRAL_FAQ]}
+          />
 
           <section className="bg-[#1A4FBF] px-4 py-16 text-white sm:px-6">
             <div className="mx-auto max-w-3xl text-center">

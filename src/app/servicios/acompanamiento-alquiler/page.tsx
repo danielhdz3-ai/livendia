@@ -1,4 +1,5 @@
 import { FaqSection } from "@/components/faq-section";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -309,6 +310,7 @@ export default async function AcompanamientoAlquilerPage() {
 
           <FaqSection
             title="Preguntas frecuentes"
+            directAnswer={MARKETING_SERVICE_FAQ["acompanamiento-alquiler"]?.directAnswer}
             items={[...ACOMPANAMIENTO_ALQUILER_FAQ]}
             className="border-t border-slate-200 bg-white px-4 py-16 sm:px-6"
           />

@@ -1,6 +1,7 @@
 import { ContratoAlquilerHabitacionLocalCityLinks } from "@/components/contrato-alquiler-habitacion-local-city-links";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import { FaqSection } from "@/components/faq-section";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ServiceStructuredDataFromCatalog } from "@/components/service-structured-data";
@@ -415,6 +416,7 @@ export default async function ContratoHabitacionPage() {
           <div className="mx-auto max-w-3xl">
             <FaqSection
               title="Preguntas frecuentes — contrato de alquiler de habitación"
+              directAnswer={MARKETING_SERVICE_FAQ["contrato-alquiler-habitacion"]?.directAnswer}
               items={[
                 {
                   question: "¿Sirve si ya tengo un contrato de la agencia?",

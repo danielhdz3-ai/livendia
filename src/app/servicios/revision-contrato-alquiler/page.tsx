@@ -1,4 +1,5 @@
 import { FaqSection } from "@/components/faq-section";
+import { MARKETING_SERVICE_FAQ } from "@/lib/marketing-service-faq-phase-a";
 import { RevisionContratoAlquilerLocalCityLinks } from "@/components/revision-contrato-alquiler-local-city-links";
 import { ServiceLandingSharedSections } from "@/components/service-landing-shared-sections";
 import { PublicHeader } from "@/components/public-header";
@@ -467,6 +468,7 @@ export default async function RevisionContratoAlquilerPage() {
 
               <FaqSection
                 title="Preguntas frecuentes — revisión de contrato de alquiler"
+                directAnswer={MARKETING_SERVICE_FAQ["revision-contrato-alquiler"]?.directAnswer}
                 items={[...REVISION_CONTRATO_ALQUILER_FAQ]}
               />
             </div>

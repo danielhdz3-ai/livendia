@@ -33,6 +33,11 @@ import {
   buildAdministracionAlquilerLauSteps,
 } from "@/lib/administracion-alquiler-lau-modules";
 import { landingSocialMetadata } from "@/lib/landing-open-graph-images";
+import { FaqSection } from "@/components/faq-section";
+import {
+  ADMINISTRACION_ALQUILER_MASTER_DIRECT_ANSWER,
+  ADMINISTRACION_ALQUILER_MASTER_FAQ,
+} from "@/lib/administracion-alquiler-master-faq";
 
 /** Estático hasta el siguiente deploy (evita ISR Reads/Writes en Hobby). */
 export const revalidate = false;
@@ -394,6 +399,17 @@ export default async function AdministracionAlquilerPage() {
                 <span>+500 contratos gestionados</span>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-slate-200 bg-[#F8FAFC] px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <FaqSection
+              title="Preguntas sobre administración de alquiler"
+              subtitle="Cuota fija, LAU y gestión con inquilino — sin comisión sobre la renta."
+              directAnswer={ADMINISTRACION_ALQUILER_MASTER_DIRECT_ANSWER}
+              items={[...ADMINISTRACION_ALQUILER_MASTER_FAQ]}
+            />
           </div>
         </section>
         </main>

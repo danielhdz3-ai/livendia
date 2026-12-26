@@ -10,6 +10,11 @@ import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { FaqSection } from "@/components/faq-section";
+import {
+  CONTRATO_ARRAS_PENITENCIALES_DIRECT_ANSWER,
+  CONTRATO_ARRAS_PENITENCIALES_FAQ,
+} from "@/lib/contrato-arras-service-faq";
 import { Shield, FileText, Clock, AlertCircle } from "lucide-react";
 
 /** Estático hasta el siguiente deploy (evita ISR Reads/Writes en Hobby). */
@@ -218,6 +223,16 @@ export default async function ArrasPenitencialesPage() {
                 Contratar ahora
               </ContratarServicioButton>
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-slate-200 bg-[#F8FAFC] px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <FaqSection
+              title="Preguntas sobre arras penitenciales"
+              directAnswer={CONTRATO_ARRAS_PENITENCIALES_DIRECT_ANSWER}
+              items={[...CONTRATO_ARRAS_PENITENCIALES_FAQ]}
+            />
           </div>
         </section>
 

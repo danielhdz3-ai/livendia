@@ -79,10 +79,10 @@ import {
   localComprarPisoSinAgenciaHref,
 } from "@/lib/comprar-piso-sin-agencia-local-cities";
 import {
-  getPublishedVentaPisoParticularCities,
   localVentaPisoParticularSinAgenciaHref,
   VENTA_PISO_PARTICULAR_SIN_AGENCIA_LOCAL_BASE,
 } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
+import { getVentaPisoParticularDiscoveryCities } from "@/lib/venta-piso-particular-canonical";
 import {
   getPublishedVenderPisoSinInmobiliariaCities,
   localVenderPisoSinInmobiliariaHref,
@@ -134,7 +134,7 @@ const SERVICIO_SLUGS = [
   "contrato-alquiler-lau",
   "contrato-alquiler-temporada",
   "contrato-alquiler-opcion-compra",
-  "contrato-alquiler-opcion-compra-local",
+  // contrato-alquiler-opcion-compra-local: hub y ciudades redirigen (301) al servicio nacional; no en sitemap.
   // contrato-arras-confirmatorias: retirada (301 a /servicios/contrato-de-arras, ver next.config.ts).
   "contrato-arras-penitenciales",
   "vender-piso-sin-agencia",
@@ -155,6 +155,7 @@ const SERVICIO_SLUGS = [
   "reserva-de-compra",
   "acompanamiento-reserva-arras",
   "contrato-de-arras",
+  "revision-contrato-arras-online",
   "contrato-de-alquiler",
   "redactar-contrato-alquiler",
   "contrato-alquiler-local",
@@ -454,7 +455,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const ventaParticularMetroCiudades: MetadataRoute.Sitemap = getPublishedVentaPisoParticularCities().map(
+  const ventaParticularMetroCiudades: MetadataRoute.Sitemap = getVentaPisoParticularDiscoveryCities().map(
     (c) => ({
       url: `${base}${localVentaPisoParticularSinAgenciaHref(c.slug)}`,
       lastModified: ventaSeoDate,

@@ -1,5 +1,7 @@
 import { ARRAS_BCN_BARRIO_SEO_CONTENT } from "@/lib/contrato-arras-local-seo-content-bcn-barrios";
 import { ARRAS_BCN_BARRIO_SEO_CONTENT_PHASE2 } from "@/lib/contrato-arras-local-seo-content-bcn-barrios-phase2";
+import { ARRAS_LOCAL_SEO_CONTENT_ESPANA_HUBS } from "@/lib/contrato-arras-local-seo-content-espana-hubs";
+import type { ServiceDirectAnswer } from "@/lib/faq-merge";
 import { CONTRATO_ARRAS_LOCAL_PRICE_LABEL } from "@/lib/catalog.public";
 import { buildGestorWorkflowContent } from "@/lib/gestor-workflow-content";
 
@@ -36,6 +38,8 @@ export type ArrasLocalSeoContent = {
   arrasTypesIntro: string;
   moneyLossRisks: readonly { title: string; body: string }[];
   faqLocal: readonly { question: string; answer: string }[];
+  /** Respuesta directa para FAQ/GEO en landings locales (España hubs). */
+  directAnswer?: ServiceDirectAnswer;
 };
 
 /** Bloque educativo compartido sobre art. 621-49 CCCat (financiación hipotecaria). */
@@ -831,6 +835,7 @@ export const ARRAS_LOCAL_SEO_CONTENT: Record<string, Omit<ArrasLocalSeoContent, 
 
   ...ARRAS_BCN_BARRIO_SEO_CONTENT,
   ...ARRAS_BCN_BARRIO_SEO_CONTENT_PHASE2,
+  ...ARRAS_LOCAL_SEO_CONTENT_ESPANA_HUBS,
 };
 
 export function getArrasLocalSeoContent(slug: string, city?: string): ArrasLocalSeoContent | undefined {
