@@ -79,10 +79,10 @@ import {
   localComprarPisoSinAgenciaHref,
 } from "@/lib/comprar-piso-sin-agencia-local-cities";
 import {
+  getPublishedVentaPisoParticularCities,
   localVentaPisoParticularSinAgenciaHref,
   VENTA_PISO_PARTICULAR_SIN_AGENCIA_LOCAL_BASE,
 } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
-import { getVentaPisoParticularDiscoveryCities } from "@/lib/venta-piso-particular-canonical";
 import {
   getPublishedVenderPisoSinInmobiliariaCities,
   localVenderPisoSinInmobiliariaHref,
@@ -455,7 +455,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const ventaParticularMetroCiudades: MetadataRoute.Sitemap = getVentaPisoParticularDiscoveryCities().map(
+  const ventaParticularMetroCiudades: MetadataRoute.Sitemap = getPublishedVentaPisoParticularCities().map(
     (c) => ({
       url: `${base}${localVentaPisoParticularSinAgenciaHref(c.slug)}`,
       lastModified: ventaSeoDate,
