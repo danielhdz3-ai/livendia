@@ -17,6 +17,7 @@ import {
   PACK_ARRAS_REVISION_COMPRADOR_LOCAL_DIFFERENTIATION,
   PACK_LAU_ADMIN_LOCAL_DIFFERENTIATION,
 } from "@/lib/pack-comercial-local-differentiation";
+import { resolveContratoArrasLocalHrefForZoneSlug } from "@/lib/contrato-arras-local-href-for-zone";
 import {
   PACK_ARRAS_GESTION_BCN_METRO_CITY_BASES,
   PACK_ARRAS_GESTION_BCN_METRO_DIFFERENTIATION,
@@ -311,7 +312,10 @@ export function toPackArrasGestionLocalConfig(slug: string): PackCommercialLocal
 
   const relatedLinksExtra: { href: string; label: string }[] = [
     ...metroSiblingLinks,
-    { href: `/servicios/contrato-arras-local/${slug}`, label: `Contrato arras ${cityBase.city}` },
+    {
+      href: resolveContratoArrasLocalHrefForZoneSlug(slug),
+      label: `Contrato arras ${cityBase.city}`,
+    },
     {
       href: `/servicios/gestion-documental-vendedor/${gestionDocSlug}`,
       label: `Gestión documental ${gestionDocSlug === "barcelona" ? "Barcelona" : cityBase.city}`,
@@ -390,7 +394,10 @@ export function toPackArrasRevisionCompradorLocalConfig(slug: string): PackComme
 
   const relatedLinksExtra: { href: string; label: string }[] = [
     ...metroSiblingLinks,
-    { href: `/servicios/contrato-arras-local/${slug}`, label: `Contrato arras · ${cityBase.city}` },
+    {
+      href: resolveContratoArrasLocalHrefForZoneSlug(slug),
+      label: `Contrato arras · ${cityBase.city}`,
+    },
     ...(isRevisionDocumentalPostArrasLocalSlugPublished(slug)
       ? [
           {

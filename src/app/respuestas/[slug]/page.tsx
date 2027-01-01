@@ -15,6 +15,7 @@ import { getPaaRelatedServiceKeys } from "@/lib/paa-related-services";
 import { BLOG_CATEGORY_IMAGES, BLOG_CATEGORY_LABEL } from "@/lib/blog-types";
 import { getPaaRegistryBySlug } from "@/lib/paa-registry";
 import { getAllRespuestaSlugs, getRespuestaBySlug } from "@/lib/paa-content";
+import { PAA_REGISTRY } from "@/lib/paa-registry";
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -24,7 +25,10 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllRespuestaSlugs().map((slug) => ({ slug }));
+  const slugs = new Set<string>();
+  for (const entry of PAA_REGISTRY) slugs.add(entry.slug);
+  for (const slug of getAllRespuestaSlugs()) slugs.add(slug);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 function formatDate(d: string) {

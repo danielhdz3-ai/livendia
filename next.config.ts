@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SEO_LEGACY_REDIRECTS } from "@/lib/seo-legacy-redirects";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -38,6 +39,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...SEO_LEGACY_REDIRECTS,
       {
         source: "/servicios/pago-prueba-livendia",
         destination: "/servicios",
