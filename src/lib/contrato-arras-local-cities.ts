@@ -125,10 +125,10 @@ export const CONTRATO_ARRAS_LOCAL_CITIES: ContratoArrasLocalCityDefinition[] = [
     city: "Barcelona",
     schemaAdministrativeArea: "Cataluña",
     heroBadge: "Arras entre particulares · Barcelona",
-    heroH1: "Livendia redacta tu contrato de arras en Barcelona entre particulares",
-    metaTitle: `Contrato arras Barcelona particulares — gestor CCCat ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}`,
+    heroH1: "¿Necesitas ayuda con un contrato de arras en Barcelona?",
+    metaTitle: `¿Contrato de arras en Barcelona? Gestoría ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}`,
     metaDescription:
-      `Livendia redacta tu contrato de arras en Barcelona entre particulares. Gestor asignado, CCCat 621-4 a 621-9, cláusula 621-49. ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. Eixample, Gràcia, Sant Martí.`,
+      `¿Buscas gestoría para tramitar tu contrato de arras en Barcelona? Redactamos, asesoramos y revisamos cláusulas y nota registral bajo normativa aplicable (CCCat). ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. Gestor asignado.`,
     keywords: [
       "contrato arras barcelona",
       "redactar arras barcelona entre particulares",
@@ -139,7 +139,7 @@ export const CONTRATO_ARRAS_LOCAL_CITIES: ContratoArrasLocalCityDefinition[] = [
       "livendia arras online barcelona",
     ],
     heroLead:
-      "Livendia redacta tu contrato de arras en Barcelona entre particulares por 145 € IVA incl.: gestor asignado, CCCat (621-4 a 621-9), cláusula 621-49 si hay hipoteca. Eixample, Gràcia, Sant Martí o área metropolitana — trámite online con panel Livendia.",
+      "En Livendia nos dedicamos a tramitar tu contrato de arras en Barcelona con garantías jurídicas: redacción, asesoramiento, revisión de cláusulas y nota registral bajo CCCat por 145 € IVA incl., con gestor asignado y entrega en 48-72 h.",
     whyIntro:
       "Mercado competido y documentos que circulan entre agencias y particulares: no es raro mezclar figuras o arrastrar cláusulas desactualizadas. Afinamos el texto para que refleje lo pactado y reduzca disputas entre arras y notaría.",
     howIntro:

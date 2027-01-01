@@ -175,7 +175,7 @@ export const ADMINISTRACION_ALQUILER_LOCAL_CITIES: AdministracionAlquilerLocalCi
     schemaAdministrativeArea: "Cataluña",
     heroImage: metroBarcelonaZoneImage("barcelona.jpg"),
     heroBadge: "Gestoría LAU · Gestión de alquiler Barcelona",
-    heroH1: "Gestión de alquiler en Barcelona — gestoría para propietarios desde 59 €/mes",
+    heroH1: "¿Gestionas un alquiler en Barcelona y quieres que hablemos con el inquilino por ti?",
     jsonLdServiceName: "Administración de alquiler en Barcelona para propietarios",
     // Precio medio: Idealista, abril 2026 (~22 €/m², -7,6% interanual).
     heroLead:

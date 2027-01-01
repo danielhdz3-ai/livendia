@@ -8,8 +8,8 @@ import { CONTRATOS_INMOBILIARIOS_BARCELONA_PATH } from "@/lib/contratos-inmobili
 export const ADMINISTRACION_ALQUILER_BARCELONA_HUB_PATH = "/administracion-alquiler-barcelona" as const;
 
 export const ADMINISTRACION_ALQUILER_BARCELONA_HUB_META = {
-  title: "Administración de alquiler Barcelona | Online y presencial AMB",
-  description: `Administración de alquileres en Barcelona y área metropolitana desde ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL} IVA incl. Panel online, gestor en el piso cuando hace falta y despacho en Les Corts (Mejía Lequerica 44). Sin permanencia.`,
+  title: `¿Administras alquileres en Barcelona? Desde ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL}/mes`,
+  description: `Gestoría de alquiler en Barcelona y área metropolitana: incidencias, inquilino y renovaciones desde ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL} IVA incl. Online y despacho en Les Corts. Sin permanencia ni comisión sobre la renta.`,
   keywords: [
     "administración alquiler barcelona",
     "gestión alquiler barcelona propietarios",

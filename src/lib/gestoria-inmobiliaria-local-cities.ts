@@ -211,9 +211,9 @@ export const GESTORIA_INMOBILIARIA_LOCAL_CITIES: GestoriaInmobiliariaLocalCityDe
     slug: "barcelona",
     city: "Barcelona",
     schemaAdministrativeArea: "Cataluña",
-    metaTitle: "Gestoría inmobiliaria Barcelona — venta sin comisiones 890 €",
+    metaTitle: "¿Buscas gestoría inmobiliaria en Barcelona? Desde 145 €",
     metaDescription:
-      `Gestoría inmobiliaria en Barcelona para particulares. Vender piso sin comisiones: servicio completo 890 €, arras y LAU desde 145 €. Zona tensionada e ITE. Sin comisión del 3-5 %. ${REVISION_META_SNIPPET}.`,
+      `Tramitamos contrato de arras y alquiler LAU en Barcelona con garantías jurídicas y normativa aplicable. Venta entre particulares 890 € sin comisión del 3-5 %. Arras y LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}. Gestor asignado.`,
     keywords: [
       "gestoría inmobiliaria para particulares barcelona",
       "gestoría inmobiliaria barcelona particulares",
@@ -226,9 +226,9 @@ export const GESTORIA_INMOBILIARIA_LOCAL_CITIES: GestoriaInmobiliariaLocalCityDe
       "contratos inmobiliarios barcelona",
       "gestoría contratos inmobiliarios barcelona",
     ],
-    h1: "Gestoría inmobiliaria en Barcelona — venta y contratos sin comisiones",
+    h1: "¿Buscas una gestoría en Barcelona para tramitar arras, alquiler o venta?",
     heroLead:
-      "Gestoría especializada en servicios inmobiliarios para particulares en Barcelona capital y área metropolitana. Tarifa plana sin comisiones abusivas, gestor legal experto dedicado y acompañamiento en venta de particular a particular.",
+      "En Livendia te ayudamos a tramitar contrato de arras, contrato de alquiler (LAU) y venta entre particulares en Barcelona con precio fijo, gestor jurídico y cláusulas bajo la normativa vigente — sin comisión sobre el precio del piso.",
     compraventa: {
       h2: "Gestoría compraventa vivienda en Barcelona entre particulares",
       intro:

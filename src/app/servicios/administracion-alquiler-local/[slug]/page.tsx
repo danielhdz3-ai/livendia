@@ -45,8 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: `Gestoría de administración de alquileres en Madrid desde ${price} IVA incl. Canal único con el inquilino, averías y renovaciones. Salamanca, Chamartín, Vallecas. Sin comisión sobre la renta.`,
     },
     barcelona: {
-      title: `Gestión alquiler Barcelona — ${price} | Gestoría LAU`,
-      description: `Gestoría de gestión de alquileres en Barcelona desde ${price} IVA incl. Zona tensionada, INCASÒL y comunidad: Livendia habla con el inquilino por ti. Eixample, Gràcia, AMB.`,
+      title: `¿Gestionas un alquiler en Barcelona? Desde ${price}/mes`,
+      description: `¿Buscas gestoría para tu piso de alquiler en Barcelona? Nos ocupamos del inquilino, incidencias y renovaciones desde ${price} IVA incl. Contrato LAU 145 €. INCASÒL y normativa catalana. Sin permanencia.`,
     },
     malaga: {
       title: `Gestión alquileres Málaga — ${price} | Gestoría propietarios`,

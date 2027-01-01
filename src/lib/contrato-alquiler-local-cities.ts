@@ -7,6 +7,7 @@
  * enlaces internos). Así reduces el riesgo de que parezca contenido masivo de golpe.
  */
 
+import { CONTRATO_ALQUILER_LAU_PRICE_LABEL } from "@/lib/catalog.public";
 import { ALQUILER_LOCAL_DIFFERENTIATION } from "@/lib/contrato-alquiler-local-differentiation";
 import { enrichWithCityMarketProfile } from "@/lib/attach-local-city-market-profile";
 import type { LocalCityLandingFields } from "@/lib/local-city-landing-fields";
@@ -143,8 +144,12 @@ export const CONTRATO_ALQUILER_LOCAL_CITIES: ContratoAlquilerLocalCityDefinition
     slug: "barcelona",
     city: "Barcelona",
     schemaAdministrativeArea: "Cataluña",
+    heroH1: "¿Necesitas redactar un contrato de alquiler en Barcelona?",
+    metaTitle: `¿Contrato de alquiler en Barcelona? LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
+    metaDescription:
+      `¿Buscas gestoría para tu contrato de alquiler en Barcelona? Redactamos y revisamos tu LAU con inventario, fianza e INCASÒL explicado según normativa catalana. ${CONTRATO_ALQUILER_LAU_PRICE_LABEL} IVA incl. Gestor asignado.`,
     heroLead:
-      "En Barcelona ciudad y área metropolitana, un gestor inmobiliario especializado en LAU revisa tu contrato, ordena las cláusulas sensibles y documenta el estado del inmueble para que propiedad e inquilino firmen con garantías claras, con seguimiento digital y respuesta cercana.",
+      "Para propietarios e inquilinos en Barcelona: Livendia redacta y revisa tu contrato LAU, ordena cláusulas sensibles e inventario, y te asesora bajo la normativa vigente para que firméis con garantías claras — trámite online con gestor dedicado.",
     whyIntro:
       "El alquiler en Barcelona combina alta rotación, pisos turísticos regulados y tensiones sobre rentas y gastos. Un contrato bien cerrado reduce litigios posteriores; nos centramos en que el texto sea coherente con la LAU y con lo que habéis acordado.",
     howIntro:

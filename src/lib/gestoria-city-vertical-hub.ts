@@ -357,6 +357,33 @@ export function getGestoriaLocalServiceLinks(
   return merged.filter((link) => isGestoriaDeepLocalLandingHref(link.href));
 }
 
+function barcelonaVerticalSeoBoost(
+  vertical: GestoriaCityVertical,
+): Partial<
+  Pick<GestoriaCityVerticalHubConfig, "metaTitle" | "metaDescription" | "h1" | "heroLead" | "intro">
+> | null {
+  if (vertical === "alquiler") {
+    return {
+      metaTitle: `¿Necesitas contrato de alquiler en Barcelona? LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
+      metaDescription: `Redactamos tu contrato de alquiler LAU en Barcelona: cláusulas revisadas, inventario e INCASÒL explicado según normativa catalana. Administración ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL}. Gestor asignado, precio fijo.`,
+      h1: "¿Necesitas redactar un contrato de alquiler en Barcelona?",
+      heroLead:
+        "Para propietarios e inquilinos en Barcelona: Livendia redacta y revisa tu contrato LAU con garantías jurídicas, te asesoramos en fianza y cláusulas sensibles, y gestionamos el alquiler si lo necesitas — sin plantillas genéricas.",
+      intro:
+        "En Barcelona el alquiler se cierra rápido, pero un PDF copiado no cubre zona tensionada, depósito en INCASÒL ni gastos de comunidad. Aquí tienes cada trámite de alquiler que Livendia publica para Barcelona, con precios claros y enlace directo a contratar.",
+    };
+  }
+  return {
+    metaTitle: `¿Vas a firmar arras en Barcelona? Gestoría ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
+    metaDescription: `¿Necesitas ayuda con un contrato de arras en Barcelona? Livendia lo redacta, revisa cláusulas y nota registral bajo normativa aplicable. Venta entre particulares ${SERVICIO_COMPLETO_CV_PRICE_LABEL} sin comisión sobre el piso.`,
+    h1: "¿Estás a punto de comprar o vender? Te ayudamos con el contrato de arras en Barcelona",
+    heroLead:
+      "Si ya tienes comprador o vendedor en Barcelona, nos dedicamos a tramitar tu contrato de arras y toda la gestión documental: asesoramiento, revisión de cláusulas, nota registral y coordinación hasta notaría — con tarifa plana publicada.",
+    intro:
+      "Comprar o vender entre particulares en Barcelona implica el mismo riesgo legal que con agencia, pero sin quien filtre arras y comunidad. Esta página agrupa venta, arras y revisión documental en Barcelona con enlaces a cada servicio y precio fijo.",
+  };
+}
+
 function verticalCopy(
   vertical: GestoriaCityVertical,
   city: string,
@@ -419,7 +446,10 @@ export function getGestoriaCityVerticalHub(
   const def = getGestoriaInmobiliariaLocalCity(citySlug);
   if (!def) return undefined;
 
-  const copy = verticalCopy(vertical, def.city);
+  const copy = {
+    ...verticalCopy(vertical, def.city),
+    ...(citySlug === "barcelona" ? barcelonaVerticalSeoBoost(vertical) ?? {} : {}),
+  };
   const services =
     vertical === "alquiler"
       ? buildAlquilerLinks(citySlug, def.city)

@@ -234,9 +234,9 @@ export const VENDER_PISO_SIN_AGENCIA_CITIES: VenderPisoSinAgenciaCityDefinition[
     slug: "barcelona",
     city: "Barcelona",
     schemaAdministrativeArea: "Cataluña",
-    metaTitle: "Vender piso Barcelona sin comisiones — gestoría 890 €",
+    metaTitle: "¿Vendes piso en Barcelona sin agencia? Gestoría 890 €",
     metaDescription:
-      "Vender piso en Barcelona sin comisiones del 3-5 %: gestoría 890 € IVA incl. Reserva, arras y notaría entre particulares. Eixample, Gràcia, Sant Martí. Contrata online — sin captación.",
+      "¿Ya tienes comprador en Barcelona? Livendia tramita arras, documentación y notaría por 890 € IVA incl. Sin comisión del 3-5 %. Gestor jurídico dedicado entre particulares.",
     keywords: [
       "vender piso en barcelona sin comisiones",
       "vender piso sin comisiones en barcelona",
@@ -307,9 +307,9 @@ export const VENDER_PISO_SIN_AGENCIA_CITIES: VenderPisoSinAgenciaCityDefinition[
     optionalLocalVentaHref: "/servicios/servicio-completo-venta-local/barcelona",
     copy: {
       heroBadge: "Venta entre particulares · Barcelona",
-      heroH1: "Venta de particular a particular en Barcelona — sin agencias ni comisiones abusivas",
+      heroH1: "¿Vendes tu piso en Barcelona sin inmobiliaria? Nosotros tramitamos arras y escritura",
       heroLead:
-        "¿Estás vendiendo tu piso y no quieres una inmobiliaria? Livendia es la gestoría especializada en el servicio inmobiliario para particulares: un gestor legal experto gestiona reserva, arras, trámites y coordinación con notaría por {{price}} (IVA incl.).",
+        "Si ya tienes comprador o publicas tú en Idealista, Livendia es la gestoría que redacta arras, ordena la documentación y coordina notaría por tarifa plana {{price}} (IVA incl.) — con gestor jurídico y normativa aplicable, sin comisión sobre el precio de venta.",
       heroBullets: [
         "Venta entre particulares con gestoría, no con agencia del 3–5 %",
         "Trámites y contratos a medida para propietarios que venden solos",
