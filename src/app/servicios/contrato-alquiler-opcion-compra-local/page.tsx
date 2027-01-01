@@ -7,13 +7,13 @@ import { SiteFooter } from "@/components/site-footer";
 import {
   CONTRATO_ALQUILER_OPCION_COMPRA_LOCAL_BASE,
   getPublishedContratoAlquilerOpcionCompraLocalCities,
-  localContratoAlquilerOpcionCompraHref,
 } from "@/lib/contrato-alquiler-opcion-compra-local-cities";
 import { CONTRATO_ALQUILER_OPCION_COMPRA_PRICE_LABEL } from "@/lib/catalog.public";
 import { LANDING_HERO_EYEBROW, LANDING_HERO_GRADIENT, LANDING_PAGE_BG } from "@/lib/landing-design-system";
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 
+const opcionCompraPublicHref = "/servicios/contrato-alquiler-opcion-compra" as const;
 const canonical = `${getSiteUrl()}${CONTRATO_ALQUILER_OPCION_COMPRA_LOCAL_BASE}`;
 
 export const revalidate = false;
@@ -64,7 +64,7 @@ export default function ContratoAlquilerOpcionCompraLocalIndexPage() {
               slug: c.slug,
               city: c.city,
               region: c.schemaAdministrativeArea,
-              href: localContratoAlquilerOpcionCompraHref(c.slug),
+              href: opcionCompraPublicHref,
               linkLabel: "Ver landing →",
             }))}
             title="Ciudades disponibles"

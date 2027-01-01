@@ -4,10 +4,10 @@ import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
 import { VentaPisoParticularSinAgenciaLocalCityLinks } from "@/components/venta-piso-particular-sin-agencia-local-city-links";
 import {
-  getPublishedVentaPisoParticularCities,
   localVentaPisoParticularSinAgenciaHref,
   VENTA_PISO_PARTICULAR_SIN_AGENCIA_LOCAL_BASE,
 } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
+import { getVentaPisoParticularDiscoveryCities } from "@/lib/venta-piso-particular-canonical";
 import { SERVICIO_COMPLETO_CV_PRICE_LABEL } from "@/lib/catalog.public";
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default function VentaPisoParticularSinAgenciaHubPage() {
-  const cities = getPublishedVentaPisoParticularCities();
+  const cities = getVentaPisoParticularDiscoveryCities();
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F1F5F9]">

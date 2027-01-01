@@ -194,6 +194,9 @@ export const PACK_LAU_ADMIN_LANDING: PackCommercialLandingConfig = {
   relatedLinks: [
     { href: "/servicios/contrato-alquiler-lau", label: "Ficha contrato LAU" },
     { href: "/servicios/administracion-alquiler", label: "Ficha administración de alquiler" },
+    { href: "/servicios/pack-contrato-lau-administracion-alquiler/barcelona", label: "Pack LAU + admin Barcelona" },
+    { href: "/servicios/pack-contrato-lau-administracion-alquiler/malaga", label: "Pack LAU + admin Málaga" },
+    { href: "/blog/modelo-contrato-de-alquiler-lau", label: "Guía modelo contrato LAU" },
     { href: "/para-propietarios", label: "Hub para propietarios" },
     { href: "/servicios/contrato-alquiler-local/barcelona", label: "Contrato alquiler Barcelona" },
     { href: "/precios", label: "Todos los precios" },
@@ -348,6 +351,13 @@ export const PACK_ARRAS_GESTION_LANDING: PackCommercialLandingConfig = {
   ],
   relatedLinks: [
     { href: "/servicios/contrato-de-arras", label: "Guía contrato de arras" },
+    { href: "/blog/diferencia-arras-penitenciales-confirmatorias", label: "Penitenciales vs confirmatorias" },
+    { href: "/servicios/pack-arras-gestion-documental-vendedor/barcelona-born", label: "Pack arras El Born" },
+    { href: "/servicios/pack-arras-gestion-documental-vendedor/barcelona-gotic", label: "Pack arras Barri Gòtic" },
+    {
+      href: "/servicios/pack-arras-gestion-documental-vendedor/barcelona-sants-montjuic",
+      label: "Pack arras Sants-Montjuïc",
+    },
     { href: "/servicios/gestion-documental-vendedor", label: "Ficha gestión documental vendedor" },
     { href: "/servicios/vender-piso-sin-agencia", label: "Vender sin agencia" },
     { href: "/servicios/servicio-completo-venta", label: "Servicio completo venta 890 €" },

@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import {
   ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL,
   ADMINISTRACION_ALQUILER_TEMPORADA_MONTHLY_PRICE_LABEL,
+  LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_LABEL,
+  PACK_LAU_ADMIN_LANDING_PATH,
   SERVICIO_ALQUILER_INTEGRAL_PATH,
   SERVICIO_ALQUILER_INTEGRAL_PRICE_LABEL,
 } from "@/lib/catalog.public";
@@ -11,6 +13,13 @@ type Variant = "lau" | "temporada";
 
 const cards = {
   lau: [
+    {
+      title: "Pack contrato LAU + 1.er mes admin",
+      description:
+        "Contrato redactado y primer mes de gestión Livendia en un solo pago — ideal si acabas de firmar con el inquilino.",
+      href: PACK_LAU_ADMIN_LANDING_PATH,
+      price: LIVENDIA_LAU_MAS_ADMIN_PRIMER_MES_LABEL,
+    },
     {
       title: "Admin. temporada / habitaciones",
       description:

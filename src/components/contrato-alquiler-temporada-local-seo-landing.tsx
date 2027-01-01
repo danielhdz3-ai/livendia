@@ -29,7 +29,10 @@ import {
 import { VentaSinAgenciaPasoAPasoSection } from "@/components/venta-sin-agencia-paso-a-paso-section";
 import { getContratoAlquilerTemporadaLocalHeroImage } from "@/lib/contrato-alquiler-temporada-images";
 import { localAdministracionAlquilerHref } from "@/lib/administracion-alquiler-local-cities";
-import { GESTORIA_INMOBILIARIA_LOCAL_BASE } from "@/lib/gestoria-inmobiliaria-local-cities";
+import {
+  GESTORIA_INMOBILIARIA_LOCAL_BASE,
+  isGestoriaInmobiliariaLocalSlugPublished,
+} from "@/lib/gestoria-inmobiliaria-local-cities";
 import { getContactPhoneDisplay, getContactPhoneTelHref } from "@/lib/contact";
 import { getSiteUrl } from "@/lib/site-url";
 import Image from "next/image";
@@ -111,6 +114,10 @@ export async function ContratoAlquilerTemporadaLocalSeoLanding({
   const seo = config.seoContent;
   const adminSlug = config.adminSlug ?? config.slug;
   const gestoriaSlug = config.gestoriaSlug ?? config.slug;
+  const gestoriaPublished = isGestoriaInmobiliariaLocalSlugPublished(gestoriaSlug);
+  const gestoriaOrAdminHref = gestoriaPublished
+    ? `${GESTORIA_INMOBILIARIA_LOCAL_BASE}/${gestoriaSlug}`
+    : localAdministracionAlquilerHref(adminSlug);
   const savingsRows = seo?.savingsRows.map(temporadaSavingsDerived) ?? [];
   const highlightRow =
     savingsRows.find((r) => r.monthlyRent === seo?.highlightRent) ?? savingsRows[0];
@@ -576,11 +583,10 @@ export async function ContratoAlquilerTemporadaLocalSeoLanding({
                     contrato de alquiler LAU
                   </Link>{" "}
                   o la{" "}
-                  <Link
-                    href={`${GESTORIA_INMOBILIARIA_LOCAL_BASE}/${gestoriaSlug}`}
-                    className="font-semibold text-[#1A4FBF] hover:underline"
-                  >
-                    gestoría inmobiliaria en {config.city}
+                  <Link href={gestoriaOrAdminHref} className="font-semibold text-[#1A4FBF] hover:underline">
+                    {gestoriaPublished
+                      ? `gestoría inmobiliaria en ${config.city}`
+                      : `administración de alquiler en ${config.city}`}
                   </Link>
                   .
                 </p>

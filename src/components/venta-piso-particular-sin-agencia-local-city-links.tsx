@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   BARCELONA_DISTRICT_VENTA_PARTICULAR_CITIES,
-  BARCELONA_METRO_VENTA_PARTICULAR_CITIES,
   barcelonaMetroVentaParticularHref,
 } from "@/lib/venta-piso-particular-barcelona-metro";
 import {
@@ -69,32 +68,6 @@ export function VentaPisoParticularSinAgenciaLocalCityLinks({
           >
             Barcelona (captación)
           </Link>
-        </nav>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-[#64748b]">
-          Área metropolitana (AMB)
-        </p>
-        <nav
-          aria-label="Venta piso particular sin agencia por municipio AMB"
-          className="mt-2 flex flex-wrap gap-2"
-        >
-          {BARCELONA_METRO_VENTA_PARTICULAR_CITIES.map((metro) => {
-            const href = barcelonaMetroVentaParticularHref(metro.slug);
-            const active = currentSlug === metro.slug;
-            return (
-              <Link
-                key={metro.slug}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={
-                  active
-                    ? "rounded-full bg-[#D4AF37] px-4 py-2 text-sm font-semibold text-[#1E293B]"
-                    : "rounded-full bg-[#F1F5F9] px-4 py-2 text-sm font-semibold text-[#1A4FBF] ring-1 ring-slate-200 hover:bg-blue-50"
-                }
-              >
-                {metro.shortName}
-              </Link>
-            );
-          })}
         </nav>
         {!compact ? (
           <p className="mt-4 text-xs text-[#64748b]">

@@ -2,10 +2,18 @@
  * Enlaces internos para reforzar rastreo de landings locales (GSC: descubierta sin indexar).
  */
 import {
+  ACOMPANAMIENTO_ALQUILER_LOCAL_BASE,
+  isAcompanamientoAlquilerLocalSlugPublished,
+  localAcompanamientoAlquilerHref,
+} from "@/lib/acompanamiento-alquiler-local-cities";
+import {
   ACOMPANAMIENTO_RESERVA_ARRAS_LOCAL_BASE,
   isAcompanamientoReservaArrasLocalSlugPublished,
   localAcompanamientoReservaArrasHref,
 } from "@/lib/acompanamiento-reserva-arras-local-cities";
+import {
+  administracionAlquilerMetroHref,
+} from "@/lib/administracion-alquiler-barcelona-metro";
 import {
   ADMINISTRACION_ALQUILER_TEMPORADA_LOCAL_BASE,
   isAdministracionAlquilerTemporadaLocalSlugPublished,
@@ -20,7 +28,12 @@ import {
   HOME_COVERAGE_CITY_SLUGS,
   type HomeCoverageCitySlug,
 } from "@/lib/home-coverage-cities";
-import { PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH } from "@/lib/catalog.public";
+import {
+  PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH,
+  PACK_COMPRADOR_BARCELONA_LANDING_PATH,
+  PACK_LAU_ADMIN_LANDING_PATH,
+} from "@/lib/catalog.public";
+import { localVentaPisoParticularSinAgenciaHref } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
 import {
   isPackArrasGestionLocalSlugPublished,
   localPackArrasGestionHref,
@@ -104,6 +117,52 @@ export function getHubCityDiscoverabilityLinks(
     links.push({ href: packArras, label: `Pack arras + gestión ${cityName}` });
   }
 
+  const acompAlquiler = hrefIfPublished(
+    slug,
+    isAcompanamientoAlquilerLocalSlugPublished,
+    localAcompanamientoAlquilerHref,
+  );
+  if (acompAlquiler) {
+    links.push({ href: acompAlquiler, label: `Acompañamiento alquiler ${cityName}` });
+  }
+
+  if (
+    slug === "madrid" ||
+    slug === "barcelona" ||
+    slug === "valencia" ||
+    slug === "malaga" ||
+    slug === "sevilla"
+  ) {
+    links.push({
+      href: `${PACK_LAU_ADMIN_LANDING_PATH}/${slug}`,
+      label: `Pack LAU + administración ${cityName}`,
+    });
+  }
+
+  if (slug === "barcelona") {
+    links.push({ href: PACK_COMPRADOR_BARCELONA_LANDING_PATH, label: "Pack comprador Barcelona" });
+    links.push({
+      href: administracionAlquilerMetroHref(["barcelona", "gracia"]),
+      label: "Administración alquiler Gràcia",
+    });
+    for (const packSlug of [
+      "barcelona-born",
+      "barcelona-gotic",
+      "barcelona-sants-montjuic",
+    ] as const) {
+      if (isPackArrasGestionLocalSlugPublished(packSlug)) {
+        links.push({
+          href: localPackArrasGestionHref(packSlug),
+          label: `Pack arras vendedor · ${packSlug.replace("barcelona-", "")}`,
+        });
+      }
+    }
+    links.push({
+      href: localVentaPisoParticularSinAgenciaHref("barcelona-sants-montjuic"),
+      label: "Venta particular Sants-Montjuïc",
+    });
+  }
+
   return links;
 }
 
@@ -151,8 +210,13 @@ export const DISCOVERABILITY_PILLAR_LINKS: DiscoverabilityLink[] = [
   { href: REDACTAR_CONTRATO_ALQUILER_BASE, label: "Redactar contrato alquiler" },
   { href: CONTRATO_ALQUILER_LOCAL_BASE, label: "Contrato LAU por ciudad" },
   { href: REVISION_CONTRATO_ALQUILER_LOCAL_BASE, label: "Revisión contrato alquiler" },
+  { href: ACOMPANAMIENTO_ALQUILER_LOCAL_BASE, label: "Acompañamiento alquiler por ciudad" },
   { href: ACOMPANAMIENTO_RESERVA_ARRAS_LOCAL_BASE, label: "Acompañamiento hasta arras" },
   { href: ADMINISTRACION_ALQUILER_TEMPORADA_LOCAL_BASE, label: "Admin. temporada por ciudad" },
+  { href: PACK_LAU_ADMIN_LANDING_PATH, label: "Pack LAU + administración" },
   { href: PACK_ARRAS_GESTION_VENDEDOR_LANDING_PATH, label: "Pack arras + gestión vendedor" },
+  { href: PACK_COMPRADOR_BARCELONA_LANDING_PATH, label: "Pack comprador Barcelona" },
   { href: "/servicios/vender-piso-sin-agencia", label: "Vender piso sin agencia" },
+  { href: "/blog/modelo-contrato-de-alquiler-lau", label: "Guía: modelo contrato LAU" },
+  { href: "/blog/diferencia-arras-penitenciales-confirmatorias", label: "Arras penitenciales vs confirmatorias" },
 ];

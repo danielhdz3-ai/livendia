@@ -54,8 +54,8 @@ import {
 } from "@/lib/acompanamiento-compra-parking-trastero-local-cities";
 import {
   VENTA_PISO_PARTICULAR_SIN_AGENCIA_LOCAL_BASE,
-  getPublishedVentaPisoParticularCities,
 } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
+import { getVentaPisoParticularDiscoveryCities } from "@/lib/venta-piso-particular-canonical";
 import {
   GESTORIA_INMOBILIARIA_LOCAL_BASE,
   getPublishedGestoriaInmobiliariaLocalCities,
@@ -98,6 +98,8 @@ const CORE_SERVICES: { href: string; label: string }[] = [
   { href: "/servicios/contrato-alquiler-habitacion/barcelona", label: "Contrato habitación Barcelona" },
   { href: "/servicios/redactar-contrato-alquiler", label: "Redactar contrato alquiler" },
   { href: "/servicios/revision-contrato-alquiler-local", label: "Revisión contrato alquiler" },
+  { href: "/servicios/acompanamiento-alquiler-local", label: "Acompañamiento alquiler por ciudad" },
+  { href: "/servicios/pack-contrato-lau-administracion-alquiler", label: "Pack LAU + administración" },
   { href: "/servicios/acompanamiento-reserva-arras-local", label: "Acompañamiento hasta arras" },
   { href: "/servicios/contrato-alquiler-temporada-local", label: "Contrato alquiler temporada" },
   { href: "/servicios/administracion-alquiler-temporada-local", label: "Admin. temporada por ciudad" },
@@ -134,7 +136,7 @@ export function FooterDiscoverabilityLinks() {
   const gestionVendedorLocal = getPublishedGestionDocumentalVendedorLocalCities();
   const habitacionLocal = getPublishedContratoAlquilerHabitacionLocalCities();
   const parkingTrasteroLocal = getPublishedParkingTrasteroLocalCities();
-  const ventaParticularMetroLocal = getPublishedVentaPisoParticularCities();
+  const ventaParticularMetroLocal = getVentaPisoParticularDiscoveryCities();
   const gestoriaLocal = getPublishedGestoriaInmobiliariaLocalCities();
   const venderSinInmobiliariaLocal = getPublishedVenderPisoSinInmobiliariaCities();
   const contratoEntreParticularesLocal = getPublishedContratoEntreParticularesLocalCities();

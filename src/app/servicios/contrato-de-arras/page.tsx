@@ -512,7 +512,13 @@ export default async function ContratoDeArrasPage() {
               <Link href="/servicios/contrato-arras-penitenciales" className="font-semibold text-[#1A4FBF] hover:underline">
                 contrato penitencial dedicado
               </Link>
-              .
+              .{" "}
+              <Link
+                href="/blog/diferencia-arras-penitenciales-confirmatorias"
+                className="font-semibold text-[#1A4FBF] hover:underline"
+              >
+                Penitenciales vs confirmatorias (guía)
+              </Link>
             </p>
           </div>
         </section>

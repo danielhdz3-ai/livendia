@@ -12,7 +12,9 @@ import {
 } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
 import { localVenderPisoSinAgenciaHref } from "@/lib/vender-piso-sin-agencia-local-cities";
 import {
+  getPublishedVentaPisoParticularCities,
   localVentaPisoParticularSinAgenciaHref,
+  type VentaPisoParticularCityDefinition,
 } from "@/lib/venta-piso-particular-sin-agencia-local-cities";
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
@@ -51,6 +53,13 @@ export function getVentaParticularCanonicalHint(slug: string): VentaParticularCa
 /** Municipios AMB: consolidar señales SEO hacia landing ganadora Barcelona (noindex + canonical). */
 export function isVentaParticularMetroMunicipalitySlug(slug: string): boolean {
   return BARCELONA_METRO_VENTA_PARTICULAR_CITIES.some((c) => c.slug === slug);
+}
+
+/** Ciudades indexables en sitemap y enlaces internos (excluye municipios AMB con noindex). */
+export function getVentaPisoParticularDiscoveryCities(): VentaPisoParticularCityDefinition[] {
+  return getPublishedVentaPisoParticularCities().filter(
+    (c) => !isVentaParticularMetroMunicipalitySlug(c.slug),
+  );
 }
 
 export function isVentaParticularBarcelonaDistrictSlug(slug: string): boolean {

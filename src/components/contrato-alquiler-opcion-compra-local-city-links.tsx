@@ -1,9 +1,7 @@
 import Link from "next/link";
-import {
-  CONTRATO_ALQUILER_OPCION_COMPRA_LOCAL_BASE,
-  getPublishedContratoAlquilerOpcionCompraLocalCities,
-  localContratoAlquilerOpcionCompraHref,
-} from "@/lib/contrato-alquiler-opcion-compra-local-cities";
+import { getPublishedContratoAlquilerOpcionCompraLocalCities } from "@/lib/contrato-alquiler-opcion-compra-local-cities";
+
+const CONTRATO_ALQUILER_OPCION_COMPRA_PUBLIC_PATH = "/servicios/contrato-alquiler-opcion-compra" as const;
 
 type Props = {
   showTitle?: boolean;
@@ -41,20 +39,20 @@ export function ContratoAlquilerOpcionCompraLocalCityLinks({
       ) : null}
       <nav aria-label="Enlaces a alquiler con opción a compra por ciudad" className={wrapClass}>
         {cities.map((c) => (
-          <Link key={c.slug} href={localContratoAlquilerOpcionCompraHref(c.slug)} className={linkClass}>
+          <Link key={c.slug} href={CONTRATO_ALQUILER_OPCION_COMPRA_PUBLIC_PATH} className={linkClass}>
             {c.city}
           </Link>
         ))}
       </nav>
       <Link
-        href={CONTRATO_ALQUILER_OPCION_COMPRA_LOCAL_BASE}
+        href={CONTRATO_ALQUILER_OPCION_COMPRA_PUBLIC_PATH}
         className={
           isCompact
             ? "text-[11px] font-semibold text-cyan-300 hover:text-white"
             : "text-sm font-semibold text-[#1A4FBF] hover:underline"
         }
       >
-        Ver índice de ciudades →
+        Contrato de alquiler con opción a compra →
       </Link>
     </div>
   );

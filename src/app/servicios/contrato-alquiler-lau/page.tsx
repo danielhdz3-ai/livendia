@@ -175,6 +175,22 @@ export default async function ContratoLAUPage() {
           </div>
         </section>
         <ServiceMarketingFaqSection serviceSlug="contrato-alquiler-lau" />
+        <section className="border-t border-slate-200 bg-[#F8FAFC] px-4 py-8 sm:px-6">
+          <div className="mx-auto max-w-3xl text-center text-sm text-[#475569]">
+            <p className="font-semibold text-[#1E293B]">Guías relacionadas</p>
+            <p className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+              <Link href="/blog/modelo-contrato-de-alquiler-lau" className="text-[#1A4FBF] hover:underline">
+                Modelo de contrato LAU
+              </Link>
+              <Link
+                href="/servicios/pack-contrato-lau-administracion-alquiler"
+                className="text-[#1A4FBF] hover:underline"
+              >
+                Pack LAU + administración
+              </Link>
+            </p>
+          </div>
+        </section>
       </main>
         <ServiceLandingSharedSections
           primarySlug="contrato-alquiler-lau"

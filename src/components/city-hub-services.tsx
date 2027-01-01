@@ -25,7 +25,7 @@ import {
   getPublishedBarcelonaMetroContratoArrasBarrioLinks,
 } from "@/lib/barcelona-metro-contrato-arras-slugs";
 import {
-  BARCELONA_METRO_VENTA_PARTICULAR_CITIES,
+  BARCELONA_DISTRICT_VENTA_PARTICULAR_CITIES,
   barcelonaMetroVentaParticularHref,
 } from "@/lib/venta-piso-particular-barcelona-metro";
 import { CITY_PILLAR_PATHS } from "@/lib/ciudades-hub";
@@ -263,9 +263,9 @@ export function CityHubServices({ city }: CityHubServicesProps) {
           <MetroSection
             title="Venta entre particulares — ya tienes comprador"
             description="Arras, documentación y notaría sin comisión de agencia · 890 € IVA incl."
-            cities={BARCELONA_METRO_VENTA_PARTICULAR_CITIES.map((metro) => ({
-              name: metro.shortName,
-              href: barcelonaMetroVentaParticularHref(metro.slug),
+            cities={BARCELONA_DISTRICT_VENTA_PARTICULAR_CITIES.map((district) => ({
+              name: district.shortName,
+              href: barcelonaMetroVentaParticularHref(district.slug),
             }))}
             primaryHref="/servicios/vender-piso-sin-agencia-barcelona"
             primaryLabel="Barcelona"
