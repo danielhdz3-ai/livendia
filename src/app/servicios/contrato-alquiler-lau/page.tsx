@@ -16,9 +16,9 @@ import { FileText, Shield, Clock, CheckCircle } from "lucide-react";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: `Contrato de alquiler LAU entre particulares — ${CONTRATO_ALQUILER_LAU_PRICE_LABEL} IVA incl.`,
+  title: `¿Necesitas redactar un contrato de alquiler? LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
   description:
-    `Contrato de alquiler entre propietario e inquilino particular. Redacción LAU por ${CONTRATO_ALQUILER_LAU_PRICE_LABEL} IVA incl. — no plantilla de internet. Gestoría Livendia, no agencia.`,
+    `¿Buscas gestoría para tu contrato de alquiler entre particulares? Redactamos y revisamos tu LAU con inventario y cláusulas bajo normativa vigente por ${CONTRATO_ALQUILER_LAU_PRICE_LABEL} IVA incl. Gestor asignado.`,
   alternates: { canonical: `${getSiteUrl()}/servicios/contrato-alquiler-lau` },
 };
 
@@ -65,11 +65,11 @@ export default async function ContratoLAUPage() {
                   Entre particulares · Alquiler
                 </div>
                 <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                  Contrato de alquiler LAU entre particulares
+                  ¿Necesitas redactar un contrato de alquiler para un especialista?
                 </h1>
                 <p className="mt-5 text-xl leading-relaxed text-blue-100">
-                  ¿Alquilas tu piso a un inquilino particular sin agencia? Redacción o revisión del contrato LAU por{" "}
-                  {priceLabel} IVA incl. — gestoría profesional, no plantilla copiada de internet.
+                  Livendia redacta y revisa tu contrato LAU entre propietario e inquilino por {priceLabel} IVA incl.:
+                  inventario, fianza y cláusulas revisadas por gestor inmobiliario, bajo la normativa aplicable.
                 </p>
 
                 <div className="mt-8 flex items-baseline gap-2">

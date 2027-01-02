@@ -116,8 +116,12 @@ export const CONTRATO_ALQUILER_LOCAL_CITIES: ContratoAlquilerLocalCityDefinition
     slug: "madrid",
     city: "Madrid",
     schemaAdministrativeArea: "Comunidad de Madrid",
+    heroH1: "¿Necesitas redactar un contrato de alquiler en Madrid?",
+    metaTitle: `¿Contrato de alquiler en Madrid? LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
+    metaDescription:
+      `¿Buscas gestoría para tu contrato de alquiler en Madrid? Redactamos y revisamos tu LAU con inventario y depósito en la AVS explicado. ${CONTRATO_ALQUILER_LAU_PRICE_LABEL} IVA incl. Gestor asignado.`,
     heroLead:
-      "En Madrid capital y corona metropolitana, propietario e inquilino cierran en Salamanca o Vallecas con acuerdos verbales que un PDF genérico no recoge. Fotocasa (febrero 2026) sitúa la media en 21,59 €/m² — de 26-28 €/m² en Salamanca a 13-16 €/m² en Villaverde o Usera. Livendia redacta LAU e inventario adaptados al barrio concreto: depósito en la Agencia de Vivienda Social, actualización IPC y normas en pisos compartidos, sin comisión de agencia.",
+      "Para propietarios e inquilinos en Madrid: Livendia redacta y revisa tu contrato LAU, adapta cláusulas al barrio y te asesora en fianza y depósito bajo normativa vigente — sin plantilla genérica ni comisión de agencia.",
     whyIntro:
       "Madrid no tiene zonas tensionadas declaradas, pero mueve el mayor volumen de alquileres entre particulares de España. Los conflictos habituales — plantillas copiadas de otras CCAA, comunidad mal repercutida, inventarios inexistentes — se evitan revisando cláusulas antes de ingresar la fianza en la AVS.",
     howIntro:

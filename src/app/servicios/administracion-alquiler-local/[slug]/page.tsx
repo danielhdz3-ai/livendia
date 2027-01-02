@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: `Gestoría de gestión de alquileres en Valencia desde ${price} IVA incl. Propietarios: sin llamadas del inquilino, incidencias y renovaciones. Ruzafa, Benimaclet, Campanar. Contrata online.`,
     },
     madrid: {
-      title: `Gestión alquileres Madrid — ${price} | Gestoría para propietarios`,
-      description: `Gestoría de administración de alquileres en Madrid desde ${price} IVA incl. Canal único con el inquilino, averías y renovaciones. Salamanca, Chamartín, Vallecas. Sin comisión sobre la renta.`,
+      title: `¿Gestionas un alquiler en Madrid? Desde ${price}/mes`,
+      description: `¿Buscas gestoría para tu piso de alquiler en Madrid? Nos ocupamos del inquilino, incidencias y renovaciones desde ${price} IVA incl. Contrato LAU 145 €. Sin permanencia ni comisión sobre la renta.`,
     },
     barcelona: {
       title: `¿Gestionas un alquiler en Barcelona? Desde ${price}/mes`,

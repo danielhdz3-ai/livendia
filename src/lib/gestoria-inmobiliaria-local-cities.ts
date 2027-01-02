@@ -136,9 +136,9 @@ export const GESTORIA_INMOBILIARIA_LOCAL_CITIES: GestoriaInmobiliariaLocalCityDe
     slug: "madrid",
     city: "Madrid",
     schemaAdministrativeArea: "Comunidad de Madrid",
-    metaTitle: "Gestoría inmobiliaria Madrid — venta 890 € sin comisión",
+    metaTitle: "¿Buscas gestoría inmobiliaria en Madrid? Desde 145 €",
     metaDescription:
-      `Gestoría inmobiliaria en Madrid para particulares: venta sin agencia 890 €, arras 145 €, reserva 424 €. Gestor dedicado, sin comisión del 3-5 %. ${REVISION_META_SNIPPET}. Administración alquiler ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL}.`,
+      `Tramitamos contrato de arras y alquiler LAU en Madrid con garantías jurídicas. Venta entre particulares 890 € sin comisión del 3-5 %. Arras y LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}. Gestor asignado.`,
     keywords: [
       "gestoría inmobiliaria madrid particulares",
       "tramites compra piso madrid entre particulares",
@@ -148,9 +148,9 @@ export const GESTORIA_INMOBILIARIA_LOCAL_CITIES: GestoriaInmobiliariaLocalCityDe
       "administración alquiler madrid particulares",
       "gestoría inmobiliaria online madrid",
     ],
-    h1: "Gestoría inmobiliaria en Madrid para particulares: compraventa, contratos y alquileres",
+    h1: "¿Buscas una gestoría en Madrid para tramitar arras, alquiler o venta?",
     heroLead:
-      "Gestoría especializada en el servicio inmobiliario para propietarios y compradores en Madrid capital y área metropolitana. Tarifas planas publicadas, gestor experto dedicado y cero comisiones del 3–5 % de las agencias.",
+      "En Livendia te ayudamos a tramitar contrato de arras, contrato de alquiler (LAU) y venta entre particulares en Madrid con precio fijo, gestor jurídico y cláusulas bajo la normativa vigente — sin comisión sobre el precio del piso.",
     compraventa: {
       h2: "Gestoría compraventa vivienda en Madrid entre particulares",
       intro:

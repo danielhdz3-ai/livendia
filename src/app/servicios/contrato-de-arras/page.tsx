@@ -41,9 +41,9 @@ const waHref = `https://wa.me/${WA.replace(/\D/g, "")}`;
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Contrato de arras entre particulares — revisión profesional",
+  title: "¿Necesitas un contrato de arras? Gestoría desde 145 €",
   description:
-    "¿Compras o vendes entre particulares? Revisión y redacción de arras penitenciales o confirmatorias desde 145 € IVA incl. Gestoría Livendia — no agencia inmobiliaria.",
+    "¿Vas a comprar o vender y necesitas ayuda con el contrato de arras? Livendia lo redacta, te asesora y revisa cláusulas y nota registral bajo normativa aplicable. Desde 145 € IVA incl. Gestor asignado.",
   alternates: { canonical: `${getSiteUrl()}/servicios/contrato-de-arras` },
 };
 
@@ -175,12 +175,12 @@ export default async function ContratoDeArrasPage() {
                 </div>
 
                 <h1 className="text-2xl font-bold leading-snug sm:text-4xl lg:text-7xl">
-                  Contrato de arras entre comprador y vendedor particular
+                  ¿Necesitas ayuda con un contrato de arras?
                 </h1>
 
                 <p className="mt-6 text-xl leading-relaxed text-blue-50">
-                  ¿Compras o vendes sin inmobiliaria? Revisión y redacción de arras penitenciales o confirmatorias desde
-                  145 € IVA incl. Detectamos cláusulas peligrosas antes de que la señal sea irreversible.
+                  En Livendia tramitamos tu contrato de arras entre particulares: redacción, asesoramiento y revisión de
+                  cláusulas y documentación registral bajo normativa aplicable, desde 145 € IVA incl., con gestor dedicado.
                 </p>
 
                 <div className="mt-10 rounded-xl bg-white/10 px-5 py-4 backdrop-blur-sm">

@@ -94,7 +94,7 @@ export const ADMINISTRACION_ALQUILER_LOCAL_CITIES: AdministracionAlquilerLocalCi
     city: "Madrid",
     schemaAdministrativeArea: "Comunidad de Madrid",
     heroBadge: "Gestoría inmobiliaria · Gestión de alquileres Madrid",
-    heroH1: "Gestión de alquileres en Madrid — gestoría para propietarios desde 59 €/mes",
+    heroH1: "¿Gestionas un alquiler en Madrid y quieres que hablemos con el inquilino por ti?",
     jsonLdServiceName: "Gestión de alquileres en Madrid para propietarios",
     // Precio medio: Fotocasa, febrero 2026 (21,59 €/m²). Verificar vigencia antes de campañas nuevas.
     heroLead:

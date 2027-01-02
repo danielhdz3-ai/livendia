@@ -29,10 +29,10 @@ export const revalidate = false;
 const canonical = `${getSiteUrl()}${GESTORIA_INMOBILIARIA_LOCAL_BASE}`;
 
 const GESTORIA_INDEX_DESCRIPTION =
-  "Gestoría inmobiliaria en España para particulares: venta sin comisiones desde 890 €, contratos LAU y arras, revisión documental y administración de alquiler desde 59 €/mes. Madrid, Barcelona, Valencia y más — gestor dedicado, 100 % online.";
+  "¿Buscas gestoría inmobiliaria para particulares? Tramitamos contrato de arras y alquiler LAU desde 145 €, venta sin comisión 890 € y administración de alquiler desde 59 €/mes. Madrid, Barcelona y toda España — gestor asignado, online.";
 
 export const metadata: Metadata = {
-  title: "Gestoría inmobiliaria España — precios fijos desde 145 €",
+  title: "¿Necesitas gestoría inmobiliaria? Arras y LAU desde 145 €",
   description: GESTORIA_INDEX_DESCRIPTION,
   alternates: { canonical },
   openGraph: {
@@ -89,10 +89,10 @@ export default function GestoriaIndexPage() {
               <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
                 <p className={LANDING_HERO_EYEBROW}>{LANDING_HUB_EYEBROW.gestoria}</p>
                 <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                  Gestoría inmobiliaria en España — sin comisión del 3–5 %
+                  ¿Buscas gestoría para tramitar arras, alquiler o compraventa?
                 </h1>
                 <p className="mt-4 max-w-xl text-lg leading-relaxed text-blue-100">
-                  Compraventa desde {SERVICIO_COMPLETO_CV_PRICE_LABEL}, contratos LAU {CONTRATO_ALQUILER_LAU_PRICE_LABEL} y{" "}
+                  En Livendia redactamos y revisamos contratos con normativa aplicable. Compraventa desde {SERVICIO_COMPLETO_CV_PRICE_LABEL}, LAU {CONTRATO_ALQUILER_LAU_PRICE_LABEL} y{" "}
                   <Link href="/servicios/administracion-alquiler" className="font-semibold underline underline-offset-2 hover:text-white">
                     gestión de alquileres
                   </Link>{" "}

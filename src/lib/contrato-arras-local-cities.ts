@@ -96,8 +96,12 @@ export const CONTRATO_ARRAS_LOCAL_CITIES: ContratoArrasLocalCityDefinition[] = [
     slug: "madrid",
     city: "Madrid",
     schemaAdministrativeArea: "Comunidad de Madrid",
+    heroH1: "¿Necesitas ayuda con un contrato de arras en Madrid?",
+    metaTitle: `¿Contrato de arras en Madrid? Gestoría ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}`,
+    metaDescription:
+      `¿Buscas gestoría para tramitar tu contrato de arras en Madrid? Redactamos, asesoramos y revisamos cláusulas y nota registral bajo normativa aplicable. ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL} IVA incl. Gestor asignado.`,
     heroLead:
-      "En Madrid capital y corredor próximo, un gestor inmobiliario revisa tu contrato de arras antes de firmar: penalidades, plazos hasta escritura, objeto y coherencia mínima registral —para que comprador y vendedor entendáis cada compromiso económico antes de ingresar la señal.",
+      "En Livendia tramitamos tu contrato de arras en Madrid entre particulares: redacción, asesoramiento, revisión de cláusulas y nota registral por 145 € IVA incl., con gestor dedicado antes de que ingreses la señal.",
     whyIntro:
       "Aquí las operaciones suelen ir rápido y reaparecen las mismas plantillas sin contrastar con vuestra situación real. Detectamos condiciones desequilibradas, plazos irreales o lagunas sobre cargas antes de que el dinero quede ligado a un texto defendido aprisa.",
     howIntro:

@@ -16,6 +16,7 @@ import {
   CONTRATO_ALQUILER_HABITACION_PRICE_LABEL,
   CONTRATO_ALQUILER_LAU_PRICE_LABEL,
   CONTRATO_ALQUILER_TEMPORADA_PRICE_LABEL,
+  CONTRATO_ARRAS_LOCAL_PRICE_LABEL,
   LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL,
   REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL,
   SERVICIO_COMPLETO_CV_PRICE_LABEL,
@@ -374,13 +375,40 @@ function barcelonaVerticalSeoBoost(
     };
   }
   return {
-    metaTitle: `¿Vas a firmar arras en Barcelona? Gestoría ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
+    metaTitle: `¿Vas a firmar arras en Barcelona? Gestoría ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}`,
     metaDescription: `¿Necesitas ayuda con un contrato de arras en Barcelona? Livendia lo redacta, revisa cláusulas y nota registral bajo normativa aplicable. Venta entre particulares ${SERVICIO_COMPLETO_CV_PRICE_LABEL} sin comisión sobre el piso.`,
     h1: "¿Estás a punto de comprar o vender? Te ayudamos con el contrato de arras en Barcelona",
     heroLead:
       "Si ya tienes comprador o vendedor en Barcelona, nos dedicamos a tramitar tu contrato de arras y toda la gestión documental: asesoramiento, revisión de cláusulas, nota registral y coordinación hasta notaría — con tarifa plana publicada.",
     intro:
       "Comprar o vender entre particulares en Barcelona implica el mismo riesgo legal que con agencia, pero sin quien filtre arras y comunidad. Esta página agrupa venta, arras y revisión documental en Barcelona con enlaces a cada servicio y precio fijo.",
+  };
+}
+
+function madridVerticalSeoBoost(
+  vertical: GestoriaCityVertical,
+): Partial<
+  Pick<GestoriaCityVerticalHubConfig, "metaTitle" | "metaDescription" | "h1" | "heroLead" | "intro">
+> | null {
+  if (vertical === "alquiler") {
+    return {
+      metaTitle: `¿Necesitas contrato de alquiler en Madrid? LAU ${CONTRATO_ALQUILER_LAU_PRICE_LABEL}`,
+      metaDescription: `Redactamos tu contrato de alquiler LAU en Madrid: cláusulas revisadas, inventario y depósito en la AVS explicado. Administración ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL}. Gestor asignado, precio fijo.`,
+      h1: "¿Necesitas redactar un contrato de alquiler en Madrid?",
+      heroLead:
+        "Para propietarios e inquilinos en Madrid: Livendia redacta y revisa tu contrato LAU con garantías jurídicas, te asesoramos en fianza y cláusulas sensibles, y gestionamos el alquiler si lo necesitas.",
+      intro:
+        "En Madrid el alquiler entre particulares es muy habitual, pero las plantillas copiadas no encajan con fianza, IPC ni comunidad. Aquí tienes cada trámite de alquiler de Livendia para Madrid, con precios claros.",
+    };
+  }
+  return {
+    metaTitle: `¿Vas a firmar arras en Madrid? Gestoría ${CONTRATO_ARRAS_LOCAL_PRICE_LABEL}`,
+    metaDescription: `¿Necesitas ayuda con un contrato de arras en Madrid? Livendia lo redacta, revisa cláusulas y nota registral bajo normativa aplicable. Venta entre particulares ${SERVICIO_COMPLETO_CV_PRICE_LABEL} sin comisión.`,
+    h1: "¿Estás a punto de comprar o vender? Te ayudamos con el contrato de arras en Madrid",
+    heroLead:
+      "Si ya tienes comprador o vendedor en Madrid, tramitamos tu contrato de arras: redacción, asesoramiento, revisión de cláusulas y nota registral — tarifa plana publicada y gestor dedicado.",
+    intro:
+      "Comprar o vender entre particulares en Madrid va rápido; un error en arras cuesta caro. Esta página agrupa venta, arras y revisión documental en Madrid con enlaces a cada servicio.",
   };
 }
 
@@ -446,9 +474,15 @@ export function getGestoriaCityVerticalHub(
   const def = getGestoriaInmobiliariaLocalCity(citySlug);
   if (!def) return undefined;
 
+  const citySeoBoost =
+    citySlug === "barcelona"
+      ? barcelonaVerticalSeoBoost(vertical)
+      : citySlug === "madrid"
+        ? madridVerticalSeoBoost(vertical)
+        : null;
   const copy = {
     ...verticalCopy(vertical, def.city),
-    ...(citySlug === "barcelona" ? barcelonaVerticalSeoBoost(vertical) ?? {} : {}),
+    ...(citySeoBoost ?? {}),
   };
   const services =
     vertical === "alquiler"
