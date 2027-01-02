@@ -19,6 +19,9 @@ import {
   buildGestoriaServicesCarouselSections,
   gestoriaCarouselCopy,
 } from "@/lib/gestoria-services-carousel-sections";
+import { LivendiaExpertGestorsSection } from "@/components/livendia-expert-gestors-section";
+import { getGestoriaLocalHeroImage } from "@/lib/gestoria-local-hero-image";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 
 function VerticalHubJsonLd({ config }: { config: GestoriaCityVerticalHubConfig }) {
@@ -89,40 +92,54 @@ function GestoriaVerticalHubMain({
       <PublicHeader />
 
       <main className="flex-1">
-        <section className={`border-b border-slate-200 ${LANDING_HERO_GRADIENT} px-4 py-14 text-white sm:px-6`}>
-          <div className="mx-auto max-w-4xl">
-            <nav className="flex flex-wrap items-center gap-1 text-sm text-blue-100" aria-label="Breadcrumb">
-              <Link href="/gestoria" className="hover:text-white">
-                Gestoría
-              </Link>
-              <ChevronRight className="h-4 w-4 opacity-70" aria-hidden />
-              <Link href={config.gestoriaHubHref} className="hover:text-white">
-                {config.city}
-              </Link>
-              <ChevronRight className="h-4 w-4 opacity-70" aria-hidden />
-              <span className="text-white">{config.verticalLabel}</span>
-            </nav>
-            <p className="mt-6 inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold backdrop-blur-sm">
-              Hub local · {config.verticalLabel} · {config.city}
-            </p>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{config.h1}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-blue-50">{config.heroLead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={config.gestoriaHubHref}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#1A4FBF] shadow-lg transition hover:bg-blue-50"
-              >
-                Gestoría completa en {config.city}
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              {config.ciudadesHubHref ? (
-                <Link
-                  href={config.ciudadesHubHref}
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-white/80 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10"
-                >
-                  Todos los servicios en {config.city}
-                </Link>
-              ) : null}
+        <section className={`relative overflow-hidden border-b border-slate-200 ${LANDING_HERO_GRADIENT} text-white`}>
+          <div className="mx-auto max-w-7xl">
+            <div className="grid min-h-[420px] lg:grid-cols-2 lg:min-h-[480px]">
+              <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+                <nav className="flex flex-wrap items-center gap-1 text-sm text-blue-100" aria-label="Breadcrumb">
+                  <Link href="/gestoria" className="hover:text-white">
+                    Gestoría
+                  </Link>
+                  <ChevronRight className="h-4 w-4 opacity-70" aria-hidden />
+                  <Link href={config.gestoriaHubHref} className="hover:text-white">
+                    {config.city}
+                  </Link>
+                  <ChevronRight className="h-4 w-4 opacity-70" aria-hidden />
+                  <span className="text-white">{config.verticalLabel}</span>
+                </nav>
+                <p className="mt-6 inline-block self-start rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold backdrop-blur-sm">
+                  Hub local · {config.verticalLabel} · {config.city}
+                </p>
+                <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{config.h1}</h1>
+                <p className="mt-4 text-lg leading-relaxed text-blue-50">{config.heroLead}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href={config.gestoriaHubHref}
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#1A4FBF] shadow-lg transition hover:bg-blue-50"
+                  >
+                    Gestoría completa en {config.city}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                  {config.ciudadesHubHref ? (
+                    <Link
+                      href={config.ciudadesHubHref}
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-white/80 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10"
+                    >
+                      Todos los servicios en {config.city}
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+              <div className="relative h-[240px] sm:h-[300px] lg:h-auto">
+                <Image
+                  src={getGestoriaLocalHeroImage(config.citySlug)}
+                  alt={`${config.verticalLabel} en ${config.city} — gestoría Livendia`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -179,6 +196,12 @@ function GestoriaVerticalHubMain({
             <GestoriaServiceModuleSections sections={carouselSections} cityLabel={config.city} />
           </>
         ) : null}
+
+        <LivendiaExpertGestorsSection
+          city={config.city}
+          variant={config.vertical === "alquiler" ? "alquiler" : "contratos"}
+          className="bg-[#F8FAFC]"
+        />
 
         <GestoriaLocalServiceLinksSection
           citySlug={config.citySlug}
@@ -276,6 +299,7 @@ function GestoriaVerticalHubMain({
         skipCommissionCompare
         skipCrossSell
         skipResourceLinks
+        skipFoundersBanner
         city={config.city}
         serviceLabel="Gestoría inmobiliaria"
       />

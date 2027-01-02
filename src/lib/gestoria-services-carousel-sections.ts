@@ -39,6 +39,7 @@ import {
 import { GESTORIA_INMOBILIARIA_LOCAL_BASE } from "@/lib/gestoria-inmobiliaria-local-cities";
 import { GESTORIA_SERVICE_SLUG_CANDIDATES } from "@/lib/gestoria-city-vertical-hub";
 import { CONTRATOS_INMOBILIARIOS_BARCELONA_PATH } from "@/lib/contratos-inmobiliarios-barcelona-content";
+import { applyGestoriaCityCarouselImages } from "@/lib/gestoria-local-hero-image";
 
 export type GestoriaCarouselScope = "all" | "alquiler" | "compraventa";
 
@@ -148,6 +149,7 @@ export function buildGestoriaServicesCarouselSections(
   } else if (scope === "compraventa") {
     sections = sections.filter((s) => COMPRAVENTA_IDS.has(s.id));
   }
+  sections = applyGestoriaCityCarouselImages(citySlug, sections);
   return sections.map((s) => ({
     ...s,
     carouselReadHref: gestoriaReadSectionHref(s),

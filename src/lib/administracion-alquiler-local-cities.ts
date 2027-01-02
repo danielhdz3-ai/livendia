@@ -93,6 +93,7 @@ export const ADMINISTRACION_ALQUILER_LOCAL_CITIES: AdministracionAlquilerLocalCi
     slug: "madrid",
     city: "Madrid",
     schemaAdministrativeArea: "Comunidad de Madrid",
+    heroImage: "/images/madrid.jpg",
     heroBadge: "Gestoría inmobiliaria · Gestión de alquileres Madrid",
     heroH1: "¿Gestionas un alquiler en Madrid y quieres que hablemos con el inquilino por ti?",
     jsonLdServiceName: "Gestión de alquileres en Madrid para propietarios",

@@ -28,6 +28,8 @@ import {
 import type { GestoriaInmobiliariaLocalLandingConfig } from "@/lib/gestoria-inmobiliaria-local-cities";
 import { localRevisionDocumentalPostArrasHref } from "@/lib/revision-documental-post-arras-local-cities";
 import { getContactPhoneDisplay, getContactPhoneTelHref } from "@/lib/contact";
+import { LivendiaExpertGestorsSection } from "@/components/livendia-expert-gestors-section";
+import { getGestoriaLocalHeroImage } from "@/lib/gestoria-local-hero-image";
 import { LANDING_CTA_GRADIENT, LANDING_HERO_GRADIENT } from "@/lib/landing-design-system";
 import { getSiteUrl } from "@/lib/site-url";
 import {
@@ -208,6 +210,7 @@ export async function GestoriaInmobiliariaLocalSeoLanding({
     config.schemaAdministrativeArea,
   );
   const contratosHubHref = gestoriaContratosHubHref(config.slug);
+  const heroImage = getGestoriaLocalHeroImage(config.slug);
 
   return (
     <MultiServicePurchaseProvider servicesBySlug={servicesBySlug}>
@@ -293,7 +296,7 @@ export async function GestoriaInmobiliariaLocalSeoLanding({
                 </div>
                 <div className="relative h-[280px] lg:h-auto">
                   <Image
-                    src="/images/livendia-fachada-azul.jpg"
+                    src={heroImage}
                     alt={`Gestoría inmobiliaria en ${config.city}`}
                     fill
                     className="object-cover"
@@ -370,6 +373,8 @@ export async function GestoriaInmobiliariaLocalSeoLanding({
           </div>
 
           <GestoriaServiceModuleSections sections={carouselSections} cityLabel={config.city} />
+
+          <LivendiaExpertGestorsSection city={config.city} variant="contratos" className="bg-[#F8FAFC]" />
 
           <GestoriaLocalServiceLinksSection citySlug={config.slug} city={config.city} />
 
@@ -623,6 +628,7 @@ export async function GestoriaInmobiliariaLocalSeoLanding({
           skipCommissionCompare
           skipCrossSell
           skipResourceLinks
+          skipFoundersBanner
         />
 
 

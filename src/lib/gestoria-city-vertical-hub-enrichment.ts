@@ -110,8 +110,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Gestión de alquileres en ${city} sin hablar con el inquilino`,
     body: (city) =>
       `Si ya tienes inquilino o acabas de firmar LAU en ${city}, la administración mensual de Livendia cubre incidencias, averías, renovaciones y comunicación formal. Tarifa fija ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL} IVA incl., sin permanencia ni comisión sobre la renta.`,
-    image: SERVICE_IMAGES["administracion-alquiler"],
-    imageAlt: "Gestor revisando incidencias de alquiler en panel online",
+    image: "/images/contratos5.jpg",
+    imageAlt: "Documentación de alquiler e incidencias del inmueble sobre mesa",
     cardMeta: "Panel online · gestor asignado · WhatsApp",
     steps: [
       "Primera llamada en menos de 24 h: recogemos datos del piso, inquilino y contactos de comunidad.",
@@ -131,7 +131,7 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Contrato de alquiler en ${city} con inventario y fianza legal`,
     body: (city) =>
       `Redactamos un contrato LAU a medida para ${city}: renta, duración, fianza, garantías adicionales, IPC, gastos de comunidad e inventario de mobiliario. Normativa de vivienda y LAU actualizada — no plantillas genéricas de internet.`,
-    image: SERVICE_IMAGES["contrato-alquiler-lau"],
+    image: "/images/contratodealquiler.jpg",
     imageAlt: "Documentos de contrato de alquiler LAU sobre mesa de trabajo",
     cardMeta: "Entrega 48–72 h · PDF firmable",
     steps: [
@@ -152,8 +152,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Redactar contrato de alquiler en ${city} con enfoque local`,
     body: (city) =>
       `Misma redacción profesional LAU que el servicio estándar, con copy y enlaces orientados a barrios y casuística de ${city}. Ideal si llegas desde búsquedas locales y quieres contratar con contexto del mercado de alquiler en la zona.`,
-    image: SERVICE_IMAGES["contrato-alquiler-lau"],
-    imageAlt: "Redacción personalizada de contrato de alquiler",
+    image: "/images/contratos.jpg",
+    imageAlt: "Redacción personalizada de contrato de alquiler sobre mesa",
     cardMeta: "{city} · gestor online",
     steps: [
       "Recogemos datos del inmueble, propietario e inquilino en formulario guiado.",
@@ -212,8 +212,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Revisión de contrato de alquiler en ${city} antes de firmar`,
     body: (city) =>
       `¿Te han pasado un borrador LAU o de temporada en ${city}? Un gestor revisa cláusulas abusivas, fianza, IPC, obras y salida — segunda opinión profesional antes de firmar.`,
-    image: SERVICE_IMAGES["revision-contrato-alquiler"],
-    imageAlt: "Revisión legal de contrato de alquiler",
+    image: "/images/contratos1.jpg",
+    imageAlt: "Revisión de cláusulas en contrato de alquiler",
     cardMeta: "Segunda opinión · 145 €",
     steps: [
       "Subes el borrador o PDF que te han enviado.",
@@ -232,8 +232,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Pack contrato LAU y primer mes de administración en ${city}`,
     body: (city) =>
       `Contrato LAU y arranque de administración en un solo flujo: ideal primera vez que alquilas en ${city}. Contrato ${CONTRATO_ALQUILER_LAU_PRICE_LABEL} + primer mes de gestión ${ADMINISTRACION_ALQUILER_MONTHLY_PRICE_LABEL}.`,
-    image: SERVICE_IMAGES["administracion-alquiler"],
-    imageAlt: "Pack contrato LAU más administración de alquiler",
+    image: "/images/contratos6.jpg",
+    imageAlt: "Contrato LAU firmado junto a documentación de administración",
     cardMeta: "Pack nacional · ciudades con landing local",
     steps: [
       "Redactamos LAU completo con inventario.",
@@ -252,8 +252,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Vender piso en ${city} entre particulares con gestor hasta escritura`,
     body: (city) =>
       `Servicio integral para vendedores en ${city}: reserva, arras penitenciales, recopilación de documentación (comunidad, ITE, certificados) y coordinación con notaría. ${SERVICIO_COMPLETO_CV_PRICE_LABEL} IVA incl. — sin comisión del 3–5 % sobre el precio de venta.`,
-    image: SERVICE_IMAGES["servicio-completo-venta"],
-    imageAlt: "Gestoría de venta de vivienda entre particulares",
+    image: "/images/contratodearras.jpg",
+    imageAlt: "Contrato de arras y documentación de venta entre particulares",
     cardMeta: "Tarifa plana · sin % sobre venta",
     steps: [
       "Primera llamada: datos del inmueble, comprador y calendario objetivo.",
@@ -272,8 +272,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Acompañamiento de compra en ${city} hasta escritura`,
     body: (city) =>
       `Gestor del comprador en ${city}: revisión de reserva y arras, análisis de comunidad e ITE, checklist pre-escritura y coordinación con notaría. Tarifa plana ${SERVICIO_COMPLETO_CV_PRICE_LABEL} — no pagas porcentaje sobre el precio del piso.`,
-    image: SERVICE_IMAGES["servicio-completo-compra"],
-    imageAlt: "Acompañamiento de compra de vivienda con gestor",
+    image: "/images/contratos-hero-arras.jpg",
+    imageAlt: "Revisión de contrato de arras en compra entre particulares",
     cardMeta: "Comprador · due diligence",
     steps: [
       "Primera llamada en menos de 24 h: operación, precio y calendario.",
@@ -292,8 +292,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Vender piso sin agencia en ${city} con respaldo legal`,
     body: (city) =>
       `Landing orientada a SEO local para vender entre particulares en ${city}. Misma tarifa ${SERVICIO_COMPLETO_CV_PRICE_LABEL} que el servicio completo de venta: arras, documentación y notaría sin pagar comisión de agencia.`,
-    image: SERVICE_IMAGES["servicio-completo-venta"],
-    imageAlt: "Vender piso sin agencia entre particulares",
+    image: "/images/firma11.jpg",
+    imageAlt: "Firma de documentación de venta sin agencia entre particulares",
     cardMeta: "{city} · particulares",
     steps: [
       "Publicas tú el anuncio; nosotros cubrimos la parte legal y documental.",
@@ -312,8 +312,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Comprar piso sin agencia en ${city} con gestor del comprador`,
     body: (city) =>
       `Compras en portal entre particulares en ${city}: revisamos arras y documentación antes de ingresar la señal. ${SERVICIO_COMPLETO_CV_PRICE_LABEL} IVA incl. — el gestor trabaja para ti, no para el vendedor.`,
-    image: SERVICE_IMAGES["servicio-completo-compra"],
-    imageAlt: "Comprar vivienda sin agencia con gestor del comprador",
+    image: "/images/contratos7.jpg",
+    imageAlt: "Contratos y reserva de compra sin agencia inmobiliaria",
     cardMeta: "Comprador · revisión pre-señal",
     steps: [
       "Analizamos el borrador de arras que te envía el vendedor.",
@@ -332,8 +332,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Contrato de arras en ${city} penitenciales o confirmatorias`,
     body: (city) =>
       `En Livendia no rellenamos plantillas: un gestor recoge datos reales de comprador, vendedor e inmueble en ${city}, revisa la nota simple y redacta arras con plazos de hipoteca y penalidades equilibradas. 145 € IVA incl.`,
-    image: SERVICE_IMAGES["contrato-arras-penitenciales"],
-    imageAlt: "Redacción de contrato de arras penitenciales",
+    image: "/images/contratos1.jpg",
+    imageAlt: "Redacción de contrato de arras penitenciales sobre mesa",
     cardMeta: "48 h · PDF firmable",
     steps: [
       "Datos de las partes, precio, calendario y forma de pago de la señal.",
@@ -352,8 +352,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Revisión documental post-arras para compradores en ${city}`,
     body: (city) =>
       `Ya firmaste arras en ${city} y quieres due diligence antes de escriturar: comunidad (2 años), derramas, ITE, cargas registrales e informe con llamada de veredicto. ${REVISION_DOCUMENTAL_POST_ARRAS_PRICE_LABEL} IVA incl.`,
-    image: SERVICE_IMAGES["revision-documental-post-arras"],
-    imageAlt: "Due diligence documental tras firmar arras",
+    image: "/images/gestoria2.jpg",
+    imageAlt: "Pila de documentos para revisión post-arras",
     cardMeta: "Comprador · informe + llamada",
     steps: [
       "Recopilamos escrituras, actas, ITE y recibos que tengas o guiamos para obtenerlos.",
@@ -372,8 +372,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Acompañamiento de reserva hasta arras en ${city}`,
     body: (city) =>
       `Primer tramo de la compraventa en ${city}: señal inicial, borrador de arras y documentación mínima antes de comprometer el importe completo de arras. 424 € IVA incl.`,
-    image: SERVICE_IMAGES["acompanamiento-reserva-arras"],
-    imageAlt: "Acompañamiento desde reserva hasta contrato de arras",
+    image: "/images/contratos6.jpg",
+    imageAlt: "Reserva de compra y borrador de arras",
     cardMeta: "424 € · tramo inicial",
     steps: [
       "Definimos importe de reserva y condiciones suspensivas.",
@@ -392,8 +392,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Pack arras + gestión documental para vendedores en ${city}`,
     body: (city) =>
       `Vendes entre particulares en ${city} y quieres arras bien redactadas más el checklist registral y de comunidad antes de notaría: contrato de arras penitenciales y gestión documental del vendedor en un solo flujo. ${LIVENDIA_ARRAS_MAS_GESTION_VENDEDOR_LABEL} IVA incl. (145 € arras + 350 € gestión documental).`,
-    image: SERVICE_IMAGES["gestion-documental-vendedor"],
-    imageAlt: "Pack arras y gestión documental para vendedor de vivienda",
+    image: "/images/gestoria20.jpg",
+    imageAlt: "Checklist documental de vendedor con contrato de arras",
     cardMeta: "Vendedor · arras + documentación",
     steps: [
       "Recogemos datos del inmueble, comprador y calendario de escritura.",
@@ -412,8 +412,8 @@ const SHOWCASE_TEMPLATES: Record<GestoriaVerticalServiceKey, ShowcaseTemplate> =
     headline: (city) => `Reserva de compra en ${city} — catálogo nacional Livendia`,
     body: (city) =>
       `Señal y condiciones antes de arras con el mismo flujo online en toda España; copy local en ${city} para enlazar desde este hub. 424 € IVA incl.`,
-    image: SERVICE_IMAGES["reserva-de-compra"],
-    imageAlt: "Reserva de compra de vivienda",
+    image: "/images/contrato9.jpg",
+    imageAlt: "Documento de reserva de compra de vivienda",
     cardMeta: "Nacional · 424 €",
     steps: [
       "Formulario con datos de operación y partes.",
